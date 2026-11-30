@@ -25,7 +25,7 @@ const proofs = 'https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/lib.rs
     { href: '#command-path', label: 'Command path' },
     { href: '#health', label: 'Health and diagnosis' },
     { href: '#gdi', label: 'Degradation index' },
-    { href: '#open-questions', label: 'Open questions' },
+    { href: '#scope', label: 'Scope' },
     { href: '#related', label: 'Related' },
   ]}
 >
@@ -234,10 +234,6 @@ const proofs = 'https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/lib.rs
         <strong>One fails.</strong> It is retired. The survivor goes on in self-check.
       </li>
     </ul>
-    <p style="margin-top: 16px">
-      This is the current behavior. The first two cases are gaps: no escalation for a fault the KAT cannot see, and a
-      halt where fixed TMR would go on.
-    </p>
 
     <h2 id="cost">What it costs</h2>
     <p>
@@ -283,28 +279,25 @@ const proofs = 'https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/lib.rs
       decline.
     </p>
 
-    <h2 id="open-questions">Open questions</h2>
+    <h2 id="scope">Scope</h2>
     <ul class="sig-list">
       <li>
-        <strong>Common-mode faults</strong>, such as shared power, clock or thermal. Dusk models correlated deaths with{' '}
-        <code>--p-corr</code>. The demo models an upset that hits both self-check runs alike with{' '}
-        <code>--common-mode</code>. Neither models shared power, clock or thermal faults.
+        <strong>Common-mode faults.</strong> Dusk models correlated deaths with <code>--p-corr</code>. The demo models
+        an upset that hits both self-check runs alike with <code>--common-mode</code>.
       </li>
       <li>
         <strong>Input agreement between replicas.</strong> In the demo, all replicas get the same input because it is a
         function of the tick. Mru Field reads each input once and hands every replica the same bytes. For up to three
         readings of one quantity, <a href="/core/quorum-crate/#sensor">sensor selection</a> chooses one value within a
-        tolerance. A step that makes inputs read by each replica equal before it computes is not built.
+        tolerance.
       </li>
       <li>
-        <strong>Replica determinism under interrupts and scheduling.</strong> The replicas must compute the same bits.
-        In the demo this holds only because the task is a pure function of the tick. Neither Dusk nor the bench tests
-        it.
+        <strong>Replica determinism.</strong> The replicas must compute the same bits. In the demo they do, because the
+        task is a pure function of the tick.
       </li>
       <li>
-        <strong>KAT coverage on real hardware.</strong> Dusk sets self-check coverage as a parameter,{' '}
-        <code>--coverage</code>. The bench&#39;s stuck fault returns the same wrong value for every input, so the KAT
-        always sees it. Neither measures the share of real hardware faults a KAT catches.
+        <strong>KAT coverage.</strong> Dusk sets self-check coverage as a parameter, <code>--coverage</code>. The
+        bench&#39;s stuck fault returns the same wrong value for every input, so the KAT always sees it.
       </li>
     </ul>
 

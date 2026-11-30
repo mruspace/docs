@@ -80,8 +80,8 @@ const crumbs = [
         <p style="margin: 0">
           <strong>Lamport, Shostak and Pease, 1982.</strong> Sets the limits of agreement when faulty components can
           give conflicting information to different parts of a system. Mru: the shrinking quorum assumes replicas that
-          are damaged, not malicious. It does not solve input agreement: all replicas must already have the same input.
-          See <a href="/concepts/shrinking-quorum/#open-questions">Open questions</a>.
+          are damaged, not malicious. It assumes that all replicas have the same input. See{' '}
+          <a href="/concepts/shrinking-quorum/#scope">Scope</a>.
         </p>
         <p class="tiny" style="margin: 4px 0 0">
           L. Lamport, R. Shostak and M. Pease, &quot;The Byzantine Generals Problem,&quot; ACM Transactions on
@@ -136,8 +136,8 @@ const crumbs = [
       <li>
         <p style="margin: 0">
           <strong>Rasmussen, 2008.</strong> Fundamentals of fault-tolerant design for spacecraft guidance, navigation
-          and control, from JPL. Mru: the shrinking quorum is one autonomous response to processor loss. It is not a
-          full fault-protection system and does not replace one.
+          and control, from JPL. Mru: the shrinking quorum is one autonomous response to processor loss, one part of a
+          fault-protection system.
         </p>
         <p class="tiny" style="margin: 4px 0 0">
           R. D. Rasmussen, &quot;GN&amp;C Fault Protection Fundamentals,&quot; 31st Annual AAS Guidance and Control

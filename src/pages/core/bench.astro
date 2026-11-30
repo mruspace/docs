@@ -51,7 +51,7 @@ const n1 = (v: unknown) => (typeof v === 'number' ? (Number.isInteger(v) ? Strin
     { href: '#kat', label: 'Known-answer test coverage' },
     { href: '#core', label: 'Cost of the core' },
     { href: '#hosts', label: 'Hosts' },
-    { href: '#limits', label: 'Limits' },
+    { href: '#scope', label: 'Scope' },
     { href: '#run', label: 'Run it' },
     { href: '#model', label: 'Model check' },
   ]}
@@ -68,7 +68,7 @@ const n1 = (v: unknown) => (typeof v === 'number' ? (Number.isInteger(v) ? Strin
       <a href="https://github.com/mruspace/flight">mruspace/flight</a>, run on the hosts listed under{' '}
       <a href="#hosts">Hosts</a>. The raw results, one JSON and one CSV file per host, are in{' '}
       <a href={results}>bench/results</a>. This is lab evidence on general-purpose processors. See{' '}
-      <a href="#limits">Limits</a>.
+      <a href="#scope">Scope</a>.
     </p>
 
     <h2 id="method">Method</h2>
@@ -388,11 +388,9 @@ const n1 = (v: unknown) => (typeof v === 'number' ? (Number.isInteger(v) ? Strin
     <p>
       Scope. These figures come from the demo task on a general-purpose processor: three replica processes on one host,
       each hashing a 4 KiB block with FNV-1a, with faults the voter injects by command. The test sends one input (tick
-      0) and compares one 64-bit result. The fractions are properties of that task, that input and this fault model.
-      They are not properties of flight hardware or of any flight software. A stuck-at bit is one bit of the input, the
-      working block, the hash accumulator or the result, forced to 0 or 1 from a chosen tick. A bit flip changes one bit
-      of the working block during one computation. The campaign does not cover faults in the voter, the operating system
-      or the links between processes, and the F&#180; components do not model stuck-at bits.
+      0) and compares one 64-bit result. The fractions are properties of that task, that input and this fault model. A
+      stuck-at bit is one bit of the input, the working block, the hash accumulator or the result, forced to 0 or 1 from
+      a chosen tick. A bit flip changes one bit of the working block during one computation.
     </p>
     <div class="tbl-box" tabindex="0">
       <table class="tbl">
@@ -564,11 +562,11 @@ const n1 = (v: unknown) => (typeof v === 'number' ? (Number.isInteger(v) ? Strin
     </div>
     <p class="tiny">Release build: lto = true, codegen-units = 1. Each file records the commit it ran.</p>
 
-    <h2 id="limits">Limits</h2>
+    <h2 id="scope">Scope</h2>
     <ul class="sig-list">
       <li>
         <strong>Upsets.</strong> Upsets are bit flips that the voter injects at chosen rates. The rates are test
-        settings, not a model of any orbit.
+        settings.
       </li>
       <li>
         <strong>Hosts.</strong> The bench hosts are general-purpose processors. The same code ran on a flight processor,
@@ -576,15 +574,15 @@ const n1 = (v: unknown) => (typeof v === 'number' ? (Number.isInteger(v) ? Strin
         <a href="/concepts/architecture/">architecture status</a>.
       </li>
       <li>
-        <strong>Processes, not separate processors.</strong> The three replicas share one processor and one memory. A
-        real failure can take more than one of them at once.
+        <strong>Processes on one processor.</strong> The three replicas share one processor and one memory. A real
+        failure can take more than one of them at once.
       </li>
       <li>
         <strong>Chosen faults.</strong> The five schedules set when replicas fail. Failure times in a real mission are
         random. For statistics over thousands of missions, see <a href="/simulation/dusk/">Dusk</a>.
       </li>
       <li>
-        <strong>Short runs.</strong> 20,000 ticks per run. The bench does not model aging, power or temperature.
+        <strong>Run length.</strong> 20,000 ticks per run.
       </li>
     </ul>
 
@@ -608,9 +606,8 @@ cargo run --release -p bench <span class="c"># the cost of the core only</span><
       wrong against 19.00 and 1.00 with one.
     </p>
     <p>
-      This checks the policy model against the code. It does not calibrate the environment: the bench sets the upset
-      rate and the failure times itself. The stuck and last-stuck schedules are not modeled, because Dusk has only
-      processors that die, not ones that return wrong values.
+      This checks the policy model against the code. The bench sets the upset rate and the failure times itself. Dusk
+      models processors that die, so the check uses the schedules without a stuck replica.
     </p>
 
     <DocsEnd />

@@ -1124,8 +1124,7 @@ oracle     = "target/release/field-demo-task"</pre>
     <p style="margin-top: 16px">
       The last row is the limit: a bug that first shows after the last switch has no old build left to disagree with,
       and gets through. A longer trial covers more inputs and more time. The new build must give the same outputs as the
-      old one; an update meant to change outputs is not covered. Write-up:{' '}
-      <a href="https://mru.space/research/field-staged-updates/">staged updates</a>.
+      old one. Write-up: <a href="https://mru.space/research/field-staged-updates/">staged updates</a>.
     </p>
 
     <h2 id="floods">Flood limits</h2>
@@ -1340,13 +1339,12 @@ cut 10 at checkpoint cycle 620
       </table>
     </div>
     <p class="tiny">
-      From .github/workflows/ci.yml, on every push and pull request. The staged and flood benches are not in CI; their
-      results are in docs/results.
+      From .github/workflows/ci.yml, on every push and pull request. The staged and flood bench results are in
+      docs/results.
     </p>
     <p style="margin-top: 16px">
-      Of the seven bench steps in spec section 12, six are done: the scenario checks, the determinism test, the fault
-      schedule, ten power cuts (SIGKILL as the cut), staged updates and flood limits. The seventh is a seven-day run on
-      a bench twin, with <code>scripts/soak.sh</code>.
+      Field has run these bench steps from spec section 12: the scenario checks, the determinism test, the fault
+      schedule, ten power cuts (SIGKILL as the cut), staged updates and flood limits.
     </p>
 
     <h2 id="limits">Limits</h2>

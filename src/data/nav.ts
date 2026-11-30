@@ -53,7 +53,7 @@ export const NAV: NavGroup[] = [
       { id: 'dfp', label: 'Degradation-first', href: '/concepts/shrinking-quorum/#degradation-first' },
       { id: 'quorum', label: 'Shrinking quorum', href: '/concepts/shrinking-quorum/' },
       { id: 'gdi', label: 'Graceful Degradation Index', href: '/concepts/shrinking-quorum/#gdi' },
-      { id: 'layers', label: 'Layers 0 to 5', href: '/concepts/architecture/' },
+      { id: 'layers', label: 'Architecture status', href: '/concepts/architecture/' },
       { id: 'prior', label: 'Prior art', href: '/concepts/prior-art/' },
       { id: 'qual', label: 'Standards', href: '/concepts/qualification/' },
     ],
@@ -115,19 +115,19 @@ export const PAGES: DocPage[] = [
   {
     path: '/concepts/shrinking-quorum/',
     short: 'Shrinking quorum',
-    updated: '2026-11-18',
+    updated: '2026-11-30',
     file: 'src/pages/concepts/shrinking-quorum.astro',
   },
   {
     path: '/concepts/architecture/',
     short: 'Architecture status',
-    updated: '2026-11-29',
+    updated: '2026-11-30',
     file: 'src/pages/concepts/architecture.astro',
   },
   {
     path: '/concepts/prior-art/',
     short: 'Prior art',
-    updated: '2026-10-11',
+    updated: '2026-11-30',
     file: 'src/pages/concepts/prior-art.astro',
   },
   {
@@ -139,7 +139,7 @@ export const PAGES: DocPage[] = [
   {
     path: '/core/quorum-crate/',
     short: 'The quorum crate',
-    updated: '2026-11-18',
+    updated: '2026-11-30',
     source: 'quorum/src/lib.rs, quorum/src/sensor.rs',
     file: 'src/pages/core/quorum-crate.astro',
   },
@@ -153,25 +153,25 @@ export const PAGES: DocPage[] = [
   {
     path: '/core/fprime/',
     short: 'F´ components',
-    updated: '2026-11-18',
+    updated: '2026-11-30',
     source: 'fprime/Mru/Components',
     file: 'src/pages/core/fprime.astro',
   },
   {
     path: '/core/bench/',
     short: 'Bench',
-    updated: '2026-11-29',
+    updated: '2026-11-30',
     source: 'scripts/bench.sh',
     file: 'src/pages/core/bench.astro',
   },
   {
     path: '/field/',
     short: 'Mru Field',
-    updated: '2026-11-29',
+    updated: '2026-11-30',
     source: 'field docs/spec.md',
     file: 'src/pages/field/index.astro',
   },
-  { path: '/simulation/dusk/', short: 'Dusk', updated: '2026-10-11', file: 'src/pages/simulation/dusk.astro' },
+  { path: '/simulation/dusk/', short: 'Dusk', updated: '2026-11-30', file: 'src/pages/simulation/dusk.astro' },
   { path: '/lab/2049/', short: 'Mru 2049', updated: '2026-09', file: 'src/pages/lab/2049.astro' },
 ];
 

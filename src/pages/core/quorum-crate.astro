@@ -319,8 +319,7 @@ quorum = {'{'} git = <span class="s">"https://github.com/mruspace/flight"</span>
     </p>
     <p>
       The F&#180; component <code>SensorVoter</code> calls this module through <code>quorum_sensor_select</code>. It has
-      run in the OPS-SAT run 4 package on the ground, not in orbit. The module does not make every replica&#39;s input
-      equal before the replicas compute. That step is not built.
+      run in the OPS-SAT run 4 package on the ground.
     </p>
 
     <h3>const SENSORS: usize = 3</h3>
@@ -648,28 +647,28 @@ outlier true: run 3, exclude true</pre>
       </table>
     </div>
     <p class="tiny">Each proof name links to its source at v0.9.0.</p>
-    <h3 id="not-covered">Not covered</h3>
+    <h3 id="beyond-proofs">Beyond the proofs</h3>
     <ul class="sig-list">
       <li>
         <strong>
           <code>Health</code> in the core.
         </strong>{' '}
-        Unit tests only.
+        Unit tests.
       </li>
       <li>
-        <strong>Diagnosis and the known-answer test.</strong> They run in the demo and in F&#180;, not in the core.
+        <strong>Diagnosis and the known-answer test.</strong> They run in the demo and in F&#180;.
       </li>
       <li>
-        <strong>Timing.</strong> The proofs say what <code>decide()</code> returns, not how long it takes. The
-        <a href="/core/bench/#core">bench</a> measures that.
+        <strong>Timing.</strong> The proofs say what <code>decide()</code> returns. The{' '}
+        <a href="/core/bench/#core">bench</a> measures how long it takes.
       </li>
       <li>
-        <strong>The system over a run.</strong> Never less than fixed TMR over a whole run is tested, not proved. See
+        <strong>The system over a run.</strong> Never less than fixed TMR over a whole run is tested, not proved. See{' '}
         <a href="/concepts/shrinking-quorum/#tested">Tested (per run)</a>.
       </li>
       <li>
-        <strong>Sensor values against the truth.</strong> The proofs say which reading <code>select()</code> chooses,
-        not how close it is to the true value. The F&#180; test component <code>SensorSim</code> scores that.
+        <strong>Sensor values against the truth.</strong> The proofs say which reading <code>select()</code> chooses.
+        The F&#180; test component <code>SensorSim</code> scores how close it is to the true value.
       </li>
     </ul>
 

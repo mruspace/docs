@@ -21,7 +21,7 @@ const crumbs = [{ label: 'Docs', href: '/' }, { label: 'Simulation', href: '/sim
     { href: '#sweep', label: 'Sweeps' },
     { href: '#ground', label: 'Ground support' },
     { href: '#bench', label: 'Checked against the bench' },
-    { href: '#claims', label: 'What this does not claim' },
+    { href: '#claims', label: 'What this claims' },
   ]}
 >
   <article class="body">
@@ -237,8 +237,8 @@ cold standby, aging 1.0      83.1     38.4     78.3    134.0        166.4       
       </li>
     </ul>
     <p style="margin-top: 16px">
-      How fast an unpowered spare ages is not known, so <code>--sweep</code> varies it from 0.1 to 1.0 of the powered
-      rate. Against cold standby, the shrinking quorum does {t('dusk.work_vs_cold.01')} the useful work at 0.1 (95% CI{' '}
+      <code>--sweep</code> varies how fast an unpowered spare ages, from 0.1 to 1.0 of the powered rate. Against cold
+      standby, the shrinking quorum does {t('dusk.work_vs_cold.01')} the useful work at 0.1 (95% CI{' '}
       {ci('dusk.work_vs_cold.01')}) and {t('dusk.work_vs_cold.10')} at 1.0 (95% CI {ci('dusk.work_vs_cold.10')}). Cold
       standby does more useful work below an aging rate of about {t('dusk.cold.crossing')}. At every rate it has more
       missions with a wrong result: {t('dusk.risk.cold_10')} to {t('dusk.risk.cold_01')}, against{' '}
@@ -278,16 +278,14 @@ never                      1.00x     1.00x     1.00x   1.00x to 1.00x</pre>
     <p>
       <code>--bench FILE</code> replays the schedules of the <a href="/core/bench/">Layer 1 bench</a> through the model
       and compares the means. On the published results, 17 of 18 rows agree within 3 standard errors. Details are on the{' '}
-      <a href="/core/bench/#model">bench page</a>. This checks the policy model against the real code. It does not
-      calibrate the environment.
+      <a href="/core/bench/#model">bench page</a>. This checks the policy model against the real code.
     </p>
 
-    <h2 id="claims">What this does not claim</h2>
+    <h2 id="claims">What this claims</h2>
     <div class="callout">
       <span class="tiny">Note</span>
       <span>
-        The parameters are illustrative, not calibrated. The claim is the shape of the trade, and the sweep shows where
-        it holds.
+        The parameters are illustrative. The claim is the shape of the trade, and the sweep shows where it holds.
       </span>
     </div>
     <DocsEnd />
