@@ -55,7 +55,7 @@ export const NAV: NavGroup[] = [
       { id: 'gdi', label: 'Graceful Degradation Index', href: '/concepts/shrinking-quorum/#gdi' },
       { id: 'layers', label: 'Layers 0 to 5', href: '/concepts/architecture/' },
       { id: 'prior', label: 'Prior art', href: '/concepts/prior-art/' },
-      { id: 'qual', label: 'Qualification path', href: '/concepts/qualification/' },
+      { id: 'qual', label: 'Standards', href: '/concepts/qualification/' },
     ],
   },
   {
@@ -121,7 +121,7 @@ export const PAGES: DocPage[] = [
   {
     path: '/concepts/architecture/',
     short: 'Architecture status',
-    updated: '2026-11-18',
+    updated: '2026-11-29',
     file: 'src/pages/concepts/architecture.astro',
   },
   {
@@ -132,8 +132,8 @@ export const PAGES: DocPage[] = [
   },
   {
     path: '/concepts/qualification/',
-    short: 'Qualification path',
-    updated: '2026-11-18',
+    short: 'Standards',
+    updated: '2026-11-29',
     file: 'src/pages/concepts/qualification.astro',
   },
   {
@@ -160,14 +160,14 @@ export const PAGES: DocPage[] = [
   {
     path: '/core/bench/',
     short: 'Bench',
-    updated: '2026-10-19',
+    updated: '2026-11-29',
     source: 'scripts/bench.sh',
     file: 'src/pages/core/bench.astro',
   },
   {
     path: '/field/',
     short: 'Mru Field',
-    updated: '2026-11-18',
+    updated: '2026-11-29',
     source: 'field docs/spec.md',
     file: 'src/pages/field/index.astro',
   },

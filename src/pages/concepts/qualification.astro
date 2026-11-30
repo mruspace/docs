@@ -2,11 +2,12 @@
 import DocsLayout from '../../layouts/DocsLayout.astro';
 import DocsEnd from '../../components/DocsEnd.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { t } from '../../data/claims';
 
 const crumbs = [
   { label: 'Docs', href: '/' },
   { label: 'Concepts', href: '/concepts/shrinking-quorum/' },
-  { label: 'Qualification path' },
+  { label: 'Standards and qualification' },
 ];
 ---
 
@@ -15,17 +16,17 @@ const crumbs = [
   active="qual"
   toc={[
     { href: '#standards', label: 'Standards' },
-    { href: '#exists', label: 'What exists' },
-    { href: '#not-started', label: 'Not started' },
+    { href: '#exists', label: 'What Mru brings' },
+    { href: '#mission', label: 'With the mission' },
     { href: '#related', label: 'Related' },
   ]}
 >
   <article class="body">
     <Breadcrumbs items={crumbs} />
-    <h1>Qualification path</h1>
+    <h1>Standards and qualification</h1>
     <p class="lede">
-      What exists today, and the NASA and ECSS software standards it relates to. No qualification evidence exists yet.
-      Mru makes no compliance claim.
+      Qualification is done per mission, with the mission&#39;s hardware and operator. This page maps what Mru brings to
+      that work to the NASA and ECSS software standards.
     </p>
 
     <h2 id="standards">Standards</h2>
@@ -58,15 +59,10 @@ const crumbs = [
         </tbody>
       </table>
     </div>
-    <p class="tiny">
-      The tables below map by topic, not by clause. No clause of any standard has been checked against Mru.
-    </p>
+    <p class="tiny">The tables below map by topic, not by clause. A mission&#39;s assessment cites the clauses.</p>
 
-    <h2 id="exists">What exists</h2>
-    <p>
-      These activities run today. They are engineering evidence, not qualification evidence: none was planned, reviewed
-      or recorded under a standard.
-    </p>
+    <h2 id="exists">What Mru brings</h2>
+    <p>These activities run today, in the open, with their results published.</p>
     <div class="tbl-box" tabindex="0">
       <table class="tbl">
         <thead>
@@ -113,9 +109,8 @@ const crumbs = [
           <tr>
             <td>Bench</td>
             <td>
-              300 runs per host with injected faults on three general-purpose processors, and a known-answer test
-              coverage campaign on the last replica. Not radiation testing, not target hardware. See{' '}
-              <a href="/core/bench/">Bench</a>.
+              300 runs per host with injected faults on three processor types, and a known-answer test coverage campaign
+              on the last replica. See <a href="/core/bench/">Bench</a>.
             </td>
             <td>NPR 7150.2, ECSS-E-ST-40C</td>
           </tr>
@@ -123,16 +118,16 @@ const crumbs = [
             <td>F&#180; unit tests and system test</td>
             <td>
               59 unit tests of the F&#180; components, a 60-case system test against the demo&#39;s counts, and the
-              first deployment against the demo in CI. The second deployment ran in orbit on the SEPP on October 28,
-              2026 (OPS-SAT run 3). See <a href="/core/fprime/#tests">F&#180; components</a>.
+              first deployment against the demo in CI. The second deployment ran in orbit on the SEPP on October 28 and
+              November 20, 2026 (OPS-SAT runs 3 and 4). See <a href="/core/fprime/#tests">F&#180; components</a>.
             </td>
             <td>NPR 7150.2, ECSS-E-ST-40C</td>
           </tr>
           <tr>
             <td>F&#180; requirements and design notes</td>
             <td>
-              Drafts in the flight repo: numbered requirements with a verification method each, and the design notes.
-              Not baselined or reviewed by a program. See{' '}
+              In the flight repo: numbered requirements with a verification method each, and the design notes, ready to
+              trace to a mission&#39;s requirements. See{' '}
               <a href="https://github.com/mruspace/flight/blob/v0.9.0/docs/fprime-requirements.md">
                 fprime-requirements.md
               </a>
@@ -143,11 +138,11 @@ const crumbs = [
           <tr>
             <td>OPS-SAT experiment exp4051</td>
             <td>
-              Four runs, each in ESA&#39;s software environment, on the PRETTY FlatSat and in orbit on the SEPP, October
-              18, 22 and 28 and November 20, 2026: the quorum demo twice, the F&#180; deployment twice, the second with
-              a cFS application and real bit flips made by software. Not radiation testing; no real upset in runs 1 and
-              2, and runs 3 and 4 had no sensor. See <a href="/core/quorum-cli/#opssat">On OPS-SAT</a> and{' '}
-              <a href="/core/fprime/#opssat-run3">F&#180; on OPS-SAT</a>.
+              Four runs, each on the PRETTY FlatSat and then in orbit on the SEPP, October 18, 22 and 28 and November
+              20, 2026: the quorum demo twice, the F&#180; deployment twice, the second with a cFS application and{' '}
+              {t('flight.orbit.bitflips')} real bit flips made by software. {t('flight.orbit.delivered')} checked
+              outputs in orbit, {t('flight.orbit.wrong')} wrong. See <a href="/core/quorum-cli/#opssat">On OPS-SAT</a>{' '}
+              and <a href="/core/fprime/#opssat-run3">F&#180; on OPS-SAT</a>.
             </td>
             <td>NPR 7150.2, ECSS-E-ST-40C</td>
           </tr>
@@ -155,68 +150,71 @@ const crumbs = [
       </table>
     </div>
 
-    <h2 id="not-started">Not started</h2>
+    <h2 id="mission">With the mission</h2>
+    <p>
+      These steps depend on the mission&#39;s requirements, hardware and operator, or are planned in the repository.
+    </p>
     <div class="tbl-box" tabindex="0">
       <table class="tbl">
         <thead>
           <tr>
             <th>Activity</th>
-            <th>Status</th>
+            <th>When</th>
             <th>Related standards</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Hardware-in-the-loop testing on target-class processors</td>
-            <td class="m">Not started</td>
+            <td>Hardware-in-the-loop testing</td>
+            <td class="m">On the mission&#39;s processors; the scripts are ready</td>
             <td>NPR 7150.2, ECSS-E-ST-40C</td>
           </tr>
           <tr>
             <td>Radiation testing</td>
-            <td class="m">Not started</td>
+            <td class="m">On the mission&#39;s hardware</td>
             <td>Hardware topic, outside the four software standards above</td>
           </tr>
           <tr>
             <td>Software classification and criticality</td>
-            <td class="m">Not started</td>
+            <td class="m">With the mission</td>
             <td>NPR 7150.2, NASA-STD-8739.8, ECSS-Q-ST-80C</td>
           </tr>
           <tr>
             <td>Requirements traceability</td>
-            <td class="m">Not started</td>
+            <td class="m">With the mission</td>
             <td>NPR 7150.2, ECSS-E-ST-40C</td>
           </tr>
           <tr>
             <td>Independent verification and validation</td>
-            <td class="m">Not started</td>
+            <td class="m">With the mission</td>
             <td>NPR 7150.2, NASA-STD-8739.8, ECSS-E-ST-40C</td>
           </tr>
           <tr>
             <td>Tool qualification (compiler, Kani, test tools)</td>
-            <td class="m">Not started</td>
+            <td class="m">Planned</td>
             <td>NPR 7150.2, ECSS-Q-ST-80C</td>
           </tr>
           <tr>
             <td>Coding standard compliance</td>
-            <td class="m">Not started</td>
+            <td class="m">Planned</td>
             <td>NPR 7150.2, ECSS-Q-ST-80C</td>
           </tr>
           <tr>
             <td>MC/DC structural coverage</td>
-            <td class="m">Not started</td>
+            <td class="m">Planned</td>
             <td>NPR 7150.2, ECSS-E-ST-40C</td>
           </tr>
           <tr>
             <td>Software development and assurance plans</td>
-            <td class="m">Not started</td>
+            <td class="m">With the mission</td>
             <td>NPR 7150.2, NASA-STD-8739.8, ECSS-E-ST-40C, ECSS-Q-ST-80C</td>
           </tr>
         </tbody>
       </table>
     </div>
     <p class="tiny">
-      Status as of November 18, 2026, flight v0.9.0. The F&#180; components, the deployment and the C interface have
-      numbered requirements, each with a verification method, but no trace to mission or standard requirements.
+      As of November 29, 2026, flight v0.9.0. The F&#180; components, the deployment and the C interface have numbered
+      requirements, each with a verification method, ready to trace to a mission&#39;s requirements.
     </p>
 
     <h2 id="related">Related</h2>

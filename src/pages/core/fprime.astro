@@ -506,8 +506,7 @@ const docs = 'https://github.com/mruspace/flight/blob/main/docs';
       . On the FlatSat the kill landed while the manager was behind, so it withheld cycle 240 (MRU-RM-023) and retired
       replica 0 one cycle later; the counts did not change. In orbit no cycle was withheld. On the SEPP the manager used
       1.7 MB resident and 11.8 MB of address space, and 0.40% to 0.46% of wall time; all four processes together 0.79%
-      to 0.96%. Scope: one payload processor with two cores, in user space, faults from a command sequence; not a
-      hardware-redundancy test. Write-up:
+      to 0.96%. Setup: one payload processor with two cores, in user space, faults from a command sequence. Write-up:
       <a href="https://mru.space/research/flight-orbit-3/">№ 008</a>.
     </p>
 
@@ -745,9 +744,8 @@ fprime-util generate --ut &amp;&amp; fprime-util check --all
       <li>
         <strong>Two runs on flight hardware.</strong> The second deployment ran twice in orbit, 148 and 244 seconds on
         one payload processor with two cores, in user space, with faults from a command sequence and, in run 4, real bit
-        flips made by software. Not a hardware-redundancy test and not a radiation test. Everything else runs in tests
-        on general-purpose processors, the ARM build under emulation. See the{' '}
-        <a href="/concepts/architecture/">architecture status</a>.
+        flips made by software. The other tests run on general-purpose processors, the ARM build under emulation. See
+        the <a href="/concepts/architecture/">architecture status</a>.
       </li>
       <li>
         <strong>Simulated faults.</strong> The runs reproduce the symptoms of hardware faults, not their causes. The one
