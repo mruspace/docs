@@ -441,10 +441,10 @@ outlier true: run 3, exclude true</pre>
 
     <h2 id="proofs">Kani proofs</h2>
     <p>
-      16 proofs in the workspace. Nine are on the crate: four on <code>decide()</code> and five on sensor selection in
-      <code>quorum::sensor</code>. Seven are on the C interface in <code>quorum-ffi</code>. CI runs
+      16 proofs in the workspace. Nine are on the crate: four on <code>decide()</code> and five on sensor selection in{' '}
+      <code>quorum::sensor</code>. Seven are on the C interface in <code>quorum-ffi</code>. CI runs{' '}
       <code>cargo kani -p quorum -p quorum-ffi</code> on every change. On the v0.9.0 commit it verified all 16, with 0
-      failures. In the <code>decide()</code> proofs, each reply is any of <code>Absent</code>, <code>Single</code> or
+      failures. In the <code>decide()</code> proofs, each reply is any of <code>Absent</code>, <code>Single</code> or{' '}
       <code>Pair</code>, with any <code>u64</code> values.
     </p>
     <div class="tbl-box" tabindex="0">
