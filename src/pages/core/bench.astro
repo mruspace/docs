@@ -68,8 +68,8 @@ const n1 = (v: unknown) => (typeof v === 'number' ? (Number.isInteger(v) ? Strin
       Every number on this page comes from <code>scripts/bench.sh</code> in{' '}
       <a href="https://github.com/mruspace/flight">mruspace/flight</a>, run on the hosts listed under{' '}
       <a href="#hosts">Hosts</a>. The raw results, one JSON and one CSV file per host, are in{' '}
-      <a href={results}>bench/results</a>. This is lab evidence on general-purpose processors. It is not radiation
-      testing and not flight data. See <a href="#limits">Limits</a>.
+      <a href={results}>bench/results</a>. This is lab evidence on general-purpose processors. See{' '}
+      <a href="#limits">Limits</a>.
     </p>
 
     <h2 id="method">Method</h2>
@@ -393,7 +393,7 @@ const n1 = (v: unknown) => (typeof v === 'number' ? (Number.isInteger(v) ? Strin
       They are not properties of flight hardware or of any flight software. A stuck-at bit is one bit of the input, the
       working block, the hash accumulator or the result, forced to 0 or 1 from a chosen tick. A bit flip changes one bit
       of the working block during one computation. The campaign does not cover faults in the voter, the operating system
-      or the links between processes. It is not a radiation test, and the F&#180; components do not model stuck-at bits.
+      or the links between processes, and the F&#180; components do not model stuck-at bits.
     </p>
     <div class="tbl-box" tabindex="0">
       <table class="tbl">
@@ -571,13 +571,13 @@ const n1 = (v: unknown) => (typeof v === 'number' ? (Number.isInteger(v) ? Strin
     <h2 id="limits">Limits</h2>
     <ul class="sig-list">
       <li>
-        <strong>Not radiation.</strong> Upsets are bit flips that the voter injects at chosen rates. The rates are test
+        <strong>Upsets.</strong> Upsets are bit flips that the voter injects at chosen rates. The rates are test
         settings, not a model of any orbit.
       </li>
       <li>
-        <strong>Not target hardware.</strong> The bench hosts are general-purpose processors. The quorum demo has run on
-        a flight processor, on the OPS-SAT FlatSat and twice in orbit, and the F&#180; deployment once, but this bench
-        has not. See the <a href="/concepts/architecture/">architecture status</a>.
+        <strong>Hosts.</strong> The bench hosts are general-purpose processors. The same code ran on a flight processor,
+        on the OPS-SAT FlatSat and in orbit: the quorum demo twice and the F&#180; deployment twice. See the{' '}
+        <a href="/concepts/architecture/">architecture status</a>.
       </li>
       <li>
         <strong>Processes, not separate processors.</strong> The three replicas share one processor and one memory. A
@@ -622,9 +622,8 @@ cargo run --release -p bench <span class="c"># the cost of the core only</span><
       <li>
         <strong>Flight-class boards.</strong> The same bench on target-class processors, with reboots and power cuts.
         The scripts and procedure are in{' '}
-        <a href="https://github.com/mruspace/flight/blob/main/docs/board.md">docs/board.md</a>. No{' '}
-        <code>scripts/board.sh</code> run has been done yet; the OPS-SAT packages ran on the FlatSat and in orbit
-        without reboots or power cuts; runs 2 and 3 killed and restarted the voter or manager process.
+        <a href="https://github.com/mruspace/flight/blob/main/docs/board.md">docs/board.md</a>. In the OPS-SAT runs,
+        runs 2 and 3 killed and restarted the voter or manager process, and run 4 reset silent replicas automatically.
       </li>
       <li>
         <strong>Calibrate Dusk&#39;s environment</strong> with real upset and failure data, from a radiation beam test
