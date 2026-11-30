@@ -19,7 +19,6 @@ const crumbs = [
     { href: '#layer1', label: 'Layer 1, part by part' },
     { href: '#shared', label: 'Shared parts' },
     { href: '#products', label: 'Products and research' },
-    { href: '#next', label: 'What comes next' },
     { href: '#related', label: 'Related' },
   ]}
 >
@@ -108,7 +107,7 @@ const crumbs = [
     <h2 id="layer1">Layer 1, part by part</h2>
     <p>
       Section 8 gives Layer 1 five parts. The shrinking quorum and the health registry are built and have flown. The
-      other three are planned.
+      other three are designs in the whitepaper.
     </p>
     <div class="tbl-box" tabindex="0">
       <table class="tbl">
@@ -140,31 +139,32 @@ const crumbs = [
             <td>
               <code>quorum::Health</code> counts strikes per replica. Three strikes within 200 ticks start a
               known-answer test, which retires or clears the replica. The F&#180; component <code>HealthRegistry</code>{' '}
-              holds the record. The whitepaper&#39;s score of error rate, response time and gate use is planned.{' '}
-              <code>quorum::Health</code> ran in all four OPS-SAT runs in orbit and retired each stuck replica. The
-              retired replica stayed retired across a kill and a resume from a checkpoint in run 2, and across a kill
-              and a restore from the F&#180; manager&#39;s state file in run 3, with <code>HealthRegistry</code>.
+              holds the record. <code>quorum::Health</code> ran in all four OPS-SAT runs in orbit and retired each stuck
+              replica. The retired replica stayed retired across a kill and a resume from a checkpoint in run 2, and
+              across a kill and a restore from the F&#180; manager&#39;s state file in run 3, with{' '}
+              <code>HealthRegistry</code>.
             </td>
           </tr>
           <tr>
             <td>Memory scrubbing</td>
             <td>
-              Planned as the F&#180; <code>ScrubScheduler</code>. The demo&#39;s radiation sensor checks a memory block
-              for bit flips. It counts upsets. It does not scrub.
+              Designed in the whitepaper. The demo&#39;s radiation sensor checks a memory block for bit flips. It counts
+              upsets. It does not scrub.
             </td>
           </tr>
           <tr>
             <td>Hardware inventory and cannibalization</td>
             <td>
-              Planned. <code>RedundancyManager</code> can admit a spare into a replica slot after a known-answer test;
-              choosing when is the inventory&#39;s job. Dusk models salvaged spares in simulation only.
+              Designed in the whitepaper. <code>RedundancyManager</code> can admit a spare into a replica slot after a
+              known-answer test; choosing when is the inventory&#39;s job. Dusk models salvaged spares in simulation
+              only.
             </td>
           </tr>
           <tr>
             <td>Power accountant</td>
             <td>
-              Planned as the F&#180; <code>PowerAccountant</code>. <code>RedundancyManager</code> can put a replica on
-              standby, the hook it will use.
+              Designed in the whitepaper. <code>RedundancyManager</code> can put a replica on standby, the hook it will
+              use.
             </td>
           </tr>
         </tbody>
@@ -191,7 +191,7 @@ const crumbs = [
           <tr>
             <td>Duty-cycle scheduler</td>
             <td class="m">§4.5</td>
-            <td>Designed in the whitepaper, which does not yet assign it to a layer.</td>
+            <td>Designed in the whitepaper.</td>
           </tr>
           <tr>
             <td>Memory tiers</td>
@@ -201,7 +201,7 @@ const crumbs = [
           <tr>
             <td>Degradation model and mission phases</td>
             <td class="m">§13</td>
-            <td>Designed in the whitepaper. Dusk models processor loss; the power phases are planned.</td>
+            <td>Designed in the whitepaper. Dusk models processor loss.</td>
           </tr>
           <tr class="hl">
             <td>Simulation framework</td>
@@ -216,7 +216,7 @@ const crumbs = [
     </div>
     <p style="margin-top: 16px">
       Section 14 names six metrics. Dusk reports useful work, wrong results and the day output ends, which is survival
-      duration. The other five need power and science models that Dusk does not have yet. Dusk&#39;s parameters are
+      duration. The other five need power and science models that Dusk does not have. Dusk&#39;s parameters are
       illustrative, not calibrated. The <a href="/core/bench/">bench</a> measures useful work, survival and the Graceful
       Degradation Index on real processes.
     </p>
@@ -249,24 +249,6 @@ const crumbs = [
       <li>
         <strong>Mru 2049</strong> is not part of the layers. It is a <a href="/lab/2049/">browser flight simulator</a>{' '}
         on real astronomical data.
-      </li>
-    </ul>
-
-    <h2 id="next">What comes next</h2>
-    <p>In order:</p>
-    <ul class="sig-list">
-      <li>
-        <strong>Run the full bench on target-class processors.</strong> The quorum demo ran twice and the F&#180;
-        deployment twice on a flight processor, on the FlatSat and in orbit. Next is the 300-run{' '}
-        <a href="/core/bench/">bench</a> on boards, with reboots and power cuts.
-      </li>
-      <li>
-        <strong>Calibrate Dusk</strong> with radiation or flight data. Its policy model is already{' '}
-        <a href="/core/bench/#model">checked against the bench</a>.
-      </li>
-      <li>
-        <strong>Specify Layer 0.</strong> The instruction set, the format of behavior programs, the integrity check
-        against Tier 0, and the properties to prove. Code starts after the specification.
       </li>
     </ul>
 
