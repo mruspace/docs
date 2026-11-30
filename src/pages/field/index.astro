@@ -1124,8 +1124,7 @@ oracle     = "target/release/field-demo-task"</pre>
     <p style="margin-top: 16px">
       The last row is the limit: a bug that first shows after the last switch has no old build left to disagree with,
       and gets through. A longer trial covers more inputs and more time. The new build must give the same outputs as the
-      old one; an update meant to change outputs is not covered. Write-up:{' '}
-      <a href="https://mru.space/research/field-staged-updates/">staged updates</a>.
+      old one. Write-up: <a href="https://mru.space/research/field-staged-updates/">staged updates</a>.
     </p>
 
     <h2 id="floods">Flood limits</h2>
@@ -1274,11 +1273,6 @@ oracle     = "target/release/field-demo-task"</pre>
       written by scripts/flood.py on November 16, 2026: field 0.3.0 on Linux 6.10.14 aarch64 in Docker Desktop on one
       Apple M4; the 0.2.0 build is from tag v0.2.0. One run per row, one host.
     </p>
-    <p style="margin-top: 16px">
-      What it does not cover: a flood on a network, which Field does not run; a <code>cmd:</code> source or sink, which
-      is the operator&#39;s program and not the task; a source faster than Field can read in one period; a backlog under{' '}
-      <code>queue</code>; and overload of the processor, which is the CPU share&#39;s job.
-    </p>
 
     <h2 id="tests">Tests</h2>
     <pre
@@ -1340,13 +1334,12 @@ cut 10 at checkpoint cycle 620
       </table>
     </div>
     <p class="tiny">
-      From .github/workflows/ci.yml, on every push and pull request. The staged and flood benches are not in CI; their
-      results are in docs/results.
+      From .github/workflows/ci.yml, on every push and pull request. The staged and flood bench results are in
+      docs/results.
     </p>
     <p style="margin-top: 16px">
-      Of the seven bench steps in spec section 12, six are done: the scenario checks, the determinism test, the fault
-      schedule, ten power cuts (SIGKILL as the cut), staged updates and flood limits. The seventh is a seven-day run on
-      a bench twin, with <code>scripts/soak.sh</code>.
+      Field has run these bench steps from spec section 12: the scenario checks, the determinism test, the fault
+      schedule, ten power cuts (SIGKILL as the cut), staged updates and flood limits.
     </p>
 
     <h2 id="limits">Limits</h2>

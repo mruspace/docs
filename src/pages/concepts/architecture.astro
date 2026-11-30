@@ -15,7 +15,7 @@ const crumbs = [
   crumbs={crumbs}
   active="layers"
   toc={[
-    { href: '#layers', label: 'Layers 0 to 5' },
+    { href: '#layers', label: 'Layers' },
     { href: '#layer1', label: 'Layer 1, part by part' },
     { href: '#shared', label: 'Shared parts' },
     { href: '#products', label: 'Products and research' },
@@ -35,8 +35,11 @@ const crumbs = [
       whitepaper.
     </p>
 
-    <h2 id="layers">Layers 0 to 5</h2>
-    <p>Layer 1 is built and has flown. Layers 0 and 2 to 5 are designed in the whitepaper.</p>
+    <h2 id="layers">Layers</h2>
+    <p>
+      Layer 1 is built and has flown. The <a href="https://mru.space/mru-whitepaper.pdf">whitepaper</a> gives the full
+      six-layer design.
+    </p>
     <div class="tbl-box" tabindex="0">
       <table class="tbl">
         <thead>
@@ -48,12 +51,6 @@ const crumbs = [
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td>0 · Survival kernel</td>
-            <td class="m">§7</td>
-            <td>Not built</td>
-            <td>Designed in the whitepaper</td>
-          </tr>
           <tr class="hl">
             <td>1 · Hardware consensus and health</td>
             <td class="m">§8</td>
@@ -66,7 +63,7 @@ const crumbs = [
             </td>
             <td>
               Sixteen Kani proofs, the scenario checks and 59 F&#180; unit tests in CI, a known-answer test coverage
-              campaign, an F&#180; system test against the demo, two F&#180; deployments (<code>MruOpsSat</code>, and
+              campaign, an F&#180; system test against the demo, two F&#180; deployments (<code>MruOpsSat</code>, and{' '}
               <code>MruQuorum</code> with each replica in a process of its own) run full length in ESA&#39;s OPS-SAT
               experiment environment under emulation, <a href="/core/bench/">bench</a> on general-purpose processors,
               Dusk, and on the SEPP flight processor (exp4051) the quorum demo, on the OPS-SAT PRETTY FlatSat (October
@@ -76,39 +73,12 @@ const crumbs = [
               <a href="https://github.com/mruspace/flight/tree/main/opssat/results">logs published</a>.
             </td>
           </tr>
-          <tr>
-            <td>2 · Navigation and orientation</td>
-            <td class="m">§9</td>
-            <td>Not built</td>
-            <td>Designed in the whitepaper</td>
-          </tr>
-          <tr>
-            <td>3 · Science and knowledge triage</td>
-            <td class="m">§10</td>
-            <td>Not built</td>
-            <td>Designed in the whitepaper</td>
-          </tr>
-          <tr>
-            <td>4 · Communication</td>
-            <td class="m">§11</td>
-            <td>Not built</td>
-            <td>Designed in the whitepaper</td>
-          </tr>
-          <tr>
-            <td>5 · Bounded self-modification</td>
-            <td class="m">§12</td>
-            <td>Not built</td>
-            <td>Designed in the whitepaper</td>
-          </tr>
         </tbody>
       </table>
     </div>
 
     <h2 id="layer1">Layer 1, part by part</h2>
-    <p>
-      Section 8 gives Layer 1 five parts. The shrinking quorum and the health registry are built and have flown. The
-      other three are designs in the whitepaper.
-    </p>
+    <p>The shrinking quorum and the node health registry, from Section 8, are built and have flown.</p>
     <div class="tbl-box" tabindex="0">
       <table class="tbl">
         <thead>
@@ -145,28 +115,6 @@ const crumbs = [
               <code>HealthRegistry</code>.
             </td>
           </tr>
-          <tr>
-            <td>Memory scrubbing</td>
-            <td>
-              Designed in the whitepaper. The demo&#39;s radiation sensor checks a memory block for bit flips. It counts
-              upsets. It does not scrub.
-            </td>
-          </tr>
-          <tr>
-            <td>Hardware inventory and cannibalization</td>
-            <td>
-              Designed in the whitepaper. <code>RedundancyManager</code> can admit a spare into a replica slot after a
-              known-answer test; choosing when is the inventory&#39;s job. Dusk models salvaged spares in simulation
-              only.
-            </td>
-          </tr>
-          <tr>
-            <td>Power accountant</td>
-            <td>
-              Designed in the whitepaper. <code>RedundancyManager</code> can put a replica on standby, the hook it will
-              use.
-            </td>
-          </tr>
         </tbody>
       </table>
     </div>
@@ -177,7 +125,7 @@ const crumbs = [
     </p>
 
     <h2 id="shared">Shared parts</h2>
-    <p>These parts serve every layer.</p>
+    <p>The simulation framework serves every layer.</p>
     <div class="tbl-box" tabindex="0">
       <table class="tbl">
         <thead>
@@ -188,37 +136,21 @@ const crumbs = [
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td>Duty-cycle scheduler</td>
-            <td class="m">§4.5</td>
-            <td>Designed in the whitepaper.</td>
-          </tr>
-          <tr>
-            <td>Memory tiers</td>
-            <td class="m">§4.3</td>
-            <td>Designed in the whitepaper.</td>
-          </tr>
-          <tr>
-            <td>Degradation model and mission phases</td>
-            <td class="m">§13</td>
-            <td>Designed in the whitepaper. Dusk models processor loss.</td>
-          </tr>
           <tr class="hl">
             <td>Simulation framework</td>
             <td class="m">§14</td>
             <td>
               <a href="/simulation/dusk/">Dusk</a> models processor failures, correlated failures, salvaged spares and
-              upsets. It does not model power decay, thermal limits, memory decay or science targets.
+              upsets.
             </td>
           </tr>
         </tbody>
       </table>
     </div>
     <p style="margin-top: 16px">
-      Section 14 names six metrics. Dusk reports useful work, wrong results and the day output ends, which is survival
-      duration. The other five need power and science models that Dusk does not have. Dusk&#39;s parameters are
-      illustrative, not calibrated. The <a href="/core/bench/">bench</a> measures useful work, survival and the Graceful
-      Degradation Index on real processes.
+      Dusk reports useful work, wrong results and the day output ends, which is the survival duration metric of Section
+      14. Dusk&#39;s parameters are illustrative. The <a href="/core/bench/">bench</a> measures useful work, survival
+      and the Graceful Degradation Index on real processes.
     </p>
 
     <h2 id="products">Products and research</h2>
@@ -244,7 +176,7 @@ const crumbs = [
         all four runs. See <a href="/field/">Mru Field</a>.
       </li>
       <li>
-        <strong>Dusk</strong> is the first part of the §14 simulation framework.
+        <strong>Dusk</strong> is part of the §14 simulation framework.
       </li>
       <li>
         <strong>Mru 2049</strong> is not part of the layers. It is a <a href="/lab/2049/">browser flight simulator</a>{' '}

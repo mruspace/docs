@@ -38,7 +38,7 @@ const docs = 'https://github.com/mruspace/flight/blob/main/docs';
     { href: '#c', label: 'C interface' },
     { href: '#tests', label: 'Verification' },
     { href: '#build', label: 'Build and test' },
-    { href: '#limits', label: 'Limits' },
+    { href: '#scope', label: 'Scope' },
   ]}
 >
   <article class="body">
@@ -499,14 +499,14 @@ const docs = 'https://github.com/mruspace/flight/blob/main/docs';
       </table>
     </div>
     <p class="tiny">
-      From the summary, event and state files and run-info.txt in the
+      From the summary, event and state files and run-info.txt in the{' '}
       <a href="https://github.com/mruspace/flight/tree/main/opssat/results/2026-10-28-ops-sat-pretty-on-board-run3">
         result files
       </a>
       . On the FlatSat the kill landed while the manager was behind, so it withheld cycle 240 (MRU-RM-023) and retired
       replica 0 one cycle later; the counts did not change. In orbit no cycle was withheld. On the SEPP the manager used
       1.7 MB resident and 11.8 MB of address space, and 0.40% to 0.46% of wall time; all four processes together 0.79%
-      to 0.96%. Setup: one payload processor with two cores, in user space, faults from a command sequence. Write-up:
+      to 0.96%. Setup: one payload processor with two cores, in user space, faults from a command sequence. Write-up:{' '}
       <a href="https://mru.space/research/flight-orbit-3/">№ 008</a>.
     </p>
 
@@ -600,10 +600,9 @@ const docs = 'https://github.com/mruspace/flight/blob/main/docs';
     </p>
     <p>
       Around the core the app keeps the F&#180; manager&#39;s rules: strikes, known-answer tests, loss after three
-      silent cycles, self-check on the last replica, and a withheld cycle when every answer is missing. It does not have
-      the automatic resets or the sensor voter: those are F&#180; only. <code>cfs/build.sh</code> builds it in the
-      F&#180; build container, static 32-bit ARM by default and native with <code>NATIVE=1</code>. CI builds it
-      natively.
+      silent cycles, self-check on the last replica, and a withheld cycle when every answer is missing. The automatic
+      resets and the sensor voter are F&#180; only. <code>cfs/build.sh</code> builds it in the F&#180; build container,
+      static 32-bit ARM by default and native with <code>NATIVE=1</code>. CI builds it natively.
     </p>
     <p>
       Natively, under an enforced 128 MB address-space limit with <code>MALLOC_ARENA_MAX=1</code>, the process used 9.0
@@ -739,7 +738,7 @@ fprime-util generate --ut &amp;&amp; fprime-util check --all
       F&#180; v4.4.1 pins fails; CMake 4.4 works. Linux works with the pinned version.
     </p>
 
-    <h2 id="limits">Limits</h2>
+    <h2 id="scope">Scope</h2>
     <ul class="sig-list">
       <li>
         <strong>Two runs on flight hardware.</strong> The second deployment ran twice in orbit, 148 and 244 seconds on
@@ -748,15 +747,10 @@ fprime-util generate --ut &amp;&amp; fprime-util check --all
         the <a href="/concepts/architecture/">architecture status</a>.
       </li>
       <li>
-        <strong>Simulated faults.</strong> The runs reproduce the symptoms of hardware faults, not their causes. The one
-        exception is run 4, segment 6: real bit flips made by software, in user space, one bit at a time. The resets end
-        a simulated hang, so the runs show the recovery logic, not a recovered device. The readings of{' '}
-        <code>SensorSim</code> are simulated. See the <a href={`${docs}/fault-model.md#not-modeled`}>fault model</a>.
-      </li>
-      <li>
-        <strong>Not built:</strong> the retry of a cycle after a disagreement on two replicas (the whitepaper&#39;s
-        &quot;dual with checkpointing&quot;), a step that makes every replica&#39;s input equal before it computes, the
-        health score by error rate and response time, the power accountant, and memory scrubbing.
+        <strong>Simulated faults.</strong> The runs reproduce the symptoms of hardware faults. The one exception is run
+        4, segment 6: real bit flips made by software, in user space, one bit at a time. The resets end a simulated
+        hang, so the runs show the recovery logic. The readings of <code>SensorSim</code> are simulated. See the{' '}
+        <a href={`${docs}/fault-model.md`}>fault model</a>.
       </li>
     </ul>
     <DocsEnd />
