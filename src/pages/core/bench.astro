@@ -255,10 +255,10 @@ const n1 = (v: unknown) => (typeof v === 'number' ? (Number.isInteger(v) ? Strin
     <p class="tiny">20,000 ticks per run. Results for all three upset rates are in the JSON files.</p>
     <p style="margin-top: 16px">
       In all 150 pairs of runs, the shrinking quorum delivered at least as many correct results as fixed TMR on the same
-      seed and faults. This is a test result over these runs, not a proof. On the same replies, both policies give the
-      same outcome each tick, as the <a href="/core/quorum-crate/#proofs">Kani proofs</a> show. The runs differ because
-      the shrinking quorum keeps going and retires bad replicas: TMR halts at the second loss, or, in the stuck
-      schedule, keeps comparing a good replica with a stuck one and rejects every result.
+      seed and faults. On the same replies, both policies give the same outcome each tick, as the{' '}
+      <a href="/core/quorum-crate/#proofs">Kani proofs</a> show. The runs differ because the shrinking quorum keeps
+      going and retires bad replicas: TMR halts at the second loss, or, in the stuck schedule, keeps comparing a good
+      replica with a stuck one and rejects every result.
     </p>
 
     <h2 id="wrong">Wrong results</h2>
