@@ -235,7 +235,7 @@ const docs = 'https://github.com/mruspace/flight/blob/main/docs';
     <ul class="sig-list">
       <li>
         <strong>STANDBY_REPLICA</strong> disables an ACTIVE slot to save power. It is refused if the policy could not
-        run on the slots left. A power accountant will use it; that accountant is not built.
+        run on the slots left.
       </li>
       <li>
         <strong>ADMIT_REPLICA</strong> enables a STANDBY slot, or new hardware in a RETIRED slot, and asks for its known
@@ -752,10 +752,6 @@ fprime-util generate --ut &amp;&amp; fprime-util check --all
         exception is run 4, segment 6: real bit flips made by software, in user space, one bit at a time. The resets end
         a simulated hang, so the runs show the recovery logic, not a recovered device. The readings of{' '}
         <code>SensorSim</code> are simulated. See the <a href={`${docs}/fault-model.md#not-modeled`}>fault model</a>.
-      </li>
-      <li>
-        <strong>No ground link yet.</strong> The first deployment has no communications stack. A deployment with
-        commands and telemetry from the ground is planned.
       </li>
       <li>
         <strong>Not built:</strong> the retry of a cycle after a disagreement on two replicas (the whitepaper&#39;s

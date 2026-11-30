@@ -65,9 +65,8 @@ const tree = 'https://github.com/mruspace/field/tree/v0.4.0';
       <strong>Status: version {t('field.version')}.</strong> The decision rule is the <code>quorum</code> crate at
       flight v0.9.0: its decision code is the code that flew on ESA&#39;s OPS-SAT PRETTY satellite on October 18, 22 and
       28 and November 20, 2026, {t('flight.orbit.correct')} correct outputs in orbit and {t('flight.orbit.wrong')}{' '}
-      wrong. Field runs on Linux on x86_64, ARM64 and 32-bit ARM, and on macOS. The first deployment, an EMSO ERIC ocean
-      test, is proposed for 2027. The source is <a href={tree}>mruspace/field</a>; the specification is{' '}
-      <a href={`${repo}/docs/spec.md`}>docs/spec.md</a>.
+      wrong. Field runs on Linux on x86_64, ARM64 and 32-bit ARM, and on macOS. The source is{' '}
+      <a href={tree}>mruspace/field</a>; the specification is <a href={`${repo}/docs/spec.md`}>docs/spec.md</a>.
     </p>
     <div class="tbl-box" tabindex="0">
       <table class="tbl">
@@ -1345,16 +1344,16 @@ cut 10 at checkpoint cycle 620
       results are in docs/results.
     </p>
     <p style="margin-top: 16px">
-      Of the seven bench steps in spec section 14, six are done: the scenario checks, the determinism test, the fault
-      schedule, ten power cuts (SIGKILL as the cut), staged updates and flood limits. The seven-day run on a bench twin
-      is next; <code>scripts/soak.sh</code> starts it.
+      Of the seven bench steps in spec section 12, six are done: the scenario checks, the determinism test, the fault
+      schedule, ten power cuts (SIGKILL as the cut), staged updates and flood limits. The seventh is a seven-day run on
+      a bench twin, with <code>scripts/soak.sh</code>.
     </p>
 
     <h2 id="limits">Limits</h2>
     <ul class="sig-list">
       <li>
-        <strong>One processor.</strong> Three replicas on one processor catch faults in the replicas. A failure of the
-        processor itself needs replicas on a second processor over a link, which is planned (spec section 12).
+        <strong>One processor.</strong> Field runs the three replicas on one processor and catches faults in the
+        replicas.
       </li>
       <li>
         <strong>Staged updates.</strong> A staged update catches a bad build only while the old build still runs in a

@@ -54,7 +54,6 @@ const n1 = (v: unknown) => (typeof v === 'number' ? (Number.isInteger(v) ? Strin
     { href: '#limits', label: 'Limits' },
     { href: '#run', label: 'Run it' },
     { href: '#model', label: 'Model check' },
-    { href: '#next', label: 'What comes next' },
   ]}
 >
   <article class="body">
@@ -442,9 +441,6 @@ const n1 = (v: unknown) => (typeof v === 'number' ? (Number.isInteger(v) ? Strin
         <strong>A missed stuck-at bit keeps delivering wrong results.</strong> For a stuck bit in the result, about half
         of all later results are wrong, and nothing flags them.
       </li>
-      <li>
-        <strong>Fix, planned:</strong> a second test input would make most of these visible. It is not built.
-      </li>
     </ul>
 
     <h3 style="margin-top: 32px">Test period</h3>
@@ -617,19 +613,6 @@ cargo run --release -p bench <span class="c"># the cost of the core only</span><
       processors that die, not ones that return wrong values.
     </p>
 
-    <h2 id="next">What comes next</h2>
-    <ul class="sig-list">
-      <li>
-        <strong>Flight-class boards.</strong> The same bench on target-class processors, with reboots and power cuts.
-        The scripts and procedure are in{' '}
-        <a href="https://github.com/mruspace/flight/blob/main/docs/board.md">docs/board.md</a>. In the OPS-SAT runs,
-        runs 2 and 3 killed and restarted the voter or manager process, and run 4 reset silent replicas automatically.
-      </li>
-      <li>
-        <strong>Calibrate Dusk&#39;s environment</strong> with real upset and failure data, from a radiation beam test
-        or from flight.
-      </li>
-    </ul>
     <DocsEnd />
   </article>
 </DocsLayout>
