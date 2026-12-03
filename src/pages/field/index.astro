@@ -55,8 +55,8 @@ const tree = 'https://github.com/mruspace/field/tree/v0.4.0';
     <h2 id="what">What it is</h2>
     <p>
       Field is for systems that run for months between visits: ocean observatories, buoys and moorings, offshore and
-      remote sites, polar and seismic stations. On each cycle the supervisor reads one input record from a source the
-      operator configures, hands the same bytes to every replica with a shared state record, decides with the{' '}
+      remote sites, polar, glacier and seismic stations. On each cycle the supervisor reads one input record from a
+      source the operator configures, hands the same bytes to every replica with a shared state record, decides with the{' '}
       <code>quorum</code> crate from mruspace/flight v0.9.0 (unchanged), and delivers one output to a configured sink.
       It retires a replica that is wrong, hung or dead, and goes on with the ones left. It resumes from a checkpoint
       after a reset or a power cut.
