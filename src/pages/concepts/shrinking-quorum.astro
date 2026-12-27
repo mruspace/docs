@@ -33,14 +33,14 @@ const proofs = 'https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/lib.rs
     <Breadcrumbs items={crumbs} />
     <h1>Shrinking quorum</h1>
     <p class="lede">
-      A redundancy policy for unattended missions with no repair path: vote on three replicas, compare on two,
-      self-check on one. It keeps running on the last replica, where fixed TMR stops.
+      A redundancy policy for unattended missions with no repair path. It votes on three replicas, compares on two and
+      self-checks on one. It keeps running on the last replica, where fixed TMR stops.
     </p>
     <p>
-      Kani proves that, with two or more replicas alive, <code>decide()</code> gives the same outcome under both
-      policies, for every set of three replies. The shrinking quorum also sets <code>diagnose</code> at two replicas, so
-      it can retire a stuck replica and continue where fixed TMR stays in disagreement. Over a whole run, never less
-      than fixed TMR is measured in the scenario tests and on the bench.
+      With two or more replicas alive, both policies give the same outcome. Kani proves this for every set of three
+      replies to <code>decide()</code>. The policies part when two replicas disagree. The shrinking quorum also sets{' '}
+      <code>diagnose</code>, so it can retire a stuck replica and continue where fixed TMR stays in disagreement. Over
+      whole runs in the scenario tests and on the bench, it never did less useful work than fixed TMR.
     </p>
 
     <h2 id="threshold">The trouble with a fixed threshold</h2>
@@ -61,8 +61,8 @@ const proofs = 'https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/lib.rs
       1980. See <a href="/concepts/prior-art/">Prior art</a>.
     </p>
     <p>
-      What Mru adds: the step-down runs with no ground team, the decision core is small and checked with Kani, and the
-      trade data is published (<a href="/simulation/dusk/">Dusk</a>, <a href="/core/bench/">bench</a>).
+      Mru runs the step-down with no ground team, on a small decision core checked with Kani. The trade data is
+      published on the <a href="/simulation/dusk/">Dusk</a> and <a href="/core/bench/">bench</a> pages.
     </p>
 
     <h2 id="modes">Three modes</h2>
@@ -139,16 +139,15 @@ const proofs = 'https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/lib.rs
       doi:10.5281/zenodo.23305299.
     </p>
     <p style="margin-top: 16px">
-      For the shrinking quorum, the figure of merit is useful work over the whole decline, not correct operation at full
-      strength. <a href="/simulation/dusk/">Dusk</a> measures it, along with the wrong results it costs.
+      The figure of merit for the shrinking quorum is useful work over the whole decline.{' '}
+      <a href="/simulation/dusk/">Dusk</a> measures that work and the wrong results it costs.
     </p>
 
     <h2 id="guarantees">What is proved and what is tested</h2>
     <h3 id="proved">Proved (per tick)</h3>
     <p>
-      Four Kani proofs on <code>decide()</code>. Each reply is any of <code>Absent</code>, <code>Single</code> or{' '}
-      <code>Pair</code>, with any <code>u64</code> values, so each proof covers every set of three replies to{' '}
-      <code>decide()</code>.
+      Four Kani proofs cover <code>decide()</code>. Each reply can be <code>Absent</code>, <code>Single</code> or{' '}
+      <code>Pair</code> with any <code>u64</code> values, so each proof covers every set of three replies.
     </p>
     <ul class="sig-list">
       <li>
@@ -187,29 +186,25 @@ const proofs = 'https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/lib.rs
     </p>
 
     <h3 id="tested">Tested (per run)</h3>
-    <p>Never less useful work than fixed TMR over a whole run is a test result, with these scopes:</p>
+    <p>In these tests the shrinking quorum never did less useful work than fixed TMR over a whole run:</p>
     <ul class="sig-list">
       <li>
-        <strong>Scenario tests.</strong> <code>scripts/scenarios.sh</code> in CI: ten seeds, two kill faults per run,
-        20,000 ticks. Kill faults only.
+        <code>scripts/scenarios.sh</code> compares the policies in CI over ten seeds, with 20,000 ticks and two kill
+        faults per run. This comparison covers kill faults only.
       </li>
       <li>
-        <strong>Bench.</strong> 150 pairs of runs per host, five fault schedules, on three hosts with general-purpose
-        processors. The three replicas are processes on one host, not separate processors. No pair below fixed TMR. See{' '}
-        <a href="/core/bench/#results">Bench</a>.
+        The <a href="/core/bench/#results">bench</a> compares 150 pairs of runs per host over five fault schedules, on
+        three hosts with general-purpose processors. The three replicas are processes on one host. No pair came out
+        below fixed TMR.
       </li>
       <li>
-        <strong>OPS-SAT.</strong> Four runs in orbit on the SEPP. Run 1, 5,250 ticks: 2,745 correct, 0 wrong, every
-        fault on its tick. Run 2: from three replicas to one, then a safe halt at tick 1,281 with 698 correct and 0
-        wrong. Run 3, in F&#180; with each replica a process of its own: down to the last replica after a real process
-        kill, 342 correct and 0 wrong over 449 cycles. Run 4: resets, sensors and a cFS application under simulated
-        faults, and 173 real bit flips made by software, 0 wrong in every segment. One seed, scheduled faults. See{' '}
-        <a href="/core/quorum-cli/#opssat">On OPS-SAT</a>.
+        The shrinking quorum flew in four runs on OPS-SAT PRETTY, with {t('flight.orbit.correct')} correct outputs and{' '}
+        {t('flight.orbit.wrong')} wrong (<a href="/core/quorum-cli/#opssat">runs 1 and 2</a>,{' '}
+        <a href="/core/fprime/#opssat-run3">runs 3 and 4</a>).
       </li>
       <li>
-        <strong>Dusk.</strong> {t('dusk.runs')} simulated missions. The two policies are identical until fixed TMR
-        stops, by construction of the model, and a unit test checks it over 200 seeds. See{' '}
-        <a href="/simulation/dusk/">Dusk</a>.
+        <a href="/simulation/dusk/">Dusk</a> simulates {t('dusk.runs')} missions. The two policies are identical until
+        fixed TMR stops, by construction of the model, and a unit test checks it over 200 seeds.
       </li>
     </ul>
 
@@ -225,15 +220,11 @@ const proofs = 'https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/lib.rs
     </p>
     <ul class="sig-list">
       <li>
-        <strong>Both pass.</strong> Nothing is retired. The tick is lost, and nothing escalates. A persistent fault that
-        the KAT cannot see keeps every tick <code>Detected</code>.
+        If both pass, nothing is retired. The tick is lost and nothing escalates. A persistent fault that the KAT cannot
+        see keeps every tick <code>Detected</code>.
       </li>
-      <li>
-        <strong>Both fail or time out.</strong> Both are retired, and the run halts. Fixed TMR would keep comparing.
-      </li>
-      <li>
-        <strong>One fails.</strong> It is retired. The survivor goes on in self-check.
-      </li>
+      <li>If both fail or time out, both are retired and the run halts. Fixed TMR would keep comparing.</li>
+      <li>If one fails, it is retired and the survivor goes on in self-check.</li>
     </ul>
 
     <h2 id="cost">What it costs</h2>
@@ -269,8 +260,8 @@ const proofs = 'https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/lib.rs
     <h2 id="health">Health and diagnosis</h2>
     <p>
       A replica outvoted <code>STRIKES</code> = 3 times within <code>STRIKE_WINDOW</code> = 200 ticks is diagnosed with
-      a known-answer test. Pass, and its strikes are cleared, on the assumption that the upsets were transient. Fail,
-      and it is retired. Unit tests cover the strike record.
+      a known-answer test. If it passes, its strikes are cleared on the assumption that the upsets were transient. If it
+      fails, it is retired. Unit tests cover the strike record.
     </p>
 
     <h2 id="gdi">Graceful Degradation Index</h2>
@@ -283,22 +274,21 @@ const proofs = 'https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/lib.rs
     <h2 id="scope">Scope</h2>
     <ul class="sig-list">
       <li>
-        <strong>Common-mode faults.</strong> Dusk models correlated deaths with <code>--p-corr</code>. The demo models
-        an upset that hits both self-check runs alike with <code>--common-mode</code>.
+        Common-mode faults are modeled in two places. Dusk models correlated deaths with <code>--p-corr</code>, and the
+        demo models an upset that hits both self-check runs alike with <code>--common-mode</code>.
       </li>
       <li>
-        <strong>Input agreement between replicas.</strong> In the demo, all replicas get the same input because it is a
-        function of the tick. Mru Field reads each input once and hands every replica the same bytes. For up to three
-        readings of one quantity, <a href="/core/quorum-crate/#sensor">sensor selection</a> chooses one value within a
-        tolerance.
+        The policy assumes that all replicas have the same input. In the demo they do, because the input is a function
+        of the tick. Mru Field reads each input once and hands every replica the same bytes. For up to three readings of
+        one quantity, <a href="/core/quorum-crate/#sensor">sensor selection</a> chooses one value within a tolerance.
       </li>
       <li>
-        <strong>Replica determinism.</strong> The replicas must compute the same bits. In the demo they do, because the
-        task is a pure function of the tick.
+        The replicas must also compute the same bits. The demo&#39;s task is a pure function of the tick, so they do.
       </li>
       <li>
-        <strong>KAT coverage.</strong> Dusk sets self-check coverage as a parameter, <code>--coverage</code>. The
-        bench&#39;s stuck fault returns the same wrong value for every input, so the KAT always sees it.
+        Dusk sets self-check coverage as a parameter, <code>--coverage</code>. The stuck fault in the bench schedules
+        returns the same wrong value for every input, so the KAT always sees it. Coverage of other faults is under{' '}
+        <a href="/core/bench/#kat">known-answer test coverage</a>.
       </li>
     </ul>
 

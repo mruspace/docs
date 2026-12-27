@@ -35,8 +35,8 @@ const tree = 'https://github.com/mruspace/field/tree/v0.4.0';
     <Breadcrumbs items={crumbs} />
     <h1>Mru Field</h1>
     <p class="lede">
-      The supervisor for hard-to-reach systems on Earth. One process on one Linux board runs an operator&#39;s task as
-      three replicas and hands every replica the same input. It decides with the{' '}
+      Mru Field is the supervisor for hard-to-reach systems on Earth. One process on one Linux board runs an
+      operator&#39;s task as three replicas and hands every replica the same input. It decides with the{' '}
       <a href="/core/quorum-crate/">
         <code>quorum</code> crate
       </a>{' '}
@@ -54,12 +54,12 @@ const tree = 'https://github.com/mruspace/field/tree/v0.4.0';
 
     <h2 id="what">What it is</h2>
     <p>
-      Field is for systems that run for months between visits: ocean observatories, buoys and moorings, offshore and
-      remote sites, polar, glacier and seismic stations. On each cycle the supervisor reads one input record from a
-      source the operator configures, hands the same bytes to every replica with a shared state record, decides with the{' '}
-      <code>quorum</code> crate from mruspace/flight v0.9.0 (unchanged), and delivers one output to a configured sink.
-      It retires a replica that is wrong, hung or dead, and goes on with the ones left. It resumes from a checkpoint
-      after a reset or a power cut.
+      Field is for systems that run for months between visits, such as ocean observatories, buoys and moorings, offshore
+      and remote sites and polar, glacier and seismic stations. On each cycle the supervisor reads one input record from
+      a source the operator configures and hands the same bytes to every replica with a shared state record. The{' '}
+      <code>quorum</code> crate from mruspace/flight v0.9.0 (unchanged) decides, and one output goes to a configured
+      sink. If a replica is wrong, hung or dead, the supervisor retires it and goes on with the ones left. After a reset
+      or a power cut it resumes from a checkpoint.
     </p>
     <p>
       <strong>Status: version {t('field.version')}.</strong> The decision rule is the <code>quorum</code> crate at
@@ -115,7 +115,7 @@ const tree = 'https://github.com/mruspace/field/tree/v0.4.0';
       A replica that loses a vote gets a strike. Three strikes in 200 cycles start the known-answer test: a pass clears
       the strikes, a fail retires the replica. A replica that does not answer in time, exits, or sends a record over the
       size limit is lost at once. With <code>restart_retired</code> (off by default), a fresh process takes a retired
-      slot after a cool-down.
+      slot after a cool-down, since on one processor a software fault is often transient.
     </p>
     <p>
       Field is not a service manager. systemd restarts a process that dies. Field catches a process that is alive and
@@ -124,7 +124,7 @@ const tree = 'https://github.com/mruspace/field/tree/v0.4.0';
 
     <h2 id="quickstart">Quick start</h2>
     <p>
-      Needs Rust stable. The build fetches the <code>quorum</code> crate from mruspace/flight by tag.
+      The build needs Rust stable and fetches the <code>quorum</code> crate from mruspace/flight by tag.
     </p>
     <pre
       class="pre"
@@ -172,8 +172,8 @@ cpu_percent = 5                 <span class="c"># the supervisor&#39;s share of 
 
     <h3 id="quickstart-faults">With a fault schedule</h3>
     <p>
-      The same task as fast as it answers, 400 cycles, with the bench&#39;s fault schedule and the test-only oracle that
-      scores every delivered output. Save this as <code>faults.conf</code> in the repository root:
+      This runs the same task for 400 cycles, as fast as it answers, with the bench&#39;s fault schedule and the
+      test-only oracle that scores every delivered output. Save this as <code>faults.conf</code> in the repository root:
     </p>
     <pre class="pre" tabindex="0">task       = "target/release/field-demo-task"
 input      = "tick"
@@ -219,10 +219,32 @@ fault: stuck:1@120 caught=120 latency=0 how=diagnose</pre>
     </p>
     <p style="margin-top: 16px">
       Replica 2&#39;s flipped bit is outvoted on cycle 30 and the replica stays. Replica 2 stops answering on cycle 60
-      and is lost. Replica 1 goes wrong on cycle 120 with two alive: the two disagree, nothing is delivered that cycle,
-      the known-answer test names replica 1, and replica 0 self-checks alone from there. 399 of 400 outputs delivered,
-      none wrong.
+      and is lost. Replica 1 goes wrong on cycle 120 with two alive, so the two disagree and nothing is delivered that
+      cycle. The known-answer test names replica 1, and replica 0 self-checks alone from there. The run delivers 399 of
+      400 outputs and none is wrong.
     </p>
+    <p>To run your own task:</p>
+    <ol>
+      <li>
+        Write the task to the <a href="#interface">task interface</a>, or run an existing program with{' '}
+        <code>adapter = "cli"</code>.
+      </li>
+      <li>
+        Save one input record and its correct output as the <code>kat_input</code> and <code>kat_output</code> files (
+        <a href="#config">configuration</a>).
+      </li>
+      <li>
+        Set <code>task</code>, <code>input</code> and <code>output</code> in a configuration file (
+        <a href="#endpoints">sources and sinks</a>).
+      </li>
+      <li>
+        Run <code>field check-task</code> on that file to test that the task is deterministic (<a href="#cli">CLI</a>).
+      </li>
+      <li>
+        Run <code>field run</code> on the same file and read <code>events.csv</code> and <code>summary.txt</code> (
+        <a href="#outputs">outputs</a>).
+      </li>
+    </ol>
 
     <h2 id="interface">Task interface</h2>
     <p>
@@ -293,31 +315,30 @@ fault: stuck:1@120 caught=120 latency=0 how=diagnose</pre>
     <p class="tiny">A length over record_max or state_max makes the replica lost. Framing in src/protocol.rs.</p>
     <ul class="sig-list" style="margin-top: 16px">
       <li>
-        <strong>Deterministic.</strong> The same request gives the same bytes. No clock, no random numbers, no reads of
-        its own, no state between requests other than the state record it is handed. <code>field check-task</code> tests
-        this before the task is supervised.
+        The task must be deterministic, so that the same request gives the same bytes. It must not use a clock or random
+        numbers, do reads of its own or keep state between requests other than the state record it is handed.{' '}
+        <code>field check-task</code> tests this before the task is supervised.
       </li>
       <li>
-        <strong>On time.</strong> It answers within <code>reply_timeout_ms</code> or it is lost. The first answer after
-        a process starts gets 2 s more, once, for the process start. It exits when its standard input closes.
+        It answers within <code>reply_timeout_ms</code> or it is lost. The first answer after a process starts gets 2 s
+        more, once, for the process start. It exits when its standard input closes.
       </li>
       <li>
-        <strong>Self-check flag.</strong> Compute twice and return both outputs. The supervisor sets it when one replica
-        is left.
+        When the self-check flag is set, the task computes twice and returns both outputs. The supervisor sets the flag
+        when one replica is left.
       </li>
       <li>
-        <strong>Known-answer flag.</strong> The request carries the record from <code>kat_input</code>, an empty state
+        When the known-answer flag is set, the request carries the record from <code>kat_input</code>, an empty state
         and the current cycle. The output must equal <code>kat_output</code> and must not depend on the state or the
-        cycle. Sent twice at start-up, after three strikes in a window, on a disagreement between two, and every{' '}
-        <code>kat_every</code> cycles on the last replica. A wrong or late answer retires the replica.
+        cycle. The supervisor sends this test twice at start-up, after three strikes in a window, on a disagreement
+        between two and every <code>kat_every</code> cycles on the last replica. A wrong or late answer retires the
+        replica.
       </li>
       <li>
-        <strong>
-          <code>cli</code> adapter.
-        </strong>{' '}
         <code>adapter = "cli"</code> runs a program once per request with the input on its standard input, and reads the
-        output to end of file. The state record is handed back unchanged. Slower, and the program cannot keep state, but
-        it needs no code change. A fault schedule needs a long-lived process and is refused with this adapter.
+        output to end of file. The state record is handed back unchanged. This is slower and the program cannot keep
+        state, but it needs no code change. A fault schedule needs a long-lived process and is refused with this
+        adapter.
       </li>
     </ul>
 
@@ -400,9 +421,9 @@ fault: stuck:1@120 caught=120 latency=0 how=diagnose</pre>
       src/check.rs.
     </p>
     <p style="margin-top: 16px">
-      A task that reads anything but its request fails here. Here the task is a build of the demo task that appends its
-      process ID to every output, and <code>nondet.conf</code> is <code>tasks/demo/field.conf</code> with{' '}
-      <code>task = "builds/nondet.sh"</code>:
+      A task that reads anything but its request fails this test. In this example the task is a build of the demo task
+      that appends its process ID to every output, and <code>nondet.conf</code> is <code>tasks/demo/field.conf</code>{' '}
+      with <code>task = "builds/nondet.sh"</code>:
     </p>
     <pre class="pre" tabindex="0"><span class="c"># builds/nondet.sh, executable</span>
 #!/bin/sh
@@ -422,7 +443,7 @@ exit=1</pre>
 
     <h3 id="demo-task">field-demo-task</h3>
     <p>
-      The task Field ships with, for the bench, the scenario checks and a self-contained pilot. The output is the 8-byte
+      Field ships with this task for the bench, the scenario checks and a self-contained pilot. The output is the 8-byte
       hash; the state is an 8-byte count of the requests answered. With no switch it answers requests until its input
       closes. The <code>task</code> key takes a path with no arguments, so pass a switch through a short shell script,
       as above and as <code>scripts/staged.sh</code> does.
@@ -499,9 +520,10 @@ exit=1</pre>
 
     <h2 id="config">Configuration</h2>
     <p>
-      One file, one <code>key = value</code> per line, <code>#</code> comments, strings in double quotes or bare. Every
-      key has a default. An unknown key, or a value the supervisor cannot honor, stops <code>field</code> with exit 2,
-      so a typo cannot run the defaults. Relative paths are relative to the working directory.
+      The configuration is one file with one <code>key = value</code> per line. Comments start with <code>#</code>, and
+      strings are bare or in double quotes. Every key has a default. An unknown key, or a value the supervisor cannot
+      honor, stops <code>field</code> with exit 2, so a typo cannot run the defaults. Relative paths are relative to the
+      working directory.
     </p>
     <div class="tbl-box" tabindex="0">
       <table class="tbl">
@@ -756,21 +778,29 @@ exit=1</pre>
       The heartbeat takes file:, serial:, tcp: or none. Field never listens for connections: every tcp: endpoint
       connects out. Spec section 8.
     </p>
+    <p style="margin-top: 16px">A checkpoint belongs to the settings that decide results:</p>
+    <ul class="sig-list">
+      <li>
+        <code>task</code>, <code>adapter</code>, <code>input</code>, <code>output</code>, <code>policy</code>,{' '}
+        <code>replicas</code>, <code>strikes</code>, <code>window</code>, <code>kat_every</code>,{' '}
+        <code>record_max</code>, <code>state_max</code> and <code>oracle</code>
+      </li>
+      <li>the known-answer records and the fault schedule, by content</li>
+      <li>
+        <code>input_backlog</code>, when it is <code>newest</code>
+      </li>
+    </ul>
     <p style="margin-top: 16px">
-      <strong>Checkpoint identity.</strong> The keys that decide results are <code>task</code>, <code>adapter</code>,{' '}
-      <code>input</code>, <code>output</code>, <code>policy</code>, <code>replicas</code>, <code>strikes</code>,{' '}
-      <code>window</code>, <code>kat_every</code>, <code>record_max</code>, <code>state_max</code>, the known-answer
-      records and the fault schedule by content, <code>oracle</code>, and <code>input_backlog</code> when it is{' '}
-      <code>newest</code>. Change one and Field refuses the old checkpoint with exit 2 and does not overwrite it; move
-      it away to start fresh. The other keys only tune a run and can change between restarts. <code>candidate</code> is
-      not in the identity: a staged update comes in on the running run.
+      Change one and Field refuses the old checkpoint with exit 2 and does not overwrite it. Move it away to start
+      fresh. The other keys only tune a run and can change between restarts. <code>candidate</code> is not in the
+      identity, because a staged update comes in on the running run.
     </p>
 
     <h2 id="outputs">Outputs</h2>
     <p>
-      In <code>dir</code>: <code>events.csv</code>, <code>summary.txt</code> and <code>checkpoint</code>. Delivered
-      outputs go to the sink, in order, with their cycle number. Every number comes from the run&#39;s counters; nothing
-      is estimated.
+      Field writes <code>events.csv</code>, <code>summary.txt</code> and <code>checkpoint</code> in <code>dir</code>.
+      Delivered outputs go to the sink, in order, with their cycle number. Every number comes from the run&#39;s
+      counters.
     </p>
     <h3 id="events">events.csv</h3>
     <p>
@@ -872,8 +902,8 @@ exit=1</pre>
 
     <h3 id="summary">summary.txt</h3>
     <p>
-      Written every <code>summary_every</code> cycles, at a halt and at a stop. <code>field run</code> also prints it
-      when it stops. The lines, in order:
+      Field writes this file every <code>summary_every</code> cycles, at a halt and at a stop. <code>field run</code>{' '}
+      also prints it when it stops. These are its lines, in order:
     </p>
     <div class="tbl-box" tabindex="0">
       <table class="tbl">
@@ -944,8 +974,8 @@ exit=1</pre>
 
     <h3 id="heartbeat">Heartbeat</h3>
     <p>
-      One line every <code>heartbeat_every_s</code> seconds to a file (which holds the latest line only), a serial port
-      or a TCP stream:{' '}
+      Field sends one line every <code>heartbeat_every_s</code> seconds to a file (which holds the latest line only), a
+      serial port or a TCP stream. The line is{' '}
       <code>MRU,&lt;cycle&gt;,&lt;mode&gt;,&lt;alive&gt;,&lt;delivered&gt;,&lt;detected&gt;,&lt;resumes&gt;</code>. A
       halted run keeps sending it with the mode <code>halted</code>. A write that runs out of time counts as failed, and
       the run goes on.
@@ -980,42 +1010,43 @@ exit=1</pre>
 
     <h2 id="staged">Staged updates</h2>
     <p>
-      Since v0.2.0. A new build of the task is the one change that reaches every replica at once. Three replicas that
-      all took the same bad build agree on its wrong answer, or all stop together. With <code>candidate</code> set to
-      the new build, Field brings it in one slot at a time and keeps the old build as the check until the last slot
-      switches. Spec section 10.
+      A new build of the task is the one change that reaches every replica at once. Three replicas that all took the
+      same bad build agree on its wrong answer or all stop together. Field has had staged updates since v0.2.0. With{' '}
+      <code>candidate</code> set to the new build, Field brings it in one slot at a time and keeps the old build as the
+      check until the last slot switches. Spec section 10.
     </p>
+    <ol>
+      <li>
+        In the first trial, with three replicas alive, slot 2 starts the new build, which must pass the known-answer
+        test twice. It then votes against two slots on the old build for <code>candidate_cycles</code> clean cycles.
+      </li>
+      <li>
+        In the second trial, slot 1 takes the new build for as many cycles again. An output is delivered only if the
+        slot left on the old build gave the same bytes, so two slots on the new build cannot outvote it.
+      </li>
+      <li>
+        Slot 0 switches last, and the log says <code>updated</code>.
+      </li>
+    </ol>
     <ul class="sig-list">
       <li>
-        <strong>First trial.</strong> With three replicas alive, slot 2 starts the new build, which must pass the
-        known-answer test twice. It then votes against two slots on the old build for <code>candidate_cycles</code>{' '}
-        clean cycles.
-      </li>
-      <li>
-        <strong>Second trial.</strong> Slot 1 takes the new build for as many cycles again. An output is delivered only
-        if the slot left on the old build gave the same bytes, so two slots on the new build cannot outvote it.
-      </li>
-      <li>
-        <strong>Last switch.</strong> Slot 0 switches, and the log says <code>updated</code>.
-      </li>
-      <li>
-        <strong>Zero strikes.</strong> Until then, one fault of a slot on the new build rejects it: an outvote, a lost
-        reply, a failed known-answer test, a cycle with no agreement, or a disagreement with the old build, logged as{' '}
+        Until the last switch, one fault of a slot on the new build rejects it. That fault can be an outvote, a lost
+        reply, a failed known-answer test, a cycle with no agreement or a disagreement with the old build, logged as{' '}
         <code>old-disagrees</code>. Field takes the new build out of every slot and starts the old build there again.
         The same candidate is not tried again.
       </li>
       <li>
-        <strong>Paused.</strong> If a slot on the old build is lost, the new build comes out of every slot and the
-        update waits until three replicas are alive (<code>paused quorum</code>).
+        If a slot on the old build is lost, the new build comes out of every slot and the update waits until three
+        replicas are alive (<code>paused quorum</code>).
       </li>
       <li>
-        <strong>Resets.</strong> The checkpoint keeps each slot&#39;s build, the trial and a hash of the candidate file,
-        so a resume continues the trial. A changed or removed candidate puts every slot back on the old build. To try a
-        rejected candidate again, remove it from the configuration for one start.
+        The checkpoint keeps each slot&#39;s build, the trial and a hash of the candidate file, so a resume continues
+        the trial. A changed or removed candidate puts every slot back on the old build. To try a rejected candidate
+        again, remove it from the configuration for one start.
       </li>
     </ul>
     <p>
-      A run with a build that goes wrong on cycle 150, in the second trial. Save <code>staged.conf</code> in the
+      This example runs a build that goes wrong on cycle 150, in the second trial. Save <code>staged.conf</code> in the
       repository root:
     </p>
     <pre class="pre" tabindex="0">task       = "target/release/field-demo-task"
@@ -1049,9 +1080,9 @@ oracle     = "target/release/field-demo-task"</pre>
       Same build and host, November 30, 2026 (UTC).
     </p>
     <p style="margin-top: 16px">
-      The staged-update bench brings each bad build of the demo task in two ways on the same 5,000 cycles: all at once,
-      with <code>task</code> set to the new build, and by staged update, with <code>candidate</code> set to the new
-      build and <code>candidate_cycles = 1000</code>.
+      The staged-update bench brings in each bad build of the demo task in two ways on the same 5,000 cycles. &quot;All
+      at once&quot; sets <code>task</code> to the new build. &quot;Staged update&quot; sets <code>candidate</code> to
+      the new build, with <code>candidate_cycles = 1000</code>.
     </p>
     <div class="tbl-box" tabindex="0">
       <table class="tbl">
@@ -1137,38 +1168,36 @@ oracle     = "target/release/field-demo-task"</pre>
     </p>
     <ul class="sig-list">
       <li>
-        <strong>Task network lock.</strong> With <code>task_network = "deny"</code>, the default, Field sets a seccomp
-        filter in each task process (the oracle too) between fork and exec. <code>socket</code> fails with EACCES for
-        every address family but AF_UNIX. On 32-bit ARM the old <code>socketcall</code> is refused too, and a system
-        call from another architecture is refused on every target. Enforced on Linux on x86_64, ARM64 and 32-bit ARM.
+        The task network lock is on by default. With <code>task_network = "deny"</code>, Field sets a seccomp filter in
+        each task process (the oracle too) between fork and exec. <code>socket</code> fails with EACCES for every
+        address family but AF_UNIX. On 32-bit ARM the old <code>socketcall</code> is refused too, and a system call from
+        another architecture is refused on every target. The lock is enforced on Linux on x86_64, ARM64 and 32-bit ARM.
         Elsewhere the summary says <code>task_network=deny(not-enforced-here)</code>. If the kernel refuses the filter,
         the task does not start. User-mode emulators refuse seccomp filters, so the scenario checks under emulation set{' '}
         <code>allow</code>.
       </li>
       <li>
-        <strong>Input backlog.</strong> With <code>input_backlog = "newest"</code>, after the cycle&#39;s record Field
-        reads every complete record already waiting, for at most one period (10 ms when <code>period_ms</code> is 0),
-        keeps the newest and skips the rest. It logs <code>source,backlog</code> once when skipping begins and{' '}
-        <code>source,caught-up</code> once when it ends. For <code>tcp:</code>, <code>serial:</code> and{' '}
-        <code>file:</code> sources. Use it when only the current value matters, such as a sensor reading. Keep{' '}
-        <code>queue</code> when every record must be processed, such as a command stream.
+        With <code>input_backlog = "newest"</code>, after the cycle&#39;s record Field reads every complete record
+        already waiting, for at most one period (10 ms when <code>period_ms</code> is 0), keeps the newest and skips the
+        rest. It logs <code>source,backlog</code> once when skipping begins and <code>source,caught-up</code> once when
+        it ends. This works for <code>tcp:</code>, <code>serial:</code> and <code>file:</code> sources. Use it when only
+        the current value matters, such as a sensor reading. Keep <code>queue</code> when every record must be
+        processed, such as a command stream.
       </li>
       <li>
-        <strong>Writes with a deadline.</strong> Every write to a TCP peer or a serial port, for outputs and the
-        heartbeat, ends at 5 s. An output write that runs out of time stops the run with{' '}
-        <code>sink-error tcp: timeout</code> and exit 1, and keeps the checkpoint, so the service manager can start it
-        again.
+        Every write to a TCP peer or a serial port, for outputs and the heartbeat, ends at 5 s. An output write that
+        runs out of time stops the run with <code>sink-error tcp: timeout</code> and exit 1, and keeps the checkpoint,
+        so the service manager can start it again.
       </li>
       <li>
-        <strong>Serial lines.</strong> A serial line longer than <code>record_max</code> is cut as it arrives; the rest
-        is counted and dropped until its newline. In 0.2.0 a source that never sent a newline grew the supervisor&#39;s
-        memory without limit.
+        A serial line longer than <code>record_max</code> is cut as it arrives; the rest is counted and dropped until
+        its newline. In 0.2.0 a source that never sent a newline grew the supervisor&#39;s memory without limit.
       </li>
     </ul>
     <p>
       A staged update compares outputs, so a build that floods a network while every output is right passes it. The lock
-      is what stops that build. The flood bench, with the demo task&#39;s <code>--bug net@500</code> build on 2,000
-      cycles of 2 ms:
+      is what stops that build. The flood bench ran the demo task&#39;s <code>--bug net@500</code> build on 2,000 cycles
+      of 2 ms:
     </p>
     <div class="tbl-box" tabindex="0">
       <table class="tbl">
@@ -1264,10 +1293,10 @@ oracle     = "target/release/field-demo-task"</pre>
       has one source,backlog line for it. Peak supervisor memory was 13,108 to 13,236 KiB in all four runs.
     </p>
     <p style="margin-top: 16px">
-      A TCP output peer that accepts and never reads (receive buffer 4 KiB), with the tick source as fast as the task
-      answers and <code>max_seconds = 30</code>. Field 0.2.0 hung once the buffers filled: no cycles, and its 30 s run
-      cap never ran; it was killed at 60 s. Field 0.3.0 ended at 7.7 s with <code>sink-error</code> and exit 1, after
-      70,428 delivered outputs, with the checkpoint kept.
+      The last test has a TCP output peer that accepts and never reads (receive buffer 4 KiB), with the tick source as
+      fast as the task answers and <code>max_seconds = 30</code>. Field 0.2.0 hung once the buffers filled. It ran no
+      cycles, its 30 s run cap never ran and it was killed at 60 s. Field 0.3.0 ended at 7.7 s with{' '}
+      <code>sink-error</code> and exit 1 after 70,428 delivered outputs, with the checkpoint kept.
     </p>
     <p class="tiny" style="margin-top: 10px">
       All flood numbers from stall.csv, lock.csv, backlog.csv and the run directories in{' '}
@@ -1340,36 +1369,32 @@ cut 10 at checkpoint cycle 620
       docs/results.
     </p>
     <p style="margin-top: 16px">
-      Field has run these bench steps from spec section 12: the scenario checks, the determinism test, the fault
+      From the bench steps in spec section 12, Field has run the scenario checks, the determinism test, the fault
       schedule, ten power cuts (SIGKILL as the cut), staged updates and flood limits.
     </p>
 
     <h2 id="limits">Limits</h2>
     <ul class="sig-list">
+      <li>Field runs the three replicas on one processor and catches faults in the replicas.</li>
       <li>
-        <strong>One processor.</strong> Field runs the three replicas on one processor and catches faults in the
-        replicas.
+        A staged update catches a bad build only while the old build still runs in a slot, and only by its outputs. A
+        false rejection is possible: a fault on the one old slot in the second trial rejects a good build.
       </li>
       <li>
-        <strong>Staged updates.</strong> A staged update catches a bad build only while the old build still runs in a
-        slot, and only by its outputs. A false rejection is possible: a fault on the one old slot in the second trial
-        rejects a good build.
+        The task network lock covers the task. It does not cover the operator&#39;s own <code>cmd:</code> source or
+        sink.
       </li>
       <li>
-        <strong>Floods.</strong> Field does not run a network and cannot stop a flood on one. The lock covers the task,
-        not the operator&#39;s own <code>cmd:</code> source or sink.
+        In self-check on the last replica, a fault that hits both computations alike gets through. Only the periodic
+        known-answer test catches a stuck output, after up to <code>kat_every</code> cycles.
       </li>
       <li>
-        <strong>The last replica.</strong> In self-check, a fault that hits both computations alike gets through. Only
-        the periodic known-answer test catches a stuck output, after up to <code>kat_every</code> cycles.
+        In compare mode, two replicas that disagree and both pass the known-answer test lose that cycle. Two that both
+        fail halt the run.
       </li>
       <li>
-        <strong>Compare mode.</strong> Two replicas that disagree and both pass the known-answer test lose that cycle.
-        Two that both fail halt the run.
-      </li>
-      <li>
-        <strong>Fixed constants.</strong> <code>replicas</code>, <code>strikes</code> and <code>window</code> are 3, 3
-        and 200, constants of quorum 0.9.0. The configuration refuses other values.
+        <code>replicas</code>, <code>strikes</code> and <code>window</code> are 3, 3 and 200. They are constants of
+        quorum 0.9.0, so the configuration refuses other values.
       </li>
     </ul>
     <DocsEnd />

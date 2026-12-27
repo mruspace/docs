@@ -26,8 +26,8 @@ const crumbs = [
     <Breadcrumbs items={crumbs} />
     <h1>Architecture status</h1>
     <p class="lede">
-      The whitepaper describes six layers and the parts they share. This page shows where each part stands today: what
-      is built, where the code is, and what evidence supports it.
+      The whitepaper describes six layers and the parts they share. This page shows what is built today, where the code
+      is and what evidence supports it.
     </p>
     <p>
       For the design itself, read the <a href="https://mru.space/architecture/">architecture overview</a> or the{' '}
@@ -36,10 +36,7 @@ const crumbs = [
     </p>
 
     <h2 id="layers">Layers</h2>
-    <p>
-      Layer 1 is built and has flown. The <a href="https://mru.space/mru-whitepaper.pdf">whitepaper</a> gives the full
-      six-layer design.
-    </p>
+    <p>Layer 1 is built and has flown.</p>
     <div class="tbl-box" tabindex="0">
       <table class="tbl">
         <thead>
@@ -62,15 +59,11 @@ const crumbs = [
               <a href="https://github.com/mruspace/flight/tree/main/fprime">F&#180; components</a>
             </td>
             <td>
-              Sixteen Kani proofs, the scenario checks and 59 F&#180; unit tests in CI, a known-answer test coverage
-              campaign, an F&#180; system test against the demo, two F&#180; deployments (<code>MruOpsSat</code>, and{' '}
-              <code>MruQuorum</code> with each replica in a process of its own) run full length in ESA&#39;s OPS-SAT
-              experiment environment under emulation, <a href="/core/bench/">bench</a> on general-purpose processors,
-              Dusk, and on the SEPP flight processor (exp4051) the quorum demo, on the OPS-SAT PRETTY FlatSat (October
-              16 and 21, 2026) and in orbit (October 18 and 22, 2026), and the F&#180; deployment <code>MruQuorum</code>
-              , on the FlatSat and in orbit (October 28, 2026), and again in run 4 with automatic resets, sensor
-              selection, a cFS application and real bit flips made by software (November 20, 2026),{' '}
-              <a href="https://github.com/mruspace/flight/tree/main/opssat/results">logs published</a>.
+              Sixteen Kani proofs, the scenario checks, 59 F&#180; unit tests and an F&#180; system test against the
+              demo run in CI. The <a href="/core/bench/">bench</a> and a known-answer test coverage campaign ran on
+              general-purpose processors, and Dusk models the policy. The shrinking quorum flew in four runs on OPS-SAT
+              PRETTY, with {t('flight.orbit.correct')} correct outputs and {t('flight.orbit.wrong')} wrong (
+              <a href="https://github.com/mruspace/flight/tree/main/opssat/results">logs</a>).
             </td>
           </tr>
         </tbody>
@@ -91,17 +84,12 @@ const crumbs = [
           <tr class="hl">
             <td>Shrinking quorum</td>
             <td>
-              <code>quorum::mode</code> and <code>quorum::decide</code>: vote on three, compare on two, self-check on
-              one. <code>no_std</code>, no allocation, builds for ARM Cortex-M. The F&#180; component{' '}
-              <code>RedundancyManager</code> runs it through a C interface that Kani proves equal to the core. The
-              quorum demo ran it on the OPS-SAT SEPP, a Cortex-A9 flight processor, on the FlatSat and in orbit, in runs
-              1 and 2: three software replicas on one processor, faults from a schedule. The second run went from three
-              replicas to one and halted safely with no wrong result when the last one failed its known-answer test. On
-              October 28, 2026, <code>RedundancyManager</code> ran it there too, in the second F&#180; deployment: each
-              replica a process of its own on the SEPP&#39;s two cores, a real process kill, and 342 correct results and
-              0 wrong in the shrinking-quorum segment. On November 20, 2026, run 4 ran it again with automatic resets, a
-              cFS application and 173 real bit flips made by software, with 0 wrong results in every segment. See{' '}
-              <a href="/core/fprime/#opssat-run3">F&#180; on OPS-SAT</a>.
+              <code>quorum::mode</code> and <code>quorum::decide</code> vote on three replicas, compare on two and
+              self-check on one. The code is <code>no_std</code> with no allocation and builds for ARM Cortex-M. The
+              F&#180; component <code>RedundancyManager</code> runs it through a C interface that Kani proves equal to
+              the core. It flew in all four OPS-SAT runs with 0 wrong results (
+              <a href="/core/quorum-cli/#opssat">runs 1 and 2</a>, <a href="/core/fprime/#opssat-run3">runs 3 and 4</a>
+              ).
             </td>
           </tr>
           <tr>
@@ -110,9 +98,7 @@ const crumbs = [
               <code>quorum::Health</code> counts strikes per replica. Three strikes within 200 ticks start a
               known-answer test, which retires or clears the replica. The F&#180; component <code>HealthRegistry</code>{' '}
               holds the record. <code>quorum::Health</code> ran in all four OPS-SAT runs in orbit and retired each stuck
-              replica. The retired replica stayed retired across a kill and a resume from a checkpoint in run 2, and
-              across a kill and a restore from the F&#180; manager&#39;s state file in run 3, with{' '}
-              <code>HealthRegistry</code>.
+              replica.
             </td>
           </tr>
         </tbody>
@@ -157,24 +143,17 @@ const crumbs = [
     <ul class="sig-list">
       <li>
         <strong>Mru Flight</strong> is Layer 1 for spacecraft. The F&#180; components <code>RedundancyManager</code>,{' '}
-        <code>HealthRegistry</code>, <code>ReplicaHost</code> and <code>SensorVoter</code> are built and tested: 59 unit
-        tests with the three test-only components, a system test against the demo&#39;s counts on the bench schedules,
-        and two F&#180; deployments, the second with each replica in a process of its own. The same core also runs as{' '}
-        <a href="/core/fprime/#cfs">an application of NASA&#39;s core Flight System</a>, which ran in orbit in run 4.
-        The quorum demo, without F&#180;,{' '}
-        <a href="/core/quorum-cli/#opssat">ran in orbit on ESA&#39;s OPS-SAT PRETTY satellite</a> on October 18 and 22,
-        2026 (exp4051), and the second F&#180; deployment{' '}
-        <a href="/core/fprime/#opssat-run3">ran there on October 28, 2026</a>, and{' '}
-        <a href="/core/fprime/#opssat-run4">again on November 20, 2026</a> with the cFS application: three software
-        replicas on one Linux payload processor, with faults from a schedule or an F&#180; command sequence, and in run
-        4 real bit flips made by software. The results matched the predictions written before each run, except that one
-        event in run 4 came one cycle late.
+        <code>HealthRegistry</code>, <code>ReplicaHost</code> and <code>SensorVoter</code> are built and tested. The
+        same core also runs as <a href="/core/fprime/#cfs">an application of NASA&#39;s core Flight System</a>. It has
+        flown in four runs on ESA&#39;s OPS-SAT PRETTY satellite (<a href="/core/quorum-cli/#opssat">runs 1 and 2</a>,{' '}
+        <a href="/core/fprime/#opssat-run3">runs 3 and 4</a>). The results matched the predictions written before each
+        run, except that one event in run 4 came one cycle late.
       </li>
       <li>
-        <strong>Mru Field</strong> is the same Layer 1 core for systems on Earth that are hard to reach: a supervisor
-        that runs an operator&#39;s task as three replicas on one Linux processor, with staged updates and flood limits.
-        Version 0.4.0 uses the <code>quorum</code> crate at flight v0.9.0: its decision code is the code that flew in
-        all four runs. See <a href="/field/">Mru Field</a>.
+        <strong>Mru Field</strong> is the same Layer 1 core for systems on Earth that are hard to reach. Its supervisor
+        runs an operator&#39;s task as three replicas on one Linux processor, with staged updates and flood limits.
+        Version 0.4.0 uses the <code>quorum</code> crate at flight v0.9.0, whose decision code flew in all four runs.
+        See <a href="/field/">Mru Field</a>.
       </li>
       <li>
         <strong>Dusk</strong> is part of the §14 simulation framework.
