@@ -87,7 +87,7 @@ const crumbs = [
               <code>quorum::mode</code> and <code>quorum::decide</code> vote on three replicas, compare on two and
               self-check on one. The code is <code>no_std</code> with no allocation and builds for ARM Cortex-M. The
               F&#180; component <code>RedundancyManager</code> runs it through a C interface that Kani proves equal to
-              the core. It flew in all four OPS-SAT runs with 0 wrong results (
+              the core. The decision core flew in all four OPS-SAT runs with 0 wrong results (
               <a href="/core/quorum-cli/#opssat">runs 1 and 2</a>, <a href="/core/fprime/#opssat-run3">runs 3 and 4</a>
               ).
             </td>
@@ -144,10 +144,10 @@ const crumbs = [
       <li>
         <strong>Mru Flight</strong> is Layer 1 for spacecraft. The F&#180; components <code>RedundancyManager</code>,{' '}
         <code>HealthRegistry</code>, <code>ReplicaHost</code> and <code>SensorVoter</code> are built and tested. The
-        same core also runs as <a href="/core/fprime/#cfs">an application of NASA&#39;s core Flight System</a>. It has
-        flown in four runs on ESA&#39;s OPS-SAT PRETTY satellite (<a href="/core/quorum-cli/#opssat">runs 1 and 2</a>,{' '}
-        <a href="/core/fprime/#opssat-run3">runs 3 and 4</a>). The results matched the predictions written before each
-        run, except that one event in run 4 came one cycle late.
+        same core also runs as <a href="/core/fprime/#cfs">an application of NASA&#39;s core Flight System</a>. The core
+        has flown in four runs on ESA&#39;s OPS-SAT PRETTY satellite (
+        <a href="/core/quorum-cli/#opssat">runs 1 and 2</a>, <a href="/core/fprime/#opssat-run3">runs 3 and 4</a>). The
+        results matched the predictions written before each run, except that one event in run 4 came one cycle late.
       </li>
       <li>
         <strong>Mru Field</strong> is the same Layer 1 core for systems on Earth that are hard to reach. Its supervisor

@@ -1294,8 +1294,8 @@ oracle     = "target/release/field-demo-task"</pre>
     </p>
     <p style="margin-top: 16px">
       The last test has a TCP output peer that accepts and never reads (receive buffer 4 KiB), with the tick source as
-      fast as the task answers and <code>max_seconds = 30</code>. Field 0.2.0 hung once the buffers filled. It ran no
-      cycles, its 30 s run cap never ran and it was killed at 60 s. Field 0.3.0 ended at 7.7 s with{' '}
+      fast as the task answers and <code>max_seconds = 30</code>. Field 0.2.0 hung once the buffers filled. From then on
+      it ran no cycles, its 30 s run cap never ran and it was killed at 60 s. Field 0.3.0 ended at 7.7 s with{' '}
       <code>sink-error</code> and exit 1 after 70,428 delivered outputs, with the checkpoint kept.
     </p>
     <p class="tiny" style="margin-top: 10px">
