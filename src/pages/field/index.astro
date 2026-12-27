@@ -63,10 +63,11 @@ const tree = 'https://github.com/mruspace/field/tree/v0.4.0';
     </p>
     <p>
       <strong>Status: version {t('field.version')}.</strong> The decision rule is the <code>quorum</code> crate at
-      flight v0.9.0: its decision code is the code that flew on ESA&#39;s OPS-SAT PRETTY satellite on October 18, 22 and
-      28 and November 20, 2026, {t('flight.orbit.correct')} correct outputs in orbit and {t('flight.orbit.wrong')}{' '}
-      wrong. Field runs on Linux on x86_64, ARM64 and 32-bit ARM, and on macOS. The source is{' '}
-      <a href={tree}>mruspace/field</a>; the specification is <a href={`${repo}/docs/spec.md`}>docs/spec.md</a>.
+      flight v0.9.0. Its decision code flew in four runs on ESA&#39;s OPS-SAT PRETTY satellite, where the shrinking
+      quorum gave {t('flight.orbit.correct')} correct outputs and {t('flight.orbit.wrong')} wrong (
+      <a href="/core/quorum-cli/#opssat">runs 1 and 2</a>, <a href="/core/fprime/#opssat-run3">runs 3 and 4</a>). Field
+      runs on Linux on x86_64, ARM64 and 32-bit ARM, and on macOS. The source is <a href={tree}>mruspace/field</a>; the
+      specification is <a href={`${repo}/docs/spec.md`}>docs/spec.md</a>.
     </p>
     <div class="tbl-box" tabindex="0">
       <table class="tbl">
@@ -1129,9 +1130,10 @@ oracle     = "target/release/field-demo-task"</pre>
 
     <h2 id="floods">Flood limits</h2>
     <p>
-      Since v0.3.0. Field does not run a network and cannot stop a flood on one. It makes sure a Field node does not
-      start one, whatever build of the task it runs, and keeps working when its own source is flooded or its own sink is
-      jammed. Spec section 11.
+      Field does not run a network and cannot stop a flood on one. Since v0.3.0 it makes sure a Field node does not
+      start one, whatever build of the task it runs. It keeps working when its own source is flooded. If its TCP or
+      serial sink is jammed, the write ends at 5 s and the run stops with exit 1 and its checkpoint kept. Spec section
+      11.
     </p>
     <ul class="sig-list">
       <li>
