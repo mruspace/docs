@@ -7,8 +7,9 @@ import DocsLayout from '../layouts/DocsLayout.astro';
     <p class="eyebrow">Overview</p>
     <h1>Mru documentation</h1>
     <p class="lede" style="max-width: 40ch">
-      Reference for Mru&#39;s open core, for unattended missions with no repair path: the shrinking-quorum runtime, the
-      Dusk simulator, and the tools around them.
+      These docs cover the shrinking-quorum runtime, the Dusk simulator and the tools around them. They are Mru&#39;s
+      open core for unattended missions with no repair path. To see the runtime on its last replica, run the{' '}
+      <a href="#quickstart">quickstart</a> below.
     </p>
 
     <h2>Where to start</h2>
@@ -17,8 +18,8 @@ import DocsLayout from '../layouts/DocsLayout.astro';
         <p class="k">Concepts</p>
         <h3 class="h3">Degradation-first design</h3>
         <p class="small soft" style="margin: 10px 0 0">
-          The Degradation-First Principle and the shrinking quorum that applies it: what is proved, what is tested, and
-          what it costs.
+          The Degradation-First Principle and the shrinking quorum that applies it, with its proofs, its tests and its
+          cost.
         </p>
       </a>
       <a class="card" href="/core/quorum-crate/" style="text-decoration: none">
@@ -41,10 +42,8 @@ import DocsLayout from '../layouts/DocsLayout.astro';
         <p class="k">Mru Flight</p>
         <h3 class="h3">F&#180;, cFS and OPS-SAT</h3>
         <p class="small soft" style="margin: 10px 0 0">
-          Ran in orbit on OPS-SAT PRETTY on October 18, 22 and 28 and November 20, 2026 (exp4051), the last two as an
-          F&#180; deployment, after the software environment and FlatSat tests. F&#180; components around the Rust core,
-          a cFS application (in orbit in run 4), a C interface for other frameworks, and the operations note and package
-          for the experiment.
+          The Rust core as F&#180; components, a cFS application and a C interface for other frameworks. It flew four
+          times on OPS-SAT PRETTY in October and November 2026 (exp4051).
         </p>
       </a>
       <a class="card" href="/field/" style="text-decoration: none">
@@ -52,14 +51,14 @@ import DocsLayout from '../layouts/DocsLayout.astro';
         <h3 class="h3">The supervisor</h3>
         <p class="small soft" style="margin: 10px 0 0">
           Runs an operator&#39;s task as three replicas on one Linux board, for systems on Earth that are hard to reach.
-          Staged updates and flood limits, on the decision core that flew. Version 0.4.0.
+          It adds staged updates and flood limits to the decision core that flew. Version 0.4.0.
         </p>
       </a>
       <a class="card" href="/lab/2049/" style="text-decoration: none">
         <p class="k">Lab</p>
         <h3 class="h3">Mru 2049</h3>
         <p class="small soft" style="margin: 10px 0 0">
-          A browser flight simulator on real astronomical data. 109,389 stars, planets correct for any date.
+          A browser flight simulator on real astronomical data, with 109,389 stars and planets correct for any date.
         </p>
       </a>
     </div>

@@ -127,19 +127,12 @@ tools   Build-time scripts. Their output is committed</pre>
     <h2 id="coordinates">The coordinate system</h2>
     <ul class="sig-list">
       <li>
-        <strong>Float64 on the CPU.</strong> All state is meters in the heliocentric J2000 mean equatorial frame. It
-        never enters a shader.
+        All state is Float64 on the CPU, in meters in the heliocentric J2000 mean equatorial frame. It never enters a
+        shader.
       </li>
-      <li>
-        <strong>Floating origin.</strong> The camera sits at exactly (0,0,0) and never moves.
-      </li>
-      <li>
-        <strong>Reverse-Z depth</strong>, behind a runtime toggle.
-      </li>
-      <li>
-        <strong>Distant-body rescale.</strong> Anything past 1e8 m is drawn at 1e8 m and scaled to keep its angular
-        size.
-      </li>
+      <li>The origin floats, so the camera sits at exactly (0,0,0) and never moves.</li>
+      <li>Depth is reverse-Z, behind a runtime toggle.</li>
+      <li>Anything past 1e8 m is drawn at 1e8 m and scaled to keep its angular size.</li>
     </ul>
     <DocsEnd />
   </article>

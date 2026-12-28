@@ -1026,6 +1026,11 @@
   color: var(--ink-soft);
   font-size: 17px;
 }
+/* Several paragraphs in the text column of one layer. */
+.stratum .stratum-text {
+  display: grid;
+  gap: 12px;
+}
 /* The tint bleeds 12 px past the rules on both sides, so the text stays in
    line with the other layers. */
 .stratum.base {
@@ -1077,7 +1082,7 @@
 }
 .log a.entry {
   display: grid;
-  grid-template-columns: 120px 110px 1fr 160px;
+  grid-template-columns: 120px 110px 1fr 200px;
   gap: 24px;
   padding: 24px 0;
   border-bottom: 1px solid var(--rule);
@@ -1112,6 +1117,9 @@
   font-size: 12.5px;
   color: var(--ink-faint);
   text-align: right;
+}
+.log .meta .nw {
+  white-space: nowrap;
 }
 .log a.entry:hover .t {
   color: var(--accent);
@@ -1764,6 +1772,9 @@
     grid-template-columns: 48px 1fr;
   }
   .stratum p {
+    grid-column: 2;
+  }
+  .stratum .stratum-text {
     grid-column: 2;
   }
   .qrow {
