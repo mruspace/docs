@@ -240,8 +240,8 @@ fprime-util generate --ut &amp;&amp; fprime-util check --all
     <p class="tiny">The full model: RedundancyManager.fpp in fprime/Mru/Components/RedundancyManager.</p>
     <p style="margin-top: 16px">
       A replica is retired when its known-answer result is wrong or missing, or after three missed cycles in a row. The
-      event gives one of three reasons. The replica failed or did not answer a diagnosis, it failed or did not answer a
-      periodic test as the last replica, or it was lost. With <code>ResetLimit</code> above 0, a replica retired for
+      event gives one of five reasons. The replica failed a diagnosis or did not answer it, failed a periodic test as
+      the last replica or did not answer it, or was lost. With <code>ResetLimit</code> above 0, a replica retired for
       silence gets an automatic reset (<a href="#auto-reset">below</a>).
     </p>
     <p>

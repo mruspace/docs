@@ -39,10 +39,10 @@ const proofs = 'https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/lib.rs
     <p>
       With two or more replicas alive, both policies give the same outcome. Kani proves this for every set of three
       replies to <code>decide()</code>. The policies part when only two replicas are left and they disagree. Both
-      deliver nothing on that tick. The shrinking quorum also sets <code>diagnose</code>, which asks for a known-answer
-      test on both replicas. That test can retire a stuck replica, so the shrinking quorum continues where fixed TMR
-      stays in disagreement. Over whole runs in the scenario tests and on the bench, it never did less useful work than
-      fixed TMR.
+      deliver nothing on that tick. The shrinking quorum also sets <code>diagnose</code>, which asks for a{' '}
+      <a href="#two-replicas">known-answer test</a> on both replicas. That test can retire a stuck replica, so the
+      shrinking quorum continues where fixed TMR stays in disagreement. Over whole runs in the scenario tests and on the
+      bench, it never did less useful work than fixed TMR.
     </p>
 
     <h2 id="threshold">The trouble with a fixed threshold</h2>
@@ -293,8 +293,8 @@ const proofs = 'https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/lib.rs
       </li>
       <li>
         Two checks have a coverage, the share of faults that they catch. Dusk sets the self-check&#39;s coverage with{' '}
-        <code>--coverage</code>. The bench measures the coverage of the known-answer test. The stuck fault in the bench
-        schedules returns the same wrong value for every input, so that test always sees it. For other faults, see{' '}
+        <code>--coverage</code>. The stuck fault in the bench schedules returns the same wrong value for every input, so
+        the known-answer test always sees it. For other faults, see{' '}
         <a href="/core/bench/#kat">known-answer test coverage</a>.
       </li>
     </ul>

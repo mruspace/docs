@@ -796,8 +796,8 @@ exit=1</pre>
     </ul>
     <p style="margin-top: 16px">
       Change one and Field refuses the old checkpoint with exit 2 and does not overwrite it. Move it away to start
-      fresh. The other keys only tune a run and can change between restarts. <code>candidate</code> is not one of these
-      settings, because a staged update comes in on the running run.
+      fresh. The other keys only tune a run and can change between restarts. <code>candidate</code> can change too,
+      because a staged update comes in on the running run.
     </p>
 
     <h2 id="outputs">Outputs</h2>
@@ -1380,7 +1380,7 @@ cut 10 at checkpoint cycle 620
     <h2 id="limits">Limits</h2>
     <ul class="sig-list">
       <li>
-        The three replicas share one processor, so Field catches faults in the replicas. A fault that stops the
+        Field catches faults in the replicas. The three replicas share one processor, so a fault that stops the
         processor stops all three.
       </li>
       <li>
