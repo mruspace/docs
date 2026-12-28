@@ -1,5 +1,6 @@
 ---
 import DocsLayout from '../../layouts/DocsLayout.astro';
+import StackTable from '../../components/StackTable.astro';
 import DocsEnd from '../../components/DocsEnd.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 
@@ -8,6 +9,9 @@ const crumbs = [
   { label: 'Core runtime', href: '/core/quorum-crate/' },
   { label: 'quorum crate' },
 ];
+
+// A long name can break after an underscore, so the proofs table fits on tablets.
+const breakable = (name: string) => name.replaceAll('_', '_<wbr>');
 ---
 
 <DocsLayout
@@ -203,40 +207,42 @@ quorum = {'{'} git = <span class="s">"https://github.com/mruspace/flight"</span>
 
     <h3>struct Verdict</h3>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Field</th>
-            <th>Type</th>
-            <th>Meaning</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="m">mode</td>
-            <td class="m">Mode</td>
-            <td>The mode used this tick.</td>
-          </tr>
-          <tr>
-            <td class="m">outcome</td>
-            <td class="m">Outcome</td>
-            <td>What to do with this tick.</td>
-          </tr>
-          <tr>
-            <td class="m">dissent</td>
-            <td class="m">[bool; 3]</td>
-            <td>Replicas that were outvoted (vote mode only).</td>
-          </tr>
-          <tr>
-            <td class="m">diagnose</td>
-            <td class="m">bool</td>
-            <td>
-              Two replicas disagree and nothing tells which is wrong: run a known-answer test on both (shrinking quorum
-              only).
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Type</th>
+              <th>Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="m">mode</td>
+              <td class="m">Mode</td>
+              <td>The mode used this tick.</td>
+            </tr>
+            <tr>
+              <td class="m">outcome</td>
+              <td class="m">Outcome</td>
+              <td>What to do with this tick.</td>
+            </tr>
+            <tr>
+              <td class="m">dissent</td>
+              <td class="m">[bool; 3]</td>
+              <td>Replicas that were outvoted (vote mode only).</td>
+            </tr>
+            <tr>
+              <td class="m">diagnose</td>
+              <td class="m">bool</td>
+              <td>
+                Two replicas disagree and nothing tells which is wrong: run a known-answer test on both (shrinking
+                quorum only).
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
 
     <h3>fn mode(policy, alive) -&gt; Mode</h3>
@@ -267,49 +273,51 @@ quorum = {'{'} git = <span class="s">"https://github.com/mruspace/flight"</span>
       a tolerance, <code>tol</code>, in the same units as the readings.
     </p>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Readings in</th>
-            <th>Value chosen</th>
-            <th>Otherwise</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Three</td>
-            <td>
-              The median, if at least one other reading is within <code>tol</code> of it.
-            </td>
-            <td>
-              <code>Disagree</code>: nothing delivered.
-            </td>
-          </tr>
-          <tr>
-            <td>Two</td>
-            <td>
-              Their midpoint, rounded down, if they are within <code>tol</code> of each other.
-            </td>
-            <td>
-              <code>Disagree</code>: nothing says which is right, so nothing is delivered.
-            </td>
-          </tr>
-          <tr>
-            <td>One</td>
-            <td>
-              The reading, as <code>Unchecked</code>, since nothing checks it.
-            </td>
-            <td>Not applicable.</td>
-          </tr>
-          <tr>
-            <td>None</td>
-            <td>
-              <code>Nothing</code>.
-            </td>
-            <td>Not applicable.</td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Readings in</th>
+              <th>Value chosen</th>
+              <th>Otherwise</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Three</td>
+              <td>
+                The median, if at least one other reading is within <code>tol</code> of it.
+              </td>
+              <td>
+                <code>Disagree</code>: nothing delivered.
+              </td>
+            </tr>
+            <tr>
+              <td>Two</td>
+              <td>
+                Their midpoint, rounded down, if they are within <code>tol</code> of each other.
+              </td>
+              <td>
+                <code>Disagree</code>: nothing says which is right, so nothing is delivered.
+              </td>
+            </tr>
+            <tr>
+              <td>One</td>
+              <td>
+                The reading, as <code>Unchecked</code>, since nothing checks it.
+              </td>
+              <td>Not applicable.</td>
+            </tr>
+            <tr>
+              <td>None</td>
+              <td>
+                <code>Nothing</code>.
+              </td>
+              <td>Not applicable.</td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
     <p class="tiny">From the module comment and select() in quorum/src/sensor.rs at v0.9.0.</p>
     <p>
@@ -357,30 +365,32 @@ quorum = {'{'} git = <span class="s">"https://github.com/mruspace/flight"</span>
     <h3>struct Selection</h3>
     <p>The choice for one cycle.</p>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Field</th>
-            <th>Type</th>
-            <th>Meaning</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="m">selected</td>
-            <td class="m">Selected</td>
-            <td>The value chosen, or why there is none.</td>
-          </tr>
-          <tr>
-            <td class="m">outlier</td>
-            <td class="m">[bool; 3]</td>
-            <td>
-              Readings more than the tolerance away from the agreed value. Set only when three readings give{' '}
-              <code>Selected::Agreed</code>.
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Type</th>
+              <th>Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="m">selected</td>
+              <td class="m">Selected</td>
+              <td>The value chosen, or why there is none.</td>
+            </tr>
+            <tr>
+              <td class="m">outlier</td>
+              <td class="m">[bool; 3]</td>
+              <td>
+                Readings more than the tolerance away from the agreed value. Set only when three readings give{' '}
+                <code>Selected::Agreed</code>.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
 
     <h3>fn close(a: i32, b: i32, tol: u32) -&gt; bool</h3>
@@ -448,203 +458,222 @@ outlier true: run 3, exclude true</pre>
       <code>Single</code> or <code>Pair</code>, with any <code>u64</code> values.
     </p>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Proof</th>
-            <th>Property</th>
-            <th>Scope</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="m">
-              <a href="https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/lib.rs#L334">
-                identical_while_tmr_can_run
-              </a>
-            </td>
-            <td>With two or more replies present, both policies give the same outcome.</td>
-            <td>
-              Every set of three replies with two or more present. Outcome only, not mode or <code>diagnose</code>.
-            </td>
-          </tr>
-          <tr>
-            <td class="m">
-              <a href="https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/lib.rs#L346">tmr_stops_below_two</a>
-            </td>
-            <td>
-              With fewer than two replies present, fixed TMR&#39;s outcome is <code>Halted</code>.
-            </td>
-            <td>Every set of three replies with fewer than two present.</td>
-          </tr>
-          <tr>
-            <td class="m">
-              <a href="https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/lib.rs#L355">
-                shrink_halts_only_with_nothing_left
-              </a>
-            </td>
-            <td>
-              The shrinking quorum&#39;s outcome is <code>Halted</code> if and only if no reply is present.
-            </td>
-            <td>Every set of three replies.</td>
-          </tr>
-          <tr>
-            <td class="m">
-              <a href="https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/lib.rs#L365">
-                delivers_only_agreed_values
-              </a>
-            </td>
-            <td>
-              A delivered value has two agreeing replies, or exactly one replica alive that returned{' '}
-              <code>Pair(v, v)</code>.
-            </td>
-            <td>Every set of three replies, under both policies.</td>
-          </tr>
-          <tr>
-            <td class="m">
-              <a href="https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/sensor.rs#L230">
-                agreed_values_are_agreed_and_in_range
-              </a>
-            </td>
-            <td>
-              An agreed value has at least two readings within the tolerance of it, and lies between the smallest and
-              the largest reading.
-            </td>
-            <td>
-              Every set of three readings, each absent or any <code>i32</code>, and every tolerance.
-            </td>
-          </tr>
-          <tr>
-            <td class="m">
-              <a href="https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/sensor.rs#L254">
-                outliers_are_never_chosen
-              </a>
-            </td>
-            <td>
-              An outlier is a reading of an agreed cycle more than the tolerance away from the value chosen, so it is
-              never the value delivered. With three readings in, every other reading is within the tolerance.
-            </td>
-            <td>
-              Every set of three readings, each absent or any <code>i32</code>, and every tolerance.
-            </td>
-          </tr>
-          <tr>
-            <td class="m">
-              <a href="https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/sensor.rs#L279">
-                median_is_the_median
-              </a>
-            </td>
-            <td>
-              The median of three is one of the three values, with at least two of them on each side of it (itself
-              counted).
-            </td>
-            <td>
-              Every three <code>i32</code> values, ties included.
-            </td>
-          </tr>
-          <tr>
-            <td class="m">
-              <a href="https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/sensor.rs#L291">
-                unchecked_only_with_one_reading
-              </a>
-            </td>
-            <td>
-              <code>Unchecked</code> comes only from exactly one reading, and <code>Nothing</code> only from none. Every
-              other result has two or more readings in.
-            </td>
-            <td>
-              Every set of three readings, each absent or any <code>i32</code>, and every tolerance.
-            </td>
-          </tr>
-          <tr>
-            <td class="m">
-              <a href="https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/sensor.rs#L306">
-                excluded_only_after_limit_outliers_in_a_row
-              </a>
-            </td>
-            <td>
-              <code>observe</code> excludes a sensor exactly when its last <code>limit</code> cycles were all outliers.
-              A spike shorter than the limit never excludes it.
-            </td>
-            <td>Every limit from 1 to 6, every sequence of six cycles.</td>
-          </tr>
-          <tr>
-            <td class="m">
-              <a href="https://github.com/mruspace/flight/blob/v0.9.0/quorum-ffi/src/lib.rs#L441">decide_is_the_core</a>
-            </td>
-            <td>
-              <code>quorum_decide</code> gives the core&#39;s verdict. An unknown reply kind counts as absent.
-            </td>
-            <td>C interface: policy 0 or 1, any reply kind and values.</td>
-          </tr>
-          <tr>
-            <td class="m">
-              <a href="https://github.com/mruspace/flight/blob/v0.9.0/quorum-ffi/src/lib.rs#L457">bad_policy_halts</a>
-            </td>
-            <td>
-              Any other policy code halts <code>quorum_decide</code> and <code>quorum_mode</code>.
-            </td>
-            <td>C interface: any policy code above 1.</td>
-          </tr>
-          <tr>
-            <td class="m">
-              <a href="https://github.com/mruspace/flight/blob/v0.9.0/quorum-ffi/src/lib.rs#L467">mode_is_the_core</a>
-            </td>
-            <td>
-              <code>quorum_mode</code> gives the core&#39;s mode.
-            </td>
-            <td>
-              C interface: policy 0 or 1, any <code>u32</code> count.
-            </td>
-          </tr>
-          <tr>
-            <td class="m">
-              <a href="https://github.com/mruspace/flight/blob/v0.9.0/quorum-ffi/src/lib.rs#L486">strike_is_the_core</a>
-            </td>
-            <td>
-              <code>quorum_health_strike</code> gives the core&#39;s answer and record. A replica above 2 changes
-              nothing.
-            </td>
-            <td>
-              C interface: any record with counts in the <code>u32</code> range, any replica and cycle.
-            </td>
-          </tr>
-          <tr>
-            <td class="m">
-              <a href="https://github.com/mruspace/flight/blob/v0.9.0/quorum-ffi/src/lib.rs#L544">clear_is_the_core</a>
-            </td>
-            <td>
-              <code>quorum_health_clear</code> gives the core&#39;s record. A replica above 2 changes nothing.
-            </td>
-            <td>
-              C interface: any record with counts in the <code>u32</code> range, any replica.
-            </td>
-          </tr>
-          <tr>
-            <td class="m">
-              <a href="https://github.com/mruspace/flight/blob/v0.9.0/quorum-ffi/src/lib.rs#L512">
-                sensor_select_is_the_core
-              </a>
-            </td>
-            <td>
-              <code>quorum_sensor_select</code> gives the core&#39;s selection. A reading with <code>present</code>{' '}
-              false counts as no reading.
-            </td>
-            <td>C interface: any three readings, any tolerance.</td>
-          </tr>
-          <tr>
-            <td class="m">
-              <a href="https://github.com/mruspace/flight/blob/v0.9.0/quorum-ffi/src/lib.rs#L534">
-                sensor_observe_is_the_core
-              </a>
-            </td>
-            <td>
-              <code>quorum_sensor_observe</code> gives the core&#39;s count and exclusion.
-            </td>
-            <td>C interface: any count, outlier flag and limit.</td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable wrap>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Proof</th>
+              <th>Property</th>
+              <th>Scope</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="m">
+                <a
+                  href="https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/lib.rs#L334"
+                  set:html={breakable('identical_while_tmr_can_run')}
+                />
+              </td>
+              <td>With two or more replies present, both policies give the same outcome.</td>
+              <td>
+                Every set of three replies with two or more present. Outcome only, not mode or <code>diagnose</code>.
+              </td>
+            </tr>
+            <tr>
+              <td class="m">
+                <a
+                  href="https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/lib.rs#L346"
+                  set:html={breakable('tmr_stops_below_two')}
+                />
+              </td>
+              <td>
+                With fewer than two replies present, fixed TMR&#39;s outcome is <code>Halted</code>.
+              </td>
+              <td>Every set of three replies with fewer than two present.</td>
+            </tr>
+            <tr>
+              <td class="m">
+                <a
+                  href="https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/lib.rs#L355"
+                  set:html={breakable('shrink_halts_only_with_nothing_left')}
+                />
+              </td>
+              <td>
+                The shrinking quorum&#39;s outcome is <code>Halted</code> if and only if no reply is present.
+              </td>
+              <td>Every set of three replies.</td>
+            </tr>
+            <tr>
+              <td class="m">
+                <a
+                  href="https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/lib.rs#L365"
+                  set:html={breakable('delivers_only_agreed_values')}
+                />
+              </td>
+              <td>
+                A delivered value has two agreeing replies, or exactly one replica alive that returned{' '}
+                <code>Pair(v, v)</code>.
+              </td>
+              <td>Every set of three replies, under both policies.</td>
+            </tr>
+            <tr>
+              <td class="m">
+                <a
+                  href="https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/sensor.rs#L230"
+                  set:html={breakable('agreed_values_are_agreed_and_in_range')}
+                />
+              </td>
+              <td>
+                An agreed value has at least two readings within the tolerance of it, and lies between the smallest and
+                the largest reading.
+              </td>
+              <td>
+                Every set of three readings, each absent or any <code>i32</code>, and every tolerance.
+              </td>
+            </tr>
+            <tr>
+              <td class="m">
+                <a
+                  href="https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/sensor.rs#L254"
+                  set:html={breakable('outliers_are_never_chosen')}
+                />
+              </td>
+              <td>
+                An outlier is a reading of an agreed cycle more than the tolerance away from the value chosen, so it is
+                never the value delivered. With three readings in, every other reading is within the tolerance.
+              </td>
+              <td>
+                Every set of three readings, each absent or any <code>i32</code>, and every tolerance.
+              </td>
+            </tr>
+            <tr>
+              <td class="m">
+                <a
+                  href="https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/sensor.rs#L279"
+                  set:html={breakable('median_is_the_median')}
+                />
+              </td>
+              <td>
+                The median of three is one of the three values, with at least two of them on each side of it (itself
+                counted).
+              </td>
+              <td>
+                Every three <code>i32</code> values, ties included.
+              </td>
+            </tr>
+            <tr>
+              <td class="m">
+                <a
+                  href="https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/sensor.rs#L291"
+                  set:html={breakable('unchecked_only_with_one_reading')}
+                />
+              </td>
+              <td>
+                <code>Unchecked</code> comes only from exactly one reading, and <code>Nothing</code> only from none.
+                Every other result has two or more readings in.
+              </td>
+              <td>
+                Every set of three readings, each absent or any <code>i32</code>, and every tolerance.
+              </td>
+            </tr>
+            <tr>
+              <td class="m">
+                <a
+                  href="https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/sensor.rs#L306"
+                  set:html={breakable('excluded_only_after_limit_outliers_in_a_row')}
+                />
+              </td>
+              <td>
+                <code>observe</code> excludes a sensor exactly when its last <code>limit</code> cycles were all
+                outliers. A spike shorter than the limit never excludes it.
+              </td>
+              <td>Every limit from 1 to 6, every sequence of six cycles.</td>
+            </tr>
+            <tr>
+              <td class="m">
+                <a href="https://github.com/mruspace/flight/blob/v0.9.0/quorum-ffi/src/lib.rs#L441">
+                  decide_is_the_core
+                </a>
+              </td>
+              <td>
+                <code>quorum_decide</code> gives the core&#39;s verdict. An unknown reply kind counts as absent.
+              </td>
+              <td>C interface: policy 0 or 1, any reply kind and values.</td>
+            </tr>
+            <tr>
+              <td class="m">
+                <a href="https://github.com/mruspace/flight/blob/v0.9.0/quorum-ffi/src/lib.rs#L457">bad_policy_halts</a>
+              </td>
+              <td>
+                Any other policy code halts <code>quorum_decide</code> and <code>quorum_mode</code>.
+              </td>
+              <td>C interface: any policy code above 1.</td>
+            </tr>
+            <tr>
+              <td class="m">
+                <a href="https://github.com/mruspace/flight/blob/v0.9.0/quorum-ffi/src/lib.rs#L467">mode_is_the_core</a>
+              </td>
+              <td>
+                <code>quorum_mode</code> gives the core&#39;s mode.
+              </td>
+              <td>
+                C interface: policy 0 or 1, any <code>u32</code> count.
+              </td>
+            </tr>
+            <tr>
+              <td class="m">
+                <a href="https://github.com/mruspace/flight/blob/v0.9.0/quorum-ffi/src/lib.rs#L486">
+                  strike_is_the_core
+                </a>
+              </td>
+              <td>
+                <code>quorum_health_strike</code> gives the core&#39;s answer and record. A replica above 2 changes
+                nothing.
+              </td>
+              <td>
+                C interface: any record with counts in the <code>u32</code> range, any replica and cycle.
+              </td>
+            </tr>
+            <tr>
+              <td class="m">
+                <a href="https://github.com/mruspace/flight/blob/v0.9.0/quorum-ffi/src/lib.rs#L544">
+                  clear_is_the_core
+                </a>
+              </td>
+              <td>
+                <code>quorum_health_clear</code> gives the core&#39;s record. A replica above 2 changes nothing.
+              </td>
+              <td>
+                C interface: any record with counts in the <code>u32</code> range, any replica.
+              </td>
+            </tr>
+            <tr>
+              <td class="m">
+                <a href="https://github.com/mruspace/flight/blob/v0.9.0/quorum-ffi/src/lib.rs#L512">
+                  sensor_select_is_the_core
+                </a>
+              </td>
+              <td>
+                <code>quorum_sensor_select</code> gives the core&#39;s selection. A reading with <code>present</code>{' '}
+                false counts as no reading.
+              </td>
+              <td>C interface: any three readings, any tolerance.</td>
+            </tr>
+            <tr>
+              <td class="m">
+                <a href="https://github.com/mruspace/flight/blob/v0.9.0/quorum-ffi/src/lib.rs#L534">
+                  sensor_observe_is_the_core
+                </a>
+              </td>
+              <td>
+                <code>quorum_sensor_observe</code> gives the core&#39;s count and exclusion.
+              </td>
+              <td>C interface: any count, outlier flag and limit.</td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
     <p class="tiny">Each proof name links to its source at v0.9.0.</p>
     <h3 id="beyond-proofs">Beyond the proofs</h3>

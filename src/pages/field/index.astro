@@ -1,5 +1,6 @@
 ---
 import DocsLayout from '../../layouts/DocsLayout.astro';
+import StackTable from '../../components/StackTable.astro';
 import DocsEnd from '../../components/DocsEnd.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { t } from '../../data/claims';
@@ -70,42 +71,44 @@ const tree = 'https://github.com/mruspace/field/tree/v0.4.0';
       specification is <a href={`${repo}/docs/spec.md`}>docs/spec.md</a>.
     </p>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Replicas alive</th>
-            <th>Mode</th>
-            <th>Delivered when</th>
-            <th>Detected, nothing delivered, when</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="m">3</td>
-            <td>Vote</td>
-            <td>at least two outputs agree</td>
-            <td>no two agree</td>
-          </tr>
-          <tr>
-            <td class="m">2</td>
-            <td>Compare</td>
-            <td>both agree</td>
-            <td>they disagree; the known-answer test names the bad one and it is retired</td>
-          </tr>
-          <tr>
-            <td class="m">1</td>
-            <td>Self-check</td>
-            <td>the replica&#39;s two computations agree</td>
-            <td>they disagree</td>
-          </tr>
-          <tr>
-            <td class="m">0</td>
-            <td>Halted</td>
-            <td>never</td>
-            <td>the run has halted and the log says so</td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Replicas alive</th>
+              <th>Mode</th>
+              <th>Delivered when</th>
+              <th>Detected, nothing delivered, when</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="m">3</td>
+              <td>Vote</td>
+              <td>at least two outputs agree</td>
+              <td>no two agree</td>
+            </tr>
+            <tr>
+              <td class="m">2</td>
+              <td>Compare</td>
+              <td>both agree</td>
+              <td>they disagree; the known-answer test names the bad one and it is retired</td>
+            </tr>
+            <tr>
+              <td class="m">1</td>
+              <td>Self-check</td>
+              <td>the replica&#39;s two computations agree</td>
+              <td>they disagree</td>
+            </tr>
+            <tr>
+              <td class="m">0</td>
+              <td>Halted</td>
+              <td>never</td>
+              <td>the run has halted and the log says so</td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
     <p class="tiny">
       Spec section 4. The crate decides on a 64-bit FNV-1a hash of each reply (output and next state). The supervisor
@@ -256,65 +259,69 @@ fault: stuck:1@120 caught=120 latency=0 how=diagnose</pre>
       output, and stops it by closing its input. All integers are little-endian. Spec section 3.
     </p>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Request field</th>
-            <th>Size</th>
-            <th>Meaning</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="m">cycle</td>
-            <td class="m">8 bytes</td>
-            <td>The cycle number, from 1 after a fresh start</td>
-          </tr>
-          <tr>
-            <td class="m">flags</td>
-            <td class="m">1 byte</td>
-            <td>Bit 0: self-check. Bit 1: known-answer test.</td>
-          </tr>
-          <tr>
-            <td class="m">input length, input</td>
-            <td class="m">4 + n bytes</td>
-            <td>The acquired record, the same for every replica</td>
-          </tr>
-          <tr>
-            <td class="m">state length, state</td>
-            <td class="m">4 + m bytes</td>
-            <td>The state record from the last delivered cycle; empty on the first cycle of a fresh run</td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Request field</th>
+              <th>Size</th>
+              <th>Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="m">cycle</td>
+              <td class="m">8 bytes</td>
+              <td>The cycle number, from 1 after a fresh start</td>
+            </tr>
+            <tr>
+              <td class="m">flags</td>
+              <td class="m">1 byte</td>
+              <td>Bit 0: self-check. Bit 1: known-answer test.</td>
+            </tr>
+            <tr>
+              <td class="m">input length, input</td>
+              <td class="m">4 + n bytes</td>
+              <td>The acquired record, the same for every replica</td>
+            </tr>
+            <tr>
+              <td class="m">state length, state</td>
+              <td class="m">4 + m bytes</td>
+              <td>The state record from the last delivered cycle; empty on the first cycle of a fresh run</td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
     <div class="tbl-box" tabindex="0" style="margin-top: 16px">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Response field</th>
-            <th>Size</th>
-            <th>Meaning</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="m">output length, output</td>
-            <td class="m">4 + n bytes</td>
-            <td>The output record</td>
-          </tr>
-          <tr>
-            <td class="m">state length, state</td>
-            <td class="m">4 + m bytes</td>
-            <td>The next state record</td>
-          </tr>
-          <tr>
-            <td class="m">second output</td>
-            <td class="m">4 + n bytes</td>
-            <td>Only when the self-check bit was set: the output of the second computation</td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Response field</th>
+              <th>Size</th>
+              <th>Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="m">output length, output</td>
+              <td class="m">4 + n bytes</td>
+              <td>The output record</td>
+            </tr>
+            <tr>
+              <td class="m">state length, state</td>
+              <td class="m">4 + m bytes</td>
+              <td>The next state record</td>
+            </tr>
+            <tr>
+              <td class="m">second output</td>
+              <td class="m">4 + n bytes</td>
+              <td>Only when the self-check bit was set: the output of the second computation</td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
     <p class="tiny">A length over record_max or state_max makes the replica lost. Framing in src/protocol.rs.</p>
     <ul class="sig-list" style="margin-top: 16px">
@@ -352,72 +359,76 @@ fault: stuck:1@120 caught=120 latency=0 how=diagnose</pre>
        field version</pre>
     <p style="margin-top: 16px">Any other form prints this text and exits 2.</p>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Command</th>
-            <th>What it does</th>
-            <th>Exit</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="m">field run CONF</td>
-            <td>
-              Runs the supervisor until it stops, then prints the summary. It stops on SIGTERM or SIGINT (finish the
-              cycle, checkpoint, summary), at <code>max_cycles</code> or <code>max_seconds</code>, at the end of a{' '}
-              <code>file:</code> source, or on a halt with <code>on_halt = "exit"</code>.
-            </td>
-            <td class="m">0 stop, 1 sink or input error, 2 refused configuration or checkpoint</td>
-          </tr>
-          <tr>
-            <td class="m">field check-task CONF</td>
-            <td>
-              The determinism test. Starts two instances of <code>task</code>. Each request goes to the first instance
-              twice and to the second once. All three answers must be byte-identical. Stops early after three lost
-              replies.
-            </td>
-            <td class="m">0 pass, 1 mismatch or lost reply, 2 task does not start or bad input file</td>
-          </tr>
-          <tr>
-            <td class="m">field version</td>
-            <td>
-              Prints <code>field 0.4.0 (quorum 0.9.0)</code>.
-            </td>
-            <td class="m">0</td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable wrap>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Command</th>
+              <th>What it does</th>
+              <th>Exit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="m">field run CONF</td>
+              <td>
+                Runs the supervisor until it stops, then prints the summary. It stops on SIGTERM or SIGINT (finish the
+                cycle, checkpoint, summary), at <code>max_cycles</code> or <code>max_seconds</code>, at the end of a{' '}
+                <code>file:</code> source, or on a halt with <code>on_halt = "exit"</code>.
+              </td>
+              <td class="m">0 stop, 1 sink or input error, 2 refused configuration or checkpoint</td>
+            </tr>
+            <tr>
+              <td class="m">field check-task CONF</td>
+              <td>
+                The determinism test. Starts two instances of <code>task</code>. Each request goes to the first instance
+                twice and to the second once. All three answers must be byte-identical. Stops early after three lost
+                replies.
+              </td>
+              <td class="m">0 pass, 1 mismatch or lost reply, 2 task does not start or bad input file</td>
+            </tr>
+            <tr>
+              <td class="m">field version</td>
+              <td>
+                Prints <code>field 0.4.0 (quorum 0.9.0)</code>.
+              </td>
+              <td class="m">0</td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
     <div class="tbl-box" tabindex="0" style="margin-top: 16px">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>check-task option</th>
-            <th>Default</th>
-            <th>Meaning</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="m">--requests N</td>
-            <td class="m">10000</td>
-            <td>Requests to send</td>
-          </tr>
-          <tr>
-            <td class="m">--seed S</td>
-            <td class="m">1</td>
-            <td>Seed for the generated inputs</td>
-          </tr>
-          <tr>
-            <td class="m">--inputs FILE</td>
-            <td class="m">none</td>
-            <td>
-              Length-prefixed records (4-byte length, then the bytes), one request each, in place of generated inputs
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>check-task option</th>
+              <th>Default</th>
+              <th>Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="m">--requests N</td>
+              <td class="m">10000</td>
+              <td>Requests to send</td>
+            </tr>
+            <tr>
+              <td class="m">--seed S</td>
+              <td class="m">1</td>
+              <td>Seed for the generated inputs</td>
+            </tr>
+            <tr>
+              <td class="m">--inputs FILE</td>
+              <td class="m">none</td>
+              <td>
+                Length-prefixed records (4-byte length, then the bytes), one request each, in place of generated inputs
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
     <p class="tiny">
       Generated inputs: every 10th request is the request number as an 8-byte record, the others 1 to 256 random bytes.
@@ -530,253 +541,257 @@ exit=1</pre>
       working directory.
     </p>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Key</th>
-            <th>Default</th>
-            <th>Meaning</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="m">task</td>
-            <td class="m">/opt/field/task</td>
-            <td>The replica executable</td>
-          </tr>
-          <tr>
-            <td class="m">adapter</td>
-            <td class="m">none</td>
-            <td>
-              <code>none</code> (the request protocol) or <code>cli</code> (a run-once program)
-            </td>
-          </tr>
-          <tr>
-            <td class="m">input</td>
-            <td class="m">serial:/dev/ttyS1:9600</td>
-            <td>
-              The source: <code>tick</code>, <code>file:</code>, <code>serial:</code>, <code>tcp:</code> or{' '}
-              <code>cmd:</code>
-            </td>
-          </tr>
-          <tr>
-            <td class="m">input_backlog</td>
-            <td class="m">queue</td>
-            <td>
-              <code>queue</code> takes every record in order; <code>newest</code> skips what queued up (since 0.3.0)
-            </td>
-          </tr>
-          <tr>
-            <td class="m">period_ms</td>
-            <td class="m">1000</td>
-            <td>Minimum time between cycles; 0 is as fast as the source</td>
-          </tr>
-          <tr>
-            <td class="m">output</td>
-            <td class="m">file:/var/field/out</td>
-            <td>
-              The sink: <code>file:</code>, <code>serial:</code>, <code>tcp:</code>, <code>cmd:</code> or{' '}
-              <code>none</code>
-            </td>
-          </tr>
-          <tr>
-            <td class="m">dir</td>
-            <td class="m">/var/field</td>
-            <td>Where events.csv, summary.txt and checkpoint go; created if missing</td>
-          </tr>
-          <tr>
-            <td class="m">kat_input</td>
-            <td class="m">/opt/field/kat.in</td>
-            <td>The known-answer test input record</td>
-          </tr>
-          <tr>
-            <td class="m">kat_output</td>
-            <td class="m">/opt/field/kat.out</td>
-            <td>Its correct output record</td>
-          </tr>
-          <tr>
-            <td class="m">replicas</td>
-            <td class="m">3</td>
-            <td>Fixed by quorum 0.9.0; any other value is refused</td>
-          </tr>
-          <tr>
-            <td class="m">strikes</td>
-            <td class="m">3</td>
-            <td>Outvotes in a window that start the known-answer test; fixed</td>
-          </tr>
-          <tr>
-            <td class="m">window</td>
-            <td class="m">200</td>
-            <td>The strike window in cycles; fixed</td>
-          </tr>
-          <tr>
-            <td class="m">kat_every</td>
-            <td class="m">64</td>
-            <td>Cycles between known-answer tests on the last replica</td>
-          </tr>
-          <tr>
-            <td class="m">checkpoint_every</td>
-            <td class="m">100</td>
-            <td>Cycles between checkpoints</td>
-          </tr>
-          <tr>
-            <td class="m">summary_every</td>
-            <td class="m">1000</td>
-            <td>Cycles between summaries and progress lines</td>
-          </tr>
-          <tr>
-            <td class="m">restart_retired</td>
-            <td class="m">false</td>
-            <td>
-              Start a fresh process in a retired slot after the cool-down; it must pass the known-answer test twice
-            </td>
-          </tr>
-          <tr>
-            <td class="m">cooldown_s</td>
-            <td class="m">600</td>
-            <td>The cool-down in seconds; kept in the checkpoint, so it survives a reset</td>
-          </tr>
-          <tr>
-            <td class="m">memory_mb</td>
-            <td class="m">128</td>
-            <td>Address-space limit per process (Linux)</td>
-          </tr>
-          <tr>
-            <td class="m">task_network</td>
-            <td class="m">deny</td>
-            <td>
-              <code>deny</code>: a task process can open AF_UNIX sockets only; <code>allow</code> turns the lock off
-              (since 0.3.0)
-            </td>
-          </tr>
-          <tr>
-            <td class="m">cpu_percent</td>
-            <td class="m">0</td>
-            <td>CPU share of the supervisor and its task processes; 0 is uncapped</td>
-          </tr>
-          <tr>
-            <td class="m">reply_timeout_ms</td>
-            <td class="m">2000</td>
-            <td>Deadline for the request and the reply; a late replica is lost</td>
-          </tr>
-          <tr>
-            <td class="m">heartbeat</td>
-            <td class="m">none</td>
-            <td>
-              <code>file:</code>, <code>serial:</code> or <code>tcp:</code>
-            </td>
-          </tr>
-          <tr>
-            <td class="m">heartbeat_every_s</td>
-            <td class="m">3600</td>
-            <td>Seconds between heartbeat lines</td>
-          </tr>
-          <tr>
-            <td class="m">policy</td>
-            <td class="m">shrink</td>
-            <td>
-              <code>shrink</code> (vote, compare, self-check) or <code>tmr</code> (vote, compare, halt on one)
-            </td>
-          </tr>
-          <tr>
-            <td class="m">on_halt</td>
-            <td class="m">idle</td>
-            <td>
-              <code>idle</code>: no cycles, the heartbeat says halted, a restart can end it. <code>exit</code>: summary,
-              exit 0.
-            </td>
-          </tr>
-          <tr>
-            <td class="m">record_max</td>
-            <td class="m">65536</td>
-            <td>Largest input or output record, bytes</td>
-          </tr>
-          <tr>
-            <td class="m">state_max</td>
-            <td class="m">65536</td>
-            <td>Largest state record, bytes</td>
-          </tr>
-          <tr>
-            <td class="m">max_cycles</td>
-            <td class="m">0</td>
-            <td>Stop after this many cycles; 0 is unlimited. Tests and the bench.</td>
-          </tr>
-          <tr>
-            <td class="m">max_seconds</td>
-            <td class="m">0</td>
-            <td>Stop after this many seconds; 0 is unlimited</td>
-          </tr>
-          <tr>
-            <td class="m">faults</td>
-            <td class="m">none</td>
-            <td>A fault schedule; tests and a self-contained pilot</td>
-          </tr>
-          <tr>
-            <td class="m">oracle</td>
-            <td class="m">none</td>
-            <td>A fourth, unfaulted instance of the task that scores every delivered output; tests only</td>
-          </tr>
-          <tr>
-            <td class="m">candidate</td>
-            <td class="m">none</td>
-            <td>A new build of the task, brought in by staged update (since 0.2.0)</td>
-          </tr>
-          <tr>
-            <td class="m">candidate_cycles</td>
-            <td class="m">1000</td>
-            <td>Clean cycles per trial of a staged update</td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Key</th>
+              <th>Default</th>
+              <th>Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="m">task</td>
+              <td class="m">/opt/field/task</td>
+              <td>The replica executable</td>
+            </tr>
+            <tr>
+              <td class="m">adapter</td>
+              <td class="m">none</td>
+              <td>
+                <code>none</code> (the request protocol) or <code>cli</code> (a run-once program)
+              </td>
+            </tr>
+            <tr>
+              <td class="m">input</td>
+              <td class="m">serial:/dev/ttyS1:9600</td>
+              <td>
+                The source: <code>tick</code>, <code>file:</code>, <code>serial:</code>, <code>tcp:</code> or{' '}
+                <code>cmd:</code>
+              </td>
+            </tr>
+            <tr>
+              <td class="m">input_backlog</td>
+              <td class="m">queue</td>
+              <td>
+                <code>queue</code> takes every record in order; <code>newest</code> skips what queued up (since 0.3.0)
+              </td>
+            </tr>
+            <tr>
+              <td class="m">period_ms</td>
+              <td class="m">1000</td>
+              <td>Minimum time between cycles; 0 is as fast as the source</td>
+            </tr>
+            <tr>
+              <td class="m">output</td>
+              <td class="m">file:/var/field/out</td>
+              <td>
+                The sink: <code>file:</code>, <code>serial:</code>, <code>tcp:</code>, <code>cmd:</code> or{' '}
+                <code>none</code>
+              </td>
+            </tr>
+            <tr>
+              <td class="m">dir</td>
+              <td class="m">/var/field</td>
+              <td>Where events.csv, summary.txt and checkpoint go; created if missing</td>
+            </tr>
+            <tr>
+              <td class="m">kat_input</td>
+              <td class="m">/opt/field/kat.in</td>
+              <td>The known-answer test input record</td>
+            </tr>
+            <tr>
+              <td class="m">kat_output</td>
+              <td class="m">/opt/field/kat.out</td>
+              <td>Its correct output record</td>
+            </tr>
+            <tr>
+              <td class="m">replicas</td>
+              <td class="m">3</td>
+              <td>Fixed by quorum 0.9.0; any other value is refused</td>
+            </tr>
+            <tr>
+              <td class="m">strikes</td>
+              <td class="m">3</td>
+              <td>Outvotes in a window that start the known-answer test; fixed</td>
+            </tr>
+            <tr>
+              <td class="m">window</td>
+              <td class="m">200</td>
+              <td>The strike window in cycles; fixed</td>
+            </tr>
+            <tr>
+              <td class="m">kat_every</td>
+              <td class="m">64</td>
+              <td>Cycles between known-answer tests on the last replica</td>
+            </tr>
+            <tr>
+              <td class="m">checkpoint_every</td>
+              <td class="m">100</td>
+              <td>Cycles between checkpoints</td>
+            </tr>
+            <tr>
+              <td class="m">summary_every</td>
+              <td class="m">1000</td>
+              <td>Cycles between summaries and progress lines</td>
+            </tr>
+            <tr>
+              <td class="m">restart_retired</td>
+              <td class="m">false</td>
+              <td>
+                Start a fresh process in a retired slot after the cool-down; it must pass the known-answer test twice
+              </td>
+            </tr>
+            <tr>
+              <td class="m">cooldown_s</td>
+              <td class="m">600</td>
+              <td>The cool-down in seconds; kept in the checkpoint, so it survives a reset</td>
+            </tr>
+            <tr>
+              <td class="m">memory_mb</td>
+              <td class="m">128</td>
+              <td>Address-space limit per process (Linux)</td>
+            </tr>
+            <tr>
+              <td class="m">task_network</td>
+              <td class="m">deny</td>
+              <td>
+                <code>deny</code>: a task process can open AF_UNIX sockets only; <code>allow</code> turns the lock off
+                (since 0.3.0)
+              </td>
+            </tr>
+            <tr>
+              <td class="m">cpu_percent</td>
+              <td class="m">0</td>
+              <td>CPU share of the supervisor and its task processes; 0 is uncapped</td>
+            </tr>
+            <tr>
+              <td class="m">reply_timeout_ms</td>
+              <td class="m">2000</td>
+              <td>Deadline for the request and the reply; a late replica is lost</td>
+            </tr>
+            <tr>
+              <td class="m">heartbeat</td>
+              <td class="m">none</td>
+              <td>
+                <code>file:</code>, <code>serial:</code> or <code>tcp:</code>
+              </td>
+            </tr>
+            <tr>
+              <td class="m">heartbeat_every_s</td>
+              <td class="m">3600</td>
+              <td>Seconds between heartbeat lines</td>
+            </tr>
+            <tr>
+              <td class="m">policy</td>
+              <td class="m">shrink</td>
+              <td>
+                <code>shrink</code> (vote, compare, self-check) or <code>tmr</code> (vote, compare, halt on one)
+              </td>
+            </tr>
+            <tr>
+              <td class="m">on_halt</td>
+              <td class="m">idle</td>
+              <td>
+                <code>idle</code>: no cycles, the heartbeat says halted, a restart can end it. <code>exit</code>:
+                summary, exit 0.
+              </td>
+            </tr>
+            <tr>
+              <td class="m">record_max</td>
+              <td class="m">65536</td>
+              <td>Largest input or output record, bytes</td>
+            </tr>
+            <tr>
+              <td class="m">state_max</td>
+              <td class="m">65536</td>
+              <td>Largest state record, bytes</td>
+            </tr>
+            <tr>
+              <td class="m">max_cycles</td>
+              <td class="m">0</td>
+              <td>Stop after this many cycles; 0 is unlimited. Tests and the bench.</td>
+            </tr>
+            <tr>
+              <td class="m">max_seconds</td>
+              <td class="m">0</td>
+              <td>Stop after this many seconds; 0 is unlimited</td>
+            </tr>
+            <tr>
+              <td class="m">faults</td>
+              <td class="m">none</td>
+              <td>A fault schedule; tests and a self-contained pilot</td>
+            </tr>
+            <tr>
+              <td class="m">oracle</td>
+              <td class="m">none</td>
+              <td>A fourth, unfaulted instance of the task that scores every delivered output; tests only</td>
+            </tr>
+            <tr>
+              <td class="m">candidate</td>
+              <td class="m">none</td>
+              <td>A new build of the task, brought in by staged update (since 0.2.0)</td>
+            </tr>
+            <tr>
+              <td class="m">candidate_cycles</td>
+              <td class="m">1000</td>
+              <td>Clean cycles per trial of a staged update</td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
     <p class="tiny">Defaults from Config::default in src/config.rs, the same as spec section 9.</p>
     <h3 id="endpoints">Sources and sinks</h3>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Endpoint</th>
-            <th>As input</th>
-            <th>As output</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="m">tick</td>
-            <td>The cycle number as an 8-byte record</td>
-            <td>Refused</td>
-          </tr>
-          <tr>
-            <td class="m">file:PATH</td>
-            <td>Length-prefixed records; the end of the file ends the run cleanly</td>
-            <td>Cycle (8 bytes), length (4 bytes), bytes; cut back on a resume</td>
-          </tr>
-          <tr>
-            <td class="m">serial:DEVICE:BAUD</td>
-            <td>One line per record (raw mode, 8N1, no flow control)</td>
-            <td>
-              A text line <code>&lt;cycle&gt;,&lt;bytes&gt;</code>, so keep the output ASCII
-            </td>
-          </tr>
-          <tr>
-            <td class="m">tcp:HOST:PORT</td>
-            <td>Connects out once and reads length-prefixed records</td>
-            <td>Cycle, length, bytes</td>
-          </tr>
-          <tr>
-            <td class="m">cmd:PROGRAM ARGS</td>
-            <td>Runs once per cycle; its output is the record. A failure is logged and the cycle is not used.</td>
-            <td>
-              Runs once per output, bytes on its standard input, <code>FIELD_CYCLE</code> in its environment
-            </td>
-          </tr>
-          <tr>
-            <td class="m">none</td>
-            <td>Refused</td>
-            <td>Nothing is delivered</td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Endpoint</th>
+              <th>As input</th>
+              <th>As output</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="m">tick</td>
+              <td>The cycle number as an 8-byte record</td>
+              <td>Refused</td>
+            </tr>
+            <tr>
+              <td class="m">file:PATH</td>
+              <td>Length-prefixed records; the end of the file ends the run cleanly</td>
+              <td>Cycle (8 bytes), length (4 bytes), bytes; cut back on a resume</td>
+            </tr>
+            <tr>
+              <td class="m">serial:DEVICE:BAUD</td>
+              <td>One line per record (raw mode, 8N1, no flow control)</td>
+              <td>
+                A text line <code>&lt;cycle&gt;,&lt;bytes&gt;</code>, so keep the output ASCII
+              </td>
+            </tr>
+            <tr>
+              <td class="m">tcp:HOST:PORT</td>
+              <td>Connects out once and reads length-prefixed records</td>
+              <td>Cycle, length, bytes</td>
+            </tr>
+            <tr>
+              <td class="m">cmd:PROGRAM ARGS</td>
+              <td>Runs once per cycle; its output is the record. A failure is logged and the cycle is not used.</td>
+              <td>
+                Runs once per output, bytes on its standard input, <code>FIELD_CYCLE</code> in its environment
+              </td>
+            </tr>
+            <tr>
+              <td class="m">none</td>
+              <td>Refused</td>
+              <td>Nothing is delivered</td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
     <p class="tiny">
       The heartbeat takes file:, serial:, tcp: or none. Field never listens for connections: every tcp: endpoint
@@ -1089,67 +1104,69 @@ oracle     = "target/release/field-demo-task"</pre>
       the new build, with <code>candidate_cycles = 1000</code>.
     </p>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>New build</th>
-            <th>All at once</th>
-            <th>Staged update</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="m">good</td>
-            <td class="m">5,000 delivered, 0 wrong</td>
-            <td class="m">updated@2000; 5,000 delivered, 0 wrong</td>
-          </tr>
-          <tr>
-            <td class="m">crash@500</td>
-            <td class="m">499 delivered; all three lost, halted at 500</td>
-            <td class="m">rejected:2:lost@500; 5,000 delivered, 0 wrong, 3 alive</td>
-          </tr>
-          <tr>
-            <td class="m">hang@500</td>
-            <td class="m">499 delivered; all three lost, halted at 500</td>
-            <td class="m">rejected:2:lost@500; 5,000 delivered, 0 wrong, 3 alive</td>
-          </tr>
-          <tr>
-            <td class="m">wrong@500</td>
-            <td class="m">5,000 delivered, 4,501 wrong</td>
-            <td class="m">rejected:2:outvoted@500; 5,000 delivered, 0 wrong</td>
-          </tr>
-          <tr>
-            <td class="m">every@97</td>
-            <td class="m">5,000 delivered, 51 wrong</td>
-            <td class="m">rejected:2:outvoted@97; 5,000 delivered, 0 wrong</td>
-          </tr>
-          <tr>
-            <td class="m">kat</td>
-            <td class="m">0 delivered; no replica starts</td>
-            <td class="m">rejected:2:startup@0; 5,000 delivered, 0 wrong</td>
-          </tr>
-          <tr>
-            <td class="m">crash@1500</td>
-            <td class="m">1,499 delivered; halted at 1,500</td>
-            <td class="m">rejected:1:lost@1500; 4,999 delivered, 1 detected, 0 wrong</td>
-          </tr>
-          <tr>
-            <td class="m">hang@1500</td>
-            <td class="m">1,499 delivered; halted at 1,500</td>
-            <td class="m">rejected:1:lost@1500; 4,999 delivered, 1 detected, 0 wrong</td>
-          </tr>
-          <tr>
-            <td class="m">wrong@1500</td>
-            <td class="m">5,000 delivered, 3,501 wrong</td>
-            <td class="m">rejected:1:old-disagrees@1500; 4,999 delivered, 1 detected, 0 wrong</td>
-          </tr>
-          <tr class="hl">
-            <td class="m">wrong@2500</td>
-            <td class="m">5,000 delivered, 2,501 wrong</td>
-            <td class="m">updated@2000; 5,000 delivered, 2,501 wrong</td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable wrap>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>New build</th>
+              <th>All at once</th>
+              <th>Staged update</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="m">good</td>
+              <td class="m">5,000 delivered, 0 wrong</td>
+              <td class="m">updated@2000; 5,000 delivered, 0 wrong</td>
+            </tr>
+            <tr>
+              <td class="m">crash@500</td>
+              <td class="m">499 delivered; all three lost, halted at 500</td>
+              <td class="m">rejected:2:lost@500; 5,000 delivered, 0 wrong, 3 alive</td>
+            </tr>
+            <tr>
+              <td class="m">hang@500</td>
+              <td class="m">499 delivered; all three lost, halted at 500</td>
+              <td class="m">rejected:2:lost@500; 5,000 delivered, 0 wrong, 3 alive</td>
+            </tr>
+            <tr>
+              <td class="m">wrong@500</td>
+              <td class="m">5,000 delivered, 4,501 wrong</td>
+              <td class="m">rejected:2:outvoted@500; 5,000 delivered, 0 wrong</td>
+            </tr>
+            <tr>
+              <td class="m">every@97</td>
+              <td class="m">5,000 delivered, 51 wrong</td>
+              <td class="m">rejected:2:outvoted@97; 5,000 delivered, 0 wrong</td>
+            </tr>
+            <tr>
+              <td class="m">kat</td>
+              <td class="m">0 delivered; no replica starts</td>
+              <td class="m">rejected:2:startup@0; 5,000 delivered, 0 wrong</td>
+            </tr>
+            <tr>
+              <td class="m">crash@1500</td>
+              <td class="m">1,499 delivered; halted at 1,500</td>
+              <td class="m">rejected:1:lost@1500; 4,999 delivered, 1 detected, 0 wrong</td>
+            </tr>
+            <tr>
+              <td class="m">hang@1500</td>
+              <td class="m">1,499 delivered; halted at 1,500</td>
+              <td class="m">rejected:1:lost@1500; 4,999 delivered, 1 detected, 0 wrong</td>
+            </tr>
+            <tr>
+              <td class="m">wrong@1500</td>
+              <td class="m">5,000 delivered, 3,501 wrong</td>
+              <td class="m">rejected:1:old-disagrees@1500; 4,999 delivered, 1 detected, 0 wrong</td>
+            </tr>
+            <tr class="hl">
+              <td class="m">wrong@2500</td>
+              <td class="m">5,000 delivered, 2,501 wrong</td>
+              <td class="m">updated@2000; 5,000 delivered, 2,501 wrong</td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
     <p class="tiny">
       From <a href={`${tree}/docs/results/2026-11-14-darwin-arm64/staged`}>staged.csv</a>, written by scripts/staged.sh
@@ -1204,42 +1221,44 @@ oracle     = "target/release/field-demo-task"</pre>
       of 2 ms:
     </p>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>task_network</th>
-            <th>Rollout</th>
-            <th>Datagrams received</th>
-            <th>Outputs</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="m">allow</td>
-            <td>all at once</td>
-            <td class="m">450,300</td>
-            <td class="m">2,000 delivered, 0 wrong, 3 alive</td>
-          </tr>
-          <tr>
-            <td class="m">allow</td>
-            <td>staged, updated@1000</td>
-            <td class="m">400,100</td>
-            <td class="m">2,000 delivered, 0 wrong, 3 alive</td>
-          </tr>
-          <tr class="hl">
-            <td class="m">deny</td>
-            <td>all at once</td>
-            <td class="m">0</td>
-            <td class="m">2,000 delivered, 0 wrong, 3 alive</td>
-          </tr>
-          <tr class="hl">
-            <td class="m">deny</td>
-            <td>staged, updated@1000</td>
-            <td class="m">0</td>
-            <td class="m">2,000 delivered, 0 wrong, 3 alive</td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>task_network</th>
+              <th>Rollout</th>
+              <th>Datagrams received</th>
+              <th>Outputs</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="m">allow</td>
+              <td>all at once</td>
+              <td class="m">450,300</td>
+              <td class="m">2,000 delivered, 0 wrong, 3 alive</td>
+            </tr>
+            <tr>
+              <td class="m">allow</td>
+              <td>staged, updated@1000</td>
+              <td class="m">400,100</td>
+              <td class="m">2,000 delivered, 0 wrong, 3 alive</td>
+            </tr>
+            <tr class="hl">
+              <td class="m">deny</td>
+              <td>all at once</td>
+              <td class="m">0</td>
+              <td class="m">2,000 delivered, 0 wrong, 3 alive</td>
+            </tr>
+            <tr class="hl">
+              <td class="m">deny</td>
+              <td>staged, updated@1000</td>
+              <td class="m">0</td>
+              <td class="m">2,000 delivered, 0 wrong, 3 alive</td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
     <p class="tiny">
       From lock.csv. From cycle 500 the build sends 100 UDP datagrams per request to a local listener; staged runs use{' '}
@@ -1250,47 +1269,49 @@ oracle     = "target/release/field-demo-task"</pre>
       collector measures the age of the input when its output arrives:
     </p>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Records per second</th>
-            <th>input_backlog</th>
-            <th>Median age</th>
-            <th>Age at most</th>
-            <th>Skipped</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="m">1,000</td>
-            <td class="m">queue</td>
-            <td class="m">5,553.7 ms</td>
-            <td class="m">11,081.3 ms</td>
-            <td class="m">0</td>
-          </tr>
-          <tr>
-            <td class="m">1,000</td>
-            <td class="m">newest</td>
-            <td class="m">0.6 ms</td>
-            <td class="m">6.6 ms</td>
-            <td class="m">11,175</td>
-          </tr>
-          <tr>
-            <td class="m">10,000</td>
-            <td class="m">queue</td>
-            <td class="m">6,006.7 ms</td>
-            <td class="m">12,003.7 ms</td>
-            <td class="m">0</td>
-          </tr>
-          <tr class="hl">
-            <td class="m">10,000</td>
-            <td class="m">newest</td>
-            <td class="m">0.8 ms</td>
-            <td class="m">11.2 ms</td>
-            <td class="m">122,489</td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Records per second</th>
+              <th>input_backlog</th>
+              <th>Median age</th>
+              <th>Age at most</th>
+              <th>Skipped</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="m">1,000</td>
+              <td class="m">queue</td>
+              <td class="m">5,553.7 ms</td>
+              <td class="m">11,081.3 ms</td>
+              <td class="m">0</td>
+            </tr>
+            <tr>
+              <td class="m">1,000</td>
+              <td class="m">newest</td>
+              <td class="m">0.6 ms</td>
+              <td class="m">6.6 ms</td>
+              <td class="m">11,175</td>
+            </tr>
+            <tr>
+              <td class="m">10,000</td>
+              <td class="m">queue</td>
+              <td class="m">6,006.7 ms</td>
+              <td class="m">12,003.7 ms</td>
+              <td class="m">0</td>
+            </tr>
+            <tr class="hl">
+              <td class="m">10,000</td>
+              <td class="m">newest</td>
+              <td class="m">0.8 ms</td>
+              <td class="m">11.2 ms</td>
+              <td class="m">122,489</td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
     <p class="tiny">
       From backlog.csv. Every run delivered 1,000 outputs. At 10,000 per second the backlog never cleared, and the log
@@ -1341,32 +1362,34 @@ cut 10 at checkpoint cycle 620
       change from run to run.
     </p>
     <div class="tbl-box" tabindex="0" style="margin-top: 16px">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>CI job</th>
-            <th>Where</th>
-            <th>Runs</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>test</td>
-            <td>Linux x86_64, Linux ARM64, macOS (GitHub runners)</td>
-            <td>Build, unit and integration tests, scenario checks, power cuts</td>
-          </tr>
-          <tr>
-            <td>static binary</td>
-            <td>musl builds for aarch64, armv7 and x86_64, each in an emulated Alpine container</td>
-            <td>Scenario checks, with the network lock set to allow</td>
-          </tr>
-          <tr>
-            <td>lint</td>
-            <td>Linux x86_64</td>
-            <td>rustfmt and clippy with warnings as errors</td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>CI job</th>
+              <th>Where</th>
+              <th>Runs</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>test</td>
+              <td>Linux x86_64, Linux ARM64, macOS (GitHub runners)</td>
+              <td>Build, unit and integration tests, scenario checks, power cuts</td>
+            </tr>
+            <tr>
+              <td>static binary</td>
+              <td>musl builds for aarch64, armv7 and x86_64, each in an emulated Alpine container</td>
+              <td>Scenario checks, with the network lock set to allow</td>
+            </tr>
+            <tr>
+              <td>lint</td>
+              <td>Linux x86_64</td>
+              <td>rustfmt and clippy with warnings as errors</td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
     <p class="tiny">
       From .github/workflows/ci.yml, on every push and pull request. The staged and flood bench results are in

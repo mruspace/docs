@@ -198,3 +198,8 @@
     border-top: 0;
   }
 }
+
+/* A long name in running text breaks on a phone, so it does not widen the page. */
+.docs-main .body :not(pre) > code {
+  overflow-wrap: break-word;
+}

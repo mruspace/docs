@@ -1,5 +1,6 @@
 ---
 import DocsLayout from '../../layouts/DocsLayout.astro';
+import StackTable from '../../components/StackTable.astro';
 import DocsEnd from '../../components/DocsEnd.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 
@@ -93,83 +94,85 @@ fprime-util generate --ut &amp;&amp; fprime-util check --all
 
     <h2 id="components">Components</h2>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Component</th>
-            <th>Kind</th>
-            <th>What it does</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="hl">
-            <td>
-              <code>RedundancyManager</code>
-            </td>
-            <td>active</td>
-            <td>
-              Asks the replicas for a result each cycle, decides with the core, delivers or rejects, steps the mode down
-              as replicas are lost, runs known-answer tests, and resets a replica that falls silent.
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <code>HealthRegistry</code>
-            </td>
-            <td>passive</td>
-            <td>Holds the strike record per replica: three outvotes within 200 cycles start a diagnosis.</td>
-          </tr>
-          <tr>
-            <td>
-              <code>ReplicaHost</code>
-            </td>
-            <td>active, one per replica</td>
-            <td>Runs the payload and answers requests and known-answer tests. A disabled host does not answer.</td>
-          </tr>
-          <tr>
-            <td>
-              <code>SensorVoter</code>
-            </td>
-            <td>passive</td>
-            <td>
-              Chooses one value each cycle from up to three readings of one quantity, within a tolerance, and excludes a
-              sensor that keeps disagreeing (MRU-SV-001 to 007).
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <code>FaultInjector</code>
-            </td>
-            <td>passive, test builds only</td>
-            <td>
-              Sits between the manager and the replicas in a test topology: silence (kill, hang), a stuck value, and bit
-              flips in a replica&#39;s working memory, with the same random upsets as the demo for a seed. A reset on{' '}
-              <code>resetIn</code> ends a hang that has started (MRU-FI-004, event <code>ResetApplied</code>).
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <code>RunRecorder</code>
-            </td>
-            <td>passive, test builds only</td>
-            <td>
-              Stands in for the ground in an experiment: checks every delivered result against the payload computed
-              without a fault, counts correct and wrong results, and reads the manager&#39;s last telemetry for the
-              summary. The manager never sees it.
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <code>SensorSim</code>
-            </td>
-            <td>passive, test builds only</td>
-            <td>
-              Sends three noisy readings of a known value, with spike, drift, stuck and drop faults. Scores each chosen
-              value against the true value, and a plain average as a baseline (MRU-SS-001 to 005).
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Kind</th>
+              <th>What it does</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="hl">
+              <td>
+                <code>RedundancyManager</code>
+              </td>
+              <td>active</td>
+              <td>
+                Asks the replicas for a result each cycle, decides with the core, delivers or rejects, steps the mode
+                down as replicas are lost, runs known-answer tests, and resets a replica that falls silent.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <code>HealthRegistry</code>
+              </td>
+              <td>passive</td>
+              <td>Holds the strike record per replica: three outvotes within 200 cycles start a diagnosis.</td>
+            </tr>
+            <tr>
+              <td>
+                <code>ReplicaHost</code>
+              </td>
+              <td>active, one per replica</td>
+              <td>Runs the payload and answers requests and known-answer tests. A disabled host does not answer.</td>
+            </tr>
+            <tr>
+              <td>
+                <code>SensorVoter</code>
+              </td>
+              <td>passive</td>
+              <td>
+                Chooses one value each cycle from up to three readings of one quantity, within a tolerance, and excludes
+                a sensor that keeps disagreeing (MRU-SV-001 to 007).
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <code>FaultInjector</code>
+              </td>
+              <td>passive, test builds only</td>
+              <td>
+                Sits between the manager and the replicas in a test topology: silence (kill, hang), a stuck value, and
+                bit flips in a replica&#39;s working memory, with the same random upsets as the demo for a seed. A reset
+                on <code>resetIn</code> ends a hang that has started (MRU-FI-004, event <code>ResetApplied</code>).
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <code>RunRecorder</code>
+              </td>
+              <td>passive, test builds only</td>
+              <td>
+                Stands in for the ground in an experiment: checks every delivered result against the payload computed
+                without a fault, counts correct and wrong results, and reads the manager&#39;s last telemetry for the
+                summary. The manager never sees it.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <code>SensorSim</code>
+              </td>
+              <td>passive, test builds only</td>
+              <td>
+                Sends three noisy readings of a known value, with spike, drift, stuck and drop faults. Scores each
+                chosen value against the true value, and a plain average as a baseline (MRU-SS-001 to 005).
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
     <p class="tiny">
       In a flight topology the manager connects to the replicas directly, so no test code is in the flight path.
@@ -511,33 +514,35 @@ fprime-util generate --ut &amp;&amp; fprime-util check --all
       </li>
     </ol>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Run 3</th>
-            <th>1 · Shrinking quorum</th>
-            <th>2 · Fixed TMR</th>
-            <th>3 · Restart</th>
-            <th>Total</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>FlatSat, 2026-10-28</td>
-            <td class="m">342 correct, 3 caught, 0 wrong, 1 withheld</td>
-            <td class="m">239 correct, caught to cycle 348, 1 withheld</td>
-            <td class="m">299 correct, 0 wrong, restored at 303</td>
-            <td class="m">148 s</td>
-          </tr>
-          <tr>
-            <td>In orbit, 2026-10-28</td>
-            <td class="m">342 correct, 3 caught, 0 wrong</td>
-            <td class="m">239 correct, caught to cycle 348</td>
-            <td class="m">299 correct, 0 wrong, restored at 303</td>
-            <td class="m">148 s</td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable wrap>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Run 3</th>
+              <th>1 · Shrinking quorum</th>
+              <th>2 · Fixed TMR</th>
+              <th>3 · Restart</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>FlatSat, 2026-10-28</td>
+              <td class="m">342 correct, 3 caught, 0 wrong, 1 withheld</td>
+              <td class="m">239 correct, caught to cycle 348, 1 withheld</td>
+              <td class="m">299 correct, 0 wrong, restored at 303</td>
+              <td class="m">148 s</td>
+            </tr>
+            <tr>
+              <td>In orbit, 2026-10-28</td>
+              <td class="m">342 correct, 3 caught, 0 wrong</td>
+              <td class="m">239 correct, caught to cycle 348</td>
+              <td class="m">299 correct, 0 wrong, restored at 303</td>
+              <td class="m">148 s</td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
     <p class="tiny">
       From the summary, event and state files and run-info.txt in the{' '}
@@ -561,56 +566,58 @@ fprime-util generate --ut &amp;&amp; fprime-util check --all
       <a href="https://mru.space/research/flight-run4-package/">№ 010</a>.
     </p>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Segment</th>
-            <th>Result</th>
-            <th>Where</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="hl">
-            <td>1 · Shrinking quorum, resets on (ResetLimit 3)</td>
-            <td class="m">
-              394 correct, 3 caught, 0 wrong; replica 1 reset and taken back at cycles 63 and 303; replica 2 kept out
-              after 3 resets at 159; 2 units live at the end
-            </td>
-            <td>In orbit, 2026-11-20</td>
-          </tr>
-          <tr>
-            <td>2 · Shrinking quorum, resets off</td>
-            <td class="m">271 correct, 3 caught, 0 wrong; replica 0 alone in self-check from cycle 154</td>
-            <td>In orbit, 2026-11-20</td>
-          </tr>
-          <tr>
-            <td>3 · Fixed TMR</td>
-            <td class="m">148 correct, 0 wrong; halted at cycle 153</td>
-            <td>In orbit, 2026-11-20</td>
-          </tr>
-          <tr>
-            <td>
-              4 · Sensors (<a href="#sensors">above</a>)
-            </td>
-            <td class="m">399 cycles: 279 correct, 0 wrong, 120 with no value; sensor 2 excluded at cycle 137</td>
-            <td>In orbit, 2026-11-20</td>
-          </tr>
-          <tr>
-            <td>
-              5 · cFS app (<a href="#cfs">below</a>)
-            </td>
-            <td class="m">400 cycles: 318 correct, 3 caught, 0 wrong</td>
-            <td>In orbit, 2026-11-20</td>
-          </tr>
-          <tr>
-            <td>6 · Real bit flips</td>
-            <td class="m">
-              173 flips, 149 in code; replica 2 crashed and was lost at cycle 229; 399 correct, 0 caught, 0 wrong
-            </td>
-            <td>In orbit, 2026-11-20</td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable wrap>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Segment</th>
+              <th>Result</th>
+              <th>Where</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="hl">
+              <td>1 · Shrinking quorum, resets on (ResetLimit 3)</td>
+              <td class="m">
+                394 correct, 3 caught, 0 wrong; replica 1 reset and taken back at cycles 63 and 303; replica 2 kept out
+                after 3 resets at 159; 2 units live at the end
+              </td>
+              <td>In orbit, 2026-11-20</td>
+            </tr>
+            <tr>
+              <td>2 · Shrinking quorum, resets off</td>
+              <td class="m">271 correct, 3 caught, 0 wrong; replica 0 alone in self-check from cycle 154</td>
+              <td>In orbit, 2026-11-20</td>
+            </tr>
+            <tr>
+              <td>3 · Fixed TMR</td>
+              <td class="m">148 correct, 0 wrong; halted at cycle 153</td>
+              <td>In orbit, 2026-11-20</td>
+            </tr>
+            <tr>
+              <td>
+                4 · Sensors (<a href="#sensors">above</a>)
+              </td>
+              <td class="m">399 cycles: 279 correct, 0 wrong, 120 with no value; sensor 2 excluded at cycle 137</td>
+              <td>In orbit, 2026-11-20</td>
+            </tr>
+            <tr>
+              <td>
+                5 · cFS app (<a href="#cfs">below</a>)
+              </td>
+              <td class="m">400 cycles: 318 correct, 3 caught, 0 wrong</td>
+              <td>In orbit, 2026-11-20</td>
+            </tr>
+            <tr>
+              <td>6 · Real bit flips</td>
+              <td class="m">
+                173 flips, 149 in code; replica 2 crashed and was lost at cycle 229; 399 correct, 0 caught, 0 wrong
+              </td>
+              <td>In orbit, 2026-11-20</td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
     <p class="tiny">
       Source: the files the satellite sent down, in{' '}
@@ -705,7 +712,7 @@ typedef struct {'{'}
 
     <h2 id="tests">Verification</h2>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
+      <table class="tbl tbl-pairs">
         <thead>
           <tr>
             <th>Check</th>

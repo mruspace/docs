@@ -1,5 +1,6 @@
 ---
 import DocsLayout from '../../layouts/DocsLayout.astro';
+import StackTable from '../../components/StackTable.astro';
 import DocsEnd from '../../components/DocsEnd.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { t } from '../../data/claims';
@@ -66,89 +67,92 @@ const crumbs = [
     <h2 id="exists">What Mru brings</h2>
     <p>These activities run today, in the open, with their results published.</p>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Activity</th>
-            <th>What exists</th>
-            <th>Related standards</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Unit tests</td>
-            <td>
-              Unit tests of the core and the C interface, run in CI on every change. See{' '}
-              <a href="/core/quorum-crate/">the quorum crate</a>.
-            </td>
-            <td>NPR 7150.2, ECSS-E-ST-40C</td>
-          </tr>
-          <tr>
-            <td>Formal proofs</td>
-            <td>
-              Sixteen Kani proofs, four on the core&#39;s decisions, five on sensor selection and seven on the C
-              interface, run in CI on every change. Each has a stated scope. See{' '}
-              <a href="/core/quorum-crate/#proofs">Kani proofs</a>.
-            </td>
-            <td>NPR 7150.2, NASA-STD-8739.8, ECSS-E-ST-40C, ECSS-Q-ST-80C</td>
-          </tr>
-          <tr>
-            <td>Continuous integration</td>
-            <td>
-              Build and test on Linux x86_64, Linux ARM64 and macOS, plus static ARM Linux binaries tested under
-              emulation and a bare-metal ARM Cortex-M build.
-            </td>
-            <td>NPR 7150.2, ECSS-E-ST-40C</td>
-          </tr>
-          <tr>
-            <td>Scenario tests</td>
-            <td>
-              <code>scripts/scenarios.sh</code> runs the demo program and checks its output: faults, limits, resets and
-              the comparison with fixed TMR.
-            </td>
-            <td>NPR 7150.2, ECSS-E-ST-40C</td>
-          </tr>
-          <tr>
-            <td>Bench</td>
-            <td>
-              300 runs per host with injected faults on three processor types, and a known-answer test coverage campaign
-              on the last replica. See <a href="/core/bench/">Bench</a>.
-            </td>
-            <td>NPR 7150.2, ECSS-E-ST-40C</td>
-          </tr>
-          <tr>
-            <td>F&#180; unit tests and system test</td>
-            <td>
-              59 unit tests of the F&#180; components, a 60-case system test against the demo&#39;s counts and both
-              deployments against the demo, all in CI. See <a href="/core/fprime/#tests">F&#180; components</a>.
-            </td>
-            <td>NPR 7150.2, ECSS-E-ST-40C</td>
-          </tr>
-          <tr>
-            <td>F&#180; requirements and design notes</td>
-            <td>
-              The flight repo holds the design notes and numbered requirements for the F&#180; components, the
-              deployment and the C interface. Each requirement has a verification method and is ready to trace to a
-              mission&#39;s requirements. See{' '}
-              <a href="https://github.com/mruspace/flight/blob/v0.9.0/docs/fprime-requirements.md">
-                fprime-requirements.md
-              </a>
-              .
-            </td>
-            <td>NPR 7150.2, ECSS-E-ST-40C</td>
-          </tr>
-          <tr>
-            <td>OPS-SAT experiment exp4051</td>
-            <td>
-              Four runs, each on the PRETTY FlatSat and then in orbit, where Mru Flight gave {t('flight.orbit.correct')}{' '}
-              correct outputs and {t('flight.orbit.wrong')} wrong (<a href="/core/quorum-cli/#opssat">runs 1 and 2</a>,{' '}
-              <a href="/core/fprime/#opssat-run3">runs 3 and 4</a>
-              ).
-            </td>
-            <td>NPR 7150.2, ECSS-E-ST-40C</td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Activity</th>
+              <th>What exists</th>
+              <th>Related standards</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Unit tests</td>
+              <td>
+                Unit tests of the core and the C interface, run in CI on every change. See{' '}
+                <a href="/core/quorum-crate/">the quorum crate</a>.
+              </td>
+              <td>NPR 7150.2, ECSS-E-ST-40C</td>
+            </tr>
+            <tr>
+              <td>Formal proofs</td>
+              <td>
+                Sixteen Kani proofs, four on the core&#39;s decisions, five on sensor selection and seven on the C
+                interface, run in CI on every change. Each has a stated scope. See{' '}
+                <a href="/core/quorum-crate/#proofs">Kani proofs</a>.
+              </td>
+              <td>NPR 7150.2, NASA-STD-8739.8, ECSS-E-ST-40C, ECSS-Q-ST-80C</td>
+            </tr>
+            <tr>
+              <td>Continuous integration</td>
+              <td>
+                Build and test on Linux x86_64, Linux ARM64 and macOS, plus static ARM Linux binaries tested under
+                emulation and a bare-metal ARM Cortex-M build.
+              </td>
+              <td>NPR 7150.2, ECSS-E-ST-40C</td>
+            </tr>
+            <tr>
+              <td>Scenario tests</td>
+              <td>
+                <code>scripts/scenarios.sh</code> runs the demo program and checks its output: faults, limits, resets
+                and the comparison with fixed TMR.
+              </td>
+              <td>NPR 7150.2, ECSS-E-ST-40C</td>
+            </tr>
+            <tr>
+              <td>Bench</td>
+              <td>
+                300 runs per host with injected faults on three processor types, and a known-answer test coverage
+                campaign on the last replica. See <a href="/core/bench/">Bench</a>.
+              </td>
+              <td>NPR 7150.2, ECSS-E-ST-40C</td>
+            </tr>
+            <tr>
+              <td>F&#180; unit tests and system test</td>
+              <td>
+                59 unit tests of the F&#180; components, a 60-case system test against the demo&#39;s counts and both
+                deployments against the demo, all in CI. See <a href="/core/fprime/#tests">F&#180; components</a>.
+              </td>
+              <td>NPR 7150.2, ECSS-E-ST-40C</td>
+            </tr>
+            <tr>
+              <td>F&#180; requirements and design notes</td>
+              <td>
+                The flight repo holds the design notes and numbered requirements for the F&#180; components, the
+                deployment and the C interface. Each requirement has a verification method and is ready to trace to a
+                mission&#39;s requirements. See{' '}
+                <a href="https://github.com/mruspace/flight/blob/v0.9.0/docs/fprime-requirements.md">
+                  fprime-requirements.md
+                </a>
+                .
+              </td>
+              <td>NPR 7150.2, ECSS-E-ST-40C</td>
+            </tr>
+            <tr>
+              <td>OPS-SAT experiment exp4051</td>
+              <td>
+                Four runs, each on the PRETTY FlatSat and then in orbit, where Mru Flight gave{' '}
+                {t('flight.orbit.correct')} correct outputs and {t('flight.orbit.wrong')} wrong (
+                <a href="/core/quorum-cli/#opssat">runs 1 and 2</a>,{' '}
+                <a href="/core/fprime/#opssat-run3">runs 3 and 4</a>
+                ).
+              </td>
+              <td>NPR 7150.2, ECSS-E-ST-40C</td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
 
     <h2 id="mission">With the mission</h2>

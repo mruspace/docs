@@ -1,5 +1,6 @@
 ---
 import DocsLayout from '../layouts/DocsLayout.astro';
+import StackTable from '../components/StackTable.astro';
 ---
 
 <DocsLayout active="home">
@@ -98,52 +99,54 @@ cargo run --release --bin dusk -- --sweep   <span class="c"># sensitivity, about
 
     <h2>Where the code lives</h2>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Repository</th>
-            <th>What it is</th>
-            <th>Language</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="m">
-              <a href="https://github.com/mruspace/flight">mruspace/flight</a>
-            </td>
-            <td>Decision core, demo program, bench, C interface, F&#180; components and a cFS application</td>
-            <td>Rust, C++, C</td>
-            <td class="m">v0.9.0</td>
-          </tr>
-          <tr>
-            <td class="m">
-              <a href="https://github.com/mruspace/field">mruspace/field</a>
-            </td>
-            <td>
-              <a href="/field/">Mru Field</a>: the supervisor for hard-to-reach systems on Earth
-            </td>
-            <td>Rust</td>
-            <td class="m">v0.4.0</td>
-          </tr>
-          <tr>
-            <td class="m">
-              <a href="https://github.com/mruspace/dusk">mruspace/dusk</a>
-            </td>
-            <td>Redundancy Monte Carlo</td>
-            <td>Rust</td>
-            <td class="m">0.1.0</td>
-          </tr>
-          <tr>
-            <td class="m">
-              <a href="https://github.com/mruspace/2049">mruspace/2049</a>
-            </td>
-            <td>Browser flight simulator</td>
-            <td>TypeScript</td>
-            <td class="m">Lab</td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Repository</th>
+              <th>What it is</th>
+              <th>Language</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="m">
+                <a href="https://github.com/mruspace/flight">mruspace/flight</a>
+              </td>
+              <td>Decision core, demo program, bench, C interface, F&#180; components and a cFS application</td>
+              <td>Rust, C++, C</td>
+              <td class="m">v0.9.0</td>
+            </tr>
+            <tr>
+              <td class="m">
+                <a href="https://github.com/mruspace/field">mruspace/field</a>
+              </td>
+              <td>
+                <a href="/field/">Mru Field</a>: the supervisor for hard-to-reach systems on Earth
+              </td>
+              <td>Rust</td>
+              <td class="m">v0.4.0</td>
+            </tr>
+            <tr>
+              <td class="m">
+                <a href="https://github.com/mruspace/dusk">mruspace/dusk</a>
+              </td>
+              <td>Redundancy Monte Carlo</td>
+              <td>Rust</td>
+              <td class="m">0.1.0</td>
+            </tr>
+            <tr>
+              <td class="m">
+                <a href="https://github.com/mruspace/2049">mruspace/2049</a>
+              </td>
+              <td>Browser flight simulator</td>
+              <td>TypeScript</td>
+              <td class="m">Lab</td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
     <p class="tiny" style="margin-top: 32px">
       Code Apache 2.0 · Whitepaper CC BY 4.0, doi:10.5281/zenodo.23305299 · Questions:{' '}
