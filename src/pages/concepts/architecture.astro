@@ -1,5 +1,6 @@
 ---
 import DocsLayout from '../../layouts/DocsLayout.astro';
+import StackTable from '../../components/StackTable.astro';
 import DocsEnd from '../../components/DocsEnd.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { t } from '../../data/claims';
@@ -38,36 +39,38 @@ const crumbs = [
     <h2 id="layers">Layers</h2>
     <p>Layer 1 is built and has flown.</p>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Layer</th>
-            <th>Whitepaper</th>
-            <th>Code</th>
-            <th>Evidence</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="hl">
-            <td>1 · Hardware consensus and health</td>
-            <td class="m">§8</td>
-            <td>
-              <a href="/core/quorum-crate/">
-                <code>quorum</code> crate
-              </a>
-              , <a href="/core/quorum-cli/">demo</a>,{' '}
-              <a href="https://github.com/mruspace/flight/tree/main/fprime">F&#180; components</a>
-            </td>
-            <td>
-              CI runs sixteen Kani proofs, the scenario checks, 59 F&#180; unit tests and an F&#180; system test that
-              compares the components with the demo. The <a href="/core/bench/">bench</a> and a known-answer test
-              coverage campaign ran on general-purpose processors, and Dusk models the policy. Mru Flight flew in four
-              runs on OPS-SAT PRETTY, with {t('flight.orbit.correct')} correct outputs and {t('flight.orbit.wrong')}{' '}
-              wrong (<a href="https://github.com/mruspace/flight/tree/main/opssat/results">logs</a>).
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Layer</th>
+              <th>Whitepaper</th>
+              <th>Code</th>
+              <th>Evidence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="hl">
+              <td>1 · Hardware consensus and health</td>
+              <td class="m">§8</td>
+              <td>
+                <a href="/core/quorum-crate/">
+                  <code>quorum</code> crate
+                </a>
+                , <a href="/core/quorum-cli/">demo</a>,{' '}
+                <a href="https://github.com/mruspace/flight/tree/main/fprime">F&#180; components</a>
+              </td>
+              <td>
+                CI runs sixteen Kani proofs, the scenario checks, 59 F&#180; unit tests and an F&#180; system test that
+                compares the components with the demo. The <a href="/core/bench/">bench</a> and a known-answer test
+                coverage campaign ran on general-purpose processors, and Dusk models the policy. Mru Flight flew in four
+                runs on OPS-SAT PRETTY, with {t('flight.orbit.correct')} correct outputs and {t('flight.orbit.wrong')}{' '}
+                wrong (<a href="https://github.com/mruspace/flight/tree/main/opssat/results">logs</a>).
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
 
     <h2 id="layer1">Layer 1, part by part</h2>
@@ -113,25 +116,27 @@ const crumbs = [
     <h2 id="shared">Shared parts</h2>
     <p>The simulation framework serves every layer.</p>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Part</th>
-            <th>Whitepaper</th>
-            <th>What exists</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="hl">
-            <td>Simulation framework</td>
-            <td class="m">§14</td>
-            <td>
-              <a href="/simulation/dusk/">Dusk</a> models processor failures, correlated failures, salvaged spares and
-              upsets.
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Part</th>
+              <th>Whitepaper</th>
+              <th>What exists</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="hl">
+              <td>Simulation framework</td>
+              <td class="m">§14</td>
+              <td>
+                <a href="/simulation/dusk/">Dusk</a> models processor failures, correlated failures, salvaged spares and
+                upsets.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
     <p style="margin-top: 16px">
       Dusk reports useful work, wrong results and the day output ends, which is the survival duration metric of Section

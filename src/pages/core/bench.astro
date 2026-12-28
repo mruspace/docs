@@ -1,5 +1,6 @@
 ---
 import DocsLayout from '../../layouts/DocsLayout.astro';
+import StackTable from '../../components/StackTable.astro';
 import DocsEnd from '../../components/DocsEnd.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { claim, t, CLAIMS, CLAIM_SOURCES } from '../../data/claims';
@@ -90,44 +91,46 @@ const n1 = (v: unknown) => (typeof v === 'number' ? (Number.isInteger(v) ? Strin
       Each run is 20,000 ticks. That makes 300 runs per host.
     </p>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Schedule</th>
-            <th>Faults (tick)</th>
-            <th>What it tests</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="m">none</td>
-            <td>Upsets only</td>
-            <td>Voting masks random upsets.</td>
-          </tr>
-          <tr>
-            <td class="m">staggered-kills</td>
-            <td>Replica 0 dies at 5,000, replica 1 at 10,000</td>
-            <td>Loss of two replicas, one at a time.</td>
-          </tr>
-          <tr>
-            <td class="m">common-mode</td>
-            <td>Replica 0 dies at 2,000, replica 1 at 4,000</td>
-            <td>
-              Self-check on the last replica for 80% of the run. An upset can hit both of its runs alike (share 0.05).
-            </td>
-          </tr>
-          <tr>
-            <td class="m">stuck</td>
-            <td>Replica 1 stuck at 4,000, replica 0 dies at 9,000</td>
-            <td>A replica that returns the same wrong value, found by health scoring.</td>
-          </tr>
-          <tr>
-            <td class="m">last-stuck</td>
-            <td>Replicas 0 and 1 die at 5,000 and 10,000, replica 2 stuck at 15,000</td>
-            <td>A stuck fault on the last replica, found only by the periodic known-answer test.</td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Schedule</th>
+              <th>Faults (tick)</th>
+              <th>What it tests</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="m">none</td>
+              <td>Upsets only</td>
+              <td>Voting masks random upsets.</td>
+            </tr>
+            <tr>
+              <td class="m">staggered-kills</td>
+              <td>Replica 0 dies at 5,000, replica 1 at 10,000</td>
+              <td>Loss of two replicas, one at a time.</td>
+            </tr>
+            <tr>
+              <td class="m">common-mode</td>
+              <td>Replica 0 dies at 2,000, replica 1 at 4,000</td>
+              <td>
+                Self-check on the last replica for 80% of the run. An upset can hit both of its runs alike (share 0.05).
+              </td>
+            </tr>
+            <tr>
+              <td class="m">stuck</td>
+              <td>Replica 1 stuck at 4,000, replica 0 dies at 9,000</td>
+              <td>A replica that returns the same wrong value, found by health scoring.</td>
+            </tr>
+            <tr>
+              <td class="m">last-stuck</td>
+              <td>Replicas 0 and 1 die at 5,000 and 10,000, replica 2 stuck at 15,000</td>
+              <td>A stuck fault on the last replica, found only by the periodic known-answer test.</td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
     <p class="tiny">
       Known-answer test on the last replica every 64 ticks. Common-mode share 0.05. Both are the program&#39;s defaults.
@@ -188,60 +191,62 @@ const n1 = (v: unknown) => (typeof v === 'number' ? (Number.isInteger(v) ? Strin
       single seed in brackets.
     </p>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Schedule</th>
-            <th>Correct, TMR</th>
-            <th>Correct, shrink</th>
-            <th>Shrink / TMR</th>
-            <th>GDI, TMR</th>
-            <th>GDI, shrink</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="m">none</td>
-            <td class="m">19,999.9</td>
-            <td class="m">19,999.9</td>
-            <td class="m">1.00 (1.00)</td>
-            <td class="m">1.000</td>
-            <td class="m">1.000</td>
-          </tr>
-          <tr>
-            <td class="m">staggered-kills</td>
-            <td class="m">9,988.5</td>
-            <td class="m">14,985.0</td>
-            <td class="m">1.50 (1.50)</td>
-            <td class="m">0.666</td>
-            <td class="m">0.999</td>
-          </tr>
-          <tr class="hl">
-            <td class="m">common-mode</td>
-            <td class="m">3,994.7</td>
-            <td class="m">11,987.3</td>
-            <td class="m">3.00 (3.00)</td>
-            <td class="m">0.333</td>
-            <td class="m">0.999</td>
-          </tr>
-          <tr>
-            <td class="m">stuck</td>
-            <td class="m">8,989.5</td>
-            <td class="m">14,483.8</td>
-            <td class="m">1.61 (1.61)</td>
-            <td class="m">0.620</td>
-            <td class="m">0.999</td>
-          </tr>
-          <tr>
-            <td class="m">last-stuck</td>
-            <td class="m">9,988.5</td>
-            <td class="m">12,486.2</td>
-            <td class="m">1.25 (1.25)</td>
-            <td class="m">0.799</td>
-            <td class="m">0.999</td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Schedule</th>
+              <th>Correct, TMR</th>
+              <th>Correct, shrink</th>
+              <th>Shrink / TMR</th>
+              <th>GDI, TMR</th>
+              <th>GDI, shrink</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="m">none</td>
+              <td class="m">19,999.9</td>
+              <td class="m">19,999.9</td>
+              <td class="m">1.00 (1.00)</td>
+              <td class="m">1.000</td>
+              <td class="m">1.000</td>
+            </tr>
+            <tr>
+              <td class="m">staggered-kills</td>
+              <td class="m">9,988.5</td>
+              <td class="m">14,985.0</td>
+              <td class="m">1.50 (1.50)</td>
+              <td class="m">0.666</td>
+              <td class="m">0.999</td>
+            </tr>
+            <tr class="hl">
+              <td class="m">common-mode</td>
+              <td class="m">3,994.7</td>
+              <td class="m">11,987.3</td>
+              <td class="m">3.00 (3.00)</td>
+              <td class="m">0.333</td>
+              <td class="m">0.999</td>
+            </tr>
+            <tr>
+              <td class="m">stuck</td>
+              <td class="m">8,989.5</td>
+              <td class="m">14,483.8</td>
+              <td class="m">1.61 (1.61)</td>
+              <td class="m">0.620</td>
+              <td class="m">0.999</td>
+            </tr>
+            <tr>
+              <td class="m">last-stuck</td>
+              <td class="m">9,988.5</td>
+              <td class="m">12,486.2</td>
+              <td class="m">1.25 (1.25)</td>
+              <td class="m">0.799</td>
+              <td class="m">0.999</td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
     <p class="tiny">20,000 ticks per run. Results for all three upset rates are in the JSON files.</p>
     <p style="margin-top: 16px">
@@ -318,42 +323,44 @@ const n1 = (v: unknown) => (typeof v === 'number' ? (Number.isInteger(v) ? Strin
 
     <h2 id="detection">Survival and detection</h2>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Schedule</th>
-            <th>Last correct result, TMR</th>
-            <th>Last correct result, shrink</th>
-            <th>Detection latency</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="m">staggered-kills</td>
-            <td class="m">9,999</td>
-            <td class="m">20,000</td>
-            <td>None to detect: the voter injects kills itself</td>
-          </tr>
-          <tr>
-            <td class="m">common-mode</td>
-            <td class="m">3,999</td>
-            <td class="m">20,000</td>
-            <td>As above</td>
-          </tr>
-          <tr>
-            <td class="m">stuck</td>
-            <td class="m">8,999</td>
-            <td class="m">20,000</td>
-            <td class="m">0 ticks</td>
-          </tr>
-          <tr>
-            <td class="m">last-stuck</td>
-            <td class="m">9,999</td>
-            <td class="m">14,998</td>
-            <td class="m">40 ticks</td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Schedule</th>
+              <th>Last correct result, TMR</th>
+              <th>Last correct result, shrink</th>
+              <th>Detection latency</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="m">staggered-kills</td>
+              <td class="m">9,999</td>
+              <td class="m">20,000</td>
+              <td>None to detect: the voter injects kills itself</td>
+            </tr>
+            <tr>
+              <td class="m">common-mode</td>
+              <td class="m">3,999</td>
+              <td class="m">20,000</td>
+              <td>As above</td>
+            </tr>
+            <tr>
+              <td class="m">stuck</td>
+              <td class="m">8,999</td>
+              <td class="m">20,000</td>
+              <td class="m">0 ticks</td>
+            </tr>
+            <tr>
+              <td class="m">last-stuck</td>
+              <td class="m">9,999</td>
+              <td class="m">14,998</td>
+              <td class="m">40 ticks</td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
     <p class="tiny">
       Upset rate 0.001, mean of 10 seeds. Runs end at tick 20,000. At 0.01, two shrinking-quorum runs caught a
@@ -384,36 +391,38 @@ const n1 = (v: unknown) => (typeof v === 'number' ? (Number.isInteger(v) ? Strin
       tick. A bit flip changes one bit of the working block during one computation.
     </p>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Fault on the last replica</th>
-            <th>Faults</th>
-            <th>Detected</th>
-            <th>Ticks to detect, mean (max)</th>
-            <th>Wrong before detection, mean (max)</th>
-            <th>Missed, wrong results</th>
-            <th>Missed, no effect</th>
-          </tr>
-        </thead>
-        <tbody>
-          {KAT.map((r) => (
+      <StackTable>
+        <table class="tbl">
+          <thead>
             <tr>
-              <td>{r.label}</td>
-              <td class="m">{r.d.runs}</td>
-              <td class="m">{r.pct}</td>
-              <td class="m">
-                {n1(r.d.latency_mean)} ({n1(r.d.latency_max)})
-              </td>
-              <td class="m">
-                {n1(r.d.wrong_before_detection_mean)} ({n1(r.d.wrong_before_detection_max)})
-              </td>
-              <td class="m">{r.d.missed_with_wrong}</td>
-              <td class="m">{r.d.missed_no_effect}</td>
+              <th>Fault on the last replica</th>
+              <th>Faults</th>
+              <th>Detected</th>
+              <th>Ticks to detect, mean (max)</th>
+              <th>Wrong before detection, mean (max)</th>
+              <th>Missed, wrong results</th>
+              <th>Missed, no effect</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {KAT.map((r) => (
+              <tr>
+                <td>{r.label}</td>
+                <td class="m">{r.d.runs}</td>
+                <td class="m">{r.pct}</td>
+                <td class="m">
+                  {n1(r.d.latency_mean)} ({n1(r.d.latency_max)})
+                </td>
+                <td class="m">
+                  {n1(r.d.wrong_before_detection_mean)} ({n1(r.d.wrong_before_detection_max)})
+                </td>
+                <td class="m">{r.d.missed_with_wrong}</td>
+                <td class="m">{r.d.missed_no_effect}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </StackTable>
     </div>
     <p class="tiny">
       Test every 64 ticks. Missed, wrong results: the test never caught the fault and wrong results were delivered.
@@ -434,34 +443,36 @@ const n1 = (v: unknown) => (typeof v === 'number' ? (Number.isInteger(v) ? Strin
 
     <h3 style="margin-top: 32px">Test period</h3>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Period, ticks</th>
-            <th>Stuck results detected</th>
-            <th>Ticks to detect, mean (max)</th>
-            <th>Wrong before detection, mean (max)</th>
-            <th>Tests per delivered result</th>
-            <th>Extra CPU, measured (median)</th>
-          </tr>
-        </thead>
-        <tbody>
-          {PERIODS.map((r) => (
+      <StackTable>
+        <table class="tbl">
+          <thead>
             <tr>
-              <td class="m">{r.p}</td>
-              <td class="m">{r.pct}</td>
-              <td class="m">
-                {n1(r.d.latency_mean)} ({n1(r.d.latency_max)})
-              </td>
-              <td class="m">
-                {n1(r.d.wrong_before_detection_mean)} ({n1(r.d.wrong_before_detection_max)})
-              </td>
-              <td class="m">{r.tests}</td>
-              <td class="m">{r.cpu ? r.cpu.text : 'not measured'}</td>
+              <th>Period, ticks</th>
+              <th>Stuck results detected</th>
+              <th>Ticks to detect, mean (max)</th>
+              <th>Wrong before detection, mean (max)</th>
+              <th>Tests per delivered result</th>
+              <th>Extra CPU, measured (median)</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {PERIODS.map((r) => (
+              <tr>
+                <td class="m">{r.p}</td>
+                <td class="m">{r.pct}</td>
+                <td class="m">
+                  {n1(r.d.latency_mean)} ({n1(r.d.latency_max)})
+                </td>
+                <td class="m">
+                  {n1(r.d.wrong_before_detection_mean)} ({n1(r.d.wrong_before_detection_max)})
+                </td>
+                <td class="m">{r.tests}</td>
+                <td class="m">{r.cpu ? r.cpu.text : 'not measured'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </StackTable>
     </div>
     <p class="tiny">
       Stuck results: 256 per period, one for every phase of the test. The test count is exact. The CPU column is the
@@ -477,32 +488,34 @@ const n1 = (v: unknown) => (typeof v === 'number' ? (Number.isInteger(v) ? Strin
       copy of the replies, so it is an upper bound.
     </p>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Host</th>
-            <th>decide(), per call</th>
-            <th>Health::strike(), per call</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Apple M4</td>
-            <td class="m">2.45 to 3.24 ns</td>
-            <td class="m">1.33 ns</td>
-          </tr>
-          <tr>
-            <td>Arm Neoverse-N2</td>
-            <td class="m">2.51 to 4.41 ns</td>
-            <td class="m">3.40 ns</td>
-          </tr>
-          <tr>
-            <td>AMD EPYC 7763</td>
-            <td class="m">3.79 to 7.63 ns</td>
-            <td class="m">6.15 ns</td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Host</th>
+              <th>decide(), per call</th>
+              <th>Health::strike(), per call</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Apple M4</td>
+              <td class="m">2.45 to 3.24 ns</td>
+              <td class="m">1.33 ns</td>
+            </tr>
+            <tr>
+              <td>Arm Neoverse-N2</td>
+              <td class="m">2.51 to 4.41 ns</td>
+              <td class="m">3.40 ns</td>
+            </tr>
+            <tr>
+              <td>AMD EPYC 7763</td>
+              <td class="m">3.79 to 7.63 ns</td>
+              <td class="m">6.15 ns</td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
     <p class="tiny">
       The range covers all six input cases and both policies. Per-case figures are in the JSON files. On the shared CI
@@ -520,36 +533,38 @@ const n1 = (v: unknown) => (typeof v === 'number' ? (Number.isInteger(v) ? Strin
       build fails if any count differs from a native run.
     </p>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Processor</th>
-            <th>System</th>
-            <th>Compiler</th>
-            <th>Results file</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Apple M4</td>
-            <td>macOS, Darwin 27.0</td>
-            <td class="m">rustc 1.86.0</td>
-            <td class="m">2026-10-11-darwin-arm64</td>
-          </tr>
-          <tr>
-            <td>Arm Neoverse-N2</td>
-            <td>Linux 6.17, GitHub Actions ubuntu-24.04-arm</td>
-            <td class="m">rustc 1.99.0</td>
-            <td class="m">2026-10-11-linux-aarch64</td>
-          </tr>
-          <tr>
-            <td>AMD EPYC 7763</td>
-            <td>Linux 6.17, GitHub Actions ubuntu-latest</td>
-            <td class="m">rustc 1.99.0</td>
-            <td class="m">2026-10-11-linux-x86_64</td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Processor</th>
+              <th>System</th>
+              <th>Compiler</th>
+              <th>Results file</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Apple M4</td>
+              <td>macOS, Darwin 27.0</td>
+              <td class="m">rustc 1.86.0</td>
+              <td class="m">2026-10-11-darwin-arm64</td>
+            </tr>
+            <tr>
+              <td>Arm Neoverse-N2</td>
+              <td>Linux 6.17, GitHub Actions ubuntu-24.04-arm</td>
+              <td class="m">rustc 1.99.0</td>
+              <td class="m">2026-10-11-linux-aarch64</td>
+            </tr>
+            <tr>
+              <td>AMD EPYC 7763</td>
+              <td>Linux 6.17, GitHub Actions ubuntu-latest</td>
+              <td class="m">rustc 1.99.0</td>
+              <td class="m">2026-10-11-linux-x86_64</td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
     <p class="tiny">Release build: lto = true, codegen-units = 1. Each file records the commit it ran.</p>
 

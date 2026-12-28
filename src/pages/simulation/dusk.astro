@@ -1,5 +1,6 @@
 ---
 import DocsLayout from '../../layouts/DocsLayout.astro';
+import StackTable from '../../components/StackTable.astro';
 import DocsEnd from '../../components/DocsEnd.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { t, ci } from '../../data/claims';
@@ -56,85 +57,87 @@ cargo run --release --bin charts               <span class="c"># redraw the char
 
     <h2 id="options">Options</h2>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Option</th>
-            <th>Default</th>
-            <th>Meaning</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="m">--runs</td>
-            <td class="m">10000</td>
-            <td>Missions per policy</td>
-          </tr>
-          <tr>
-            <td class="m">--seed</td>
-            <td class="m">1</td>
-            <td>Base seed</td>
-          </tr>
-          <tr>
-            <td class="m">--threads</td>
-            <td class="m">all cores</td>
-            <td>Worker threads</td>
-          </tr>
-          <tr>
-            <td class="m">--horizon-years</td>
-            <td class="m">1000</td>
-            <td>Mission horizon</td>
-          </tr>
-          <tr>
-            <td class="m">--nodes</td>
-            <td class="m">3</td>
-            <td>Processors at launch</td>
-          </tr>
-          <tr>
-            <td class="m">--spares</td>
-            <td class="m">0</td>
-            <td>Salvaged processors</td>
-          </tr>
-          <tr>
-            <td class="m">--shape</td>
-            <td class="m">1.5</td>
-            <td>Weibull shape</td>
-          </tr>
-          <tr>
-            <td class="m">--scale-years</td>
-            <td class="m">125</td>
-            <td>Weibull scale</td>
-          </tr>
-          <tr>
-            <td class="m">--p-corr</td>
-            <td class="m">0.1</td>
-            <td>Chance a death kills another</td>
-          </tr>
-          <tr>
-            <td class="m">--p-upset</td>
-            <td class="m">0.001</td>
-            <td>Bad-result upsets per node-day</td>
-          </tr>
-          <tr>
-            <td class="m">--coverage</td>
-            <td class="m">0.99</td>
-            <td>Lone self-check coverage</td>
-          </tr>
-          <tr>
-            <td class="m">--selfcheck-throughput</td>
-            <td class="m">0.5</td>
-            <td>Lone output vs a vote</td>
-          </tr>
-          <tr>
-            <td class="m">--cold-aging</td>
-            <td class="m">0.1 and 1.0</td>
-            <td>
-              How fast an unpowered spare ages, relative to a powered one. The report shows both ends; give a value to
-              show one.
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Option</th>
+              <th>Default</th>
+              <th>Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="m">--runs</td>
+              <td class="m">10000</td>
+              <td>Missions per policy</td>
+            </tr>
+            <tr>
+              <td class="m">--seed</td>
+              <td class="m">1</td>
+              <td>Base seed</td>
+            </tr>
+            <tr>
+              <td class="m">--threads</td>
+              <td class="m">all cores</td>
+              <td>Worker threads</td>
+            </tr>
+            <tr>
+              <td class="m">--horizon-years</td>
+              <td class="m">1000</td>
+              <td>Mission horizon</td>
+            </tr>
+            <tr>
+              <td class="m">--nodes</td>
+              <td class="m">3</td>
+              <td>Processors at launch</td>
+            </tr>
+            <tr>
+              <td class="m">--spares</td>
+              <td class="m">0</td>
+              <td>Salvaged processors</td>
+            </tr>
+            <tr>
+              <td class="m">--shape</td>
+              <td class="m">1.5</td>
+              <td>Weibull shape</td>
+            </tr>
+            <tr>
+              <td class="m">--scale-years</td>
+              <td class="m">125</td>
+              <td>Weibull scale</td>
+            </tr>
+            <tr>
+              <td class="m">--p-corr</td>
+              <td class="m">0.1</td>
+              <td>Chance a death kills another</td>
+            </tr>
+            <tr>
+              <td class="m">--p-upset</td>
+              <td class="m">0.001</td>
+              <td>Bad-result upsets per node-day</td>
+            </tr>
+            <tr>
+              <td class="m">--coverage</td>
+              <td class="m">0.99</td>
+              <td>Lone self-check coverage</td>
+            </tr>
+            <tr>
+              <td class="m">--selfcheck-throughput</td>
+              <td class="m">0.5</td>
+              <td>Lone output vs a vote</td>
+            </tr>
+            <tr>
+              <td class="m">--cold-aging</td>
+              <td class="m">0.1 and 1.0</td>
+              <td>
+                How fast an unpowered spare ages, relative to a powered one. The report shows both ends; give a value to
+                show one.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
 
     <h2 id="model">The fault model</h2>

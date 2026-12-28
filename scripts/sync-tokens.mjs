@@ -26,6 +26,8 @@ const FILES = [
   ['src/data/claims.json', 'src/data/claims.json'],
   ['src/data/claims.ts', 'src/data/claims.ts'],
   ['src/components/Claim.astro', 'src/components/Claim.astro'],
+  // A table that turns into one block per row on phones.
+  ['src/components/StackTable.astro', 'src/components/StackTable.astro'],
   // Shared build scripts: share cards, Markdown twins and llms files, checks.
   // Each repo keeps its own scripts/seo/config.mjs.
   ...[

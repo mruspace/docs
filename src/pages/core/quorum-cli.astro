@@ -1,5 +1,6 @@
 ---
 import DocsLayout from '../../layouts/DocsLayout.astro';
+import StackTable from '../../components/StackTable.astro';
 import DocsEnd from '../../components/DocsEnd.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 
@@ -47,50 +48,52 @@ const crumbs = [
 
     <h2 id="run">Run settings</h2>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Option</th>
-            <th>Default</th>
-            <th>Meaning</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="m">--policy</td>
-            <td class="m">shrink</td>
-            <td>
-              <code>shrink</code> or <code>tmr</code>, which is{' '}
-              <a href="/concepts/shrinking-quorum/#threshold">fixed triple modular redundancy (TMR)</a>
-            </td>
-          </tr>
-          <tr>
-            <td class="m">--ticks</td>
-            <td class="m">10000</td>
-            <td>Results to compute</td>
-          </tr>
-          <tr>
-            <td class="m">--seed</td>
-            <td class="m">1</td>
-            <td>Seed for random upsets and where they land</td>
-          </tr>
-          <tr>
-            <td class="m">--upset-rate</td>
-            <td class="m">0</td>
-            <td>Chance per replica per tick of a bit flip in working memory</td>
-          </tr>
-          <tr>
-            <td class="m">--common-mode</td>
-            <td class="m">0.05</td>
-            <td>Share of single-replica upsets that hit both self-check runs alike</td>
-          </tr>
-          <tr>
-            <td class="m">--kat-period</td>
-            <td class="m">64</td>
-            <td>Ticks between known-answer tests on the last replica</td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Option</th>
+              <th>Default</th>
+              <th>Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="m">--policy</td>
+              <td class="m">shrink</td>
+              <td>
+                <code>shrink</code> or <code>tmr</code>, which is{' '}
+                <a href="/concepts/shrinking-quorum/#threshold">fixed triple modular redundancy (TMR)</a>
+              </td>
+            </tr>
+            <tr>
+              <td class="m">--ticks</td>
+              <td class="m">10000</td>
+              <td>Results to compute</td>
+            </tr>
+            <tr>
+              <td class="m">--seed</td>
+              <td class="m">1</td>
+              <td>Seed for random upsets and where they land</td>
+            </tr>
+            <tr>
+              <td class="m">--upset-rate</td>
+              <td class="m">0</td>
+              <td>Chance per replica per tick of a bit flip in working memory</td>
+            </tr>
+            <tr>
+              <td class="m">--common-mode</td>
+              <td class="m">0.05</td>
+              <td>Share of single-replica upsets that hit both self-check runs alike</td>
+            </tr>
+            <tr>
+              <td class="m">--kat-period</td>
+              <td class="m">64</td>
+              <td>Ticks between known-answer tests on the last replica</td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
 
     <h2 id="faults">Faults</h2>
@@ -153,42 +156,44 @@ const crumbs = [
       enforces the CPU share and the run time.
     </p>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Option</th>
-            <th>Default</th>
-            <th>Meaning</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="m">--max-memory-mb</td>
-            <td class="m">128</td>
-            <td>Memory limit per process (Linux only)</td>
-          </tr>
-          <tr>
-            <td class="m">--max-cpu-seconds</td>
-            <td class="m">off</td>
-            <td>CPU-time limit per process</td>
-          </tr>
-          <tr>
-            <td class="m">--cpu-percent</td>
-            <td class="m">off</td>
-            <td>Cap on the voter&#39;s CPU share</td>
-          </tr>
-          <tr>
-            <td class="m">--max-seconds</td>
-            <td class="m">off</td>
-            <td>Maximum run time</td>
-          </tr>
-          <tr>
-            <td class="m">--reply-timeout-ms</td>
-            <td class="m">2000</td>
-            <td>Drop a replica that does not answer in time</td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Option</th>
+              <th>Default</th>
+              <th>Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="m">--max-memory-mb</td>
+              <td class="m">128</td>
+              <td>Memory limit per process (Linux only)</td>
+            </tr>
+            <tr>
+              <td class="m">--max-cpu-seconds</td>
+              <td class="m">off</td>
+              <td>CPU-time limit per process</td>
+            </tr>
+            <tr>
+              <td class="m">--cpu-percent</td>
+              <td class="m">off</td>
+              <td>Cap on the voter&#39;s CPU share</td>
+            </tr>
+            <tr>
+              <td class="m">--max-seconds</td>
+              <td class="m">off</td>
+              <td>Maximum run time</td>
+            </tr>
+            <tr>
+              <td class="m">--reply-timeout-ms</td>
+              <td class="m">2000</td>
+              <td>Drop a replica that does not answer in time</td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
 
     <h2 id="sensor">Radiation sensor</h2>
@@ -255,44 +260,46 @@ limits: memory=128MB/process cpu_time=none cpu_share=none max_run=none reply_tim
       240.
     </p>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Run</th>
-            <th>Host</th>
-            <th>Shrinking quorum</th>
-            <th>Fixed TMR</th>
-            <th>Total</th>
-            <th>Exit</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Software environment, 2026-10-15</td>
-            <td>ESA Linux VM, ARMv8, two cores</td>
-            <td class="m">14,886 correct, 0 wrong, 29,532 ticks</td>
-            <td class="m">239 correct, detected to tick 19,250</td>
-            <td class="m">222 s</td>
-            <td class="m">0, 0</td>
-          </tr>
-          <tr>
-            <td>FlatSat, 2026-10-16</td>
-            <td>SEPP, Cortex-A9, TU Graz</td>
-            <td class="m">2,745 correct, 0 wrong, 5,250 ticks</td>
-            <td class="m">239 correct, detected to tick 4,778</td>
-            <td class="m">224 s</td>
-            <td class="m">0, 0</td>
-          </tr>
-          <tr>
-            <td>In orbit, 2026-10-18</td>
-            <td>SEPP, Cortex-A9, OPS-SAT PRETTY</td>
-            <td class="m">2,745 correct, 0 wrong, 5,250 ticks</td>
-            <td class="m">239 correct, detected to tick 4,500</td>
-            <td class="m">227 s</td>
-            <td class="m">0, 0</td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable wrap>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Run</th>
+              <th>Host</th>
+              <th>Shrinking quorum</th>
+              <th>Fixed TMR</th>
+              <th>Total</th>
+              <th>Exit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Software environment, 2026-10-15</td>
+              <td>ESA Linux VM, ARMv8, two cores</td>
+              <td class="m">14,886 correct, 0 wrong, 29,532 ticks</td>
+              <td class="m">239 correct, detected to tick 19,250</td>
+              <td class="m">222 s</td>
+              <td class="m">0, 0</td>
+            </tr>
+            <tr>
+              <td>FlatSat, 2026-10-16</td>
+              <td>SEPP, Cortex-A9, TU Graz</td>
+              <td class="m">2,745 correct, 0 wrong, 5,250 ticks</td>
+              <td class="m">239 correct, detected to tick 4,778</td>
+              <td class="m">224 s</td>
+              <td class="m">0, 0</td>
+            </tr>
+            <tr>
+              <td>In orbit, 2026-10-18</td>
+              <td>SEPP, Cortex-A9, OPS-SAT PRETTY</td>
+              <td class="m">2,745 correct, 0 wrong, 5,250 ticks</td>
+              <td class="m">239 correct, detected to tick 4,500</td>
+              <td class="m">227 s</td>
+              <td class="m">0, 0</td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
     <p class="tiny">
       Counts from the summary files and totals from the start and end times in run-info.txt, in the{' '}
@@ -322,33 +329,35 @@ limits: memory=128MB/process cpu_time=none cpu_share=none max_run=none reply_tim
       </li>
     </ol>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Run 2</th>
-            <th>1 · Shrinking quorum</th>
-            <th>2 · Fixed TMR</th>
-            <th>3 · Restart</th>
-            <th>Total</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>FlatSat, 2026-10-21</td>
-            <td class="m">698 correct, 0 wrong, halted at 1,281</td>
-            <td class="m">119 correct, detected to tick 1,000</td>
-            <td class="m">4,000 correct, 0 wrong, 3 resumes</td>
-            <td class="m">133 s</td>
-          </tr>
-          <tr>
-            <td>In orbit, 2026-10-22</td>
-            <td class="m">698 correct, 0 wrong, halted at 1,281</td>
-            <td class="m">119 correct, detected to tick 750</td>
-            <td class="m">1,750 correct, 0 wrong, 1 resume</td>
-            <td class="m">136 s</td>
-          </tr>
-        </tbody>
-      </table>
+      <StackTable wrap>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Run 2</th>
+              <th>1 · Shrinking quorum</th>
+              <th>2 · Fixed TMR</th>
+              <th>3 · Restart</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>FlatSat, 2026-10-21</td>
+              <td class="m">698 correct, 0 wrong, halted at 1,281</td>
+              <td class="m">119 correct, detected to tick 1,000</td>
+              <td class="m">4,000 correct, 0 wrong, 3 resumes</td>
+              <td class="m">133 s</td>
+            </tr>
+            <tr>
+              <td>In orbit, 2026-10-22</td>
+              <td class="m">698 correct, 0 wrong, halted at 1,281</td>
+              <td class="m">119 correct, detected to tick 750</td>
+              <td class="m">1,750 correct, 0 wrong, 1 resume</td>
+              <td class="m">136 s</td>
+            </tr>
+          </tbody>
+        </table>
+      </StackTable>
     </div>
     <p class="tiny">
       From the summary files, checkpoints and run-info.txt in the{' '}
