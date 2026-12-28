@@ -60,7 +60,8 @@ const crumbs = [
             <td class="m">--policy</td>
             <td class="m">shrink</td>
             <td>
-              <code>shrink</code> or <code>tmr</code>
+              <code>shrink</code> or <code>tmr</code>, which is{' '}
+              <a href="/concepts/shrinking-quorum/#threshold">fixed triple modular redundancy (TMR)</a>
             </td>
           </tr>
           <tr>
@@ -236,17 +237,22 @@ limits: memory=128MB/process cpu_time=none cpu_share=none max_run=none reply_tim
       run with other options is refused. A finished run removes its checkpoint.
     </p>
     <p>
-      On every change the scenario checks kill the voter with <code>kill -9</code> in the middle of a run and compare
-      the counts. <code>scripts/board.sh</code> runs the same test on a board, with reboots or power cuts.
+      The scenario checks test this resume on every change. They kill the voter with <code>kill -9</code> in the middle
+      of a run and compare the counts. <code>scripts/board.sh</code> runs the same test on a board, with reboots or
+      power cuts.
     </p>
 
     <h2 id="opssat">On OPS-SAT</h2>
     <p>
-      The demo flew on ESA&#39;s OPS-SAT PRETTY satellite as experiment exp4051, run by ESA&#39;s OPS-SAT Space Lab and
-      TU Graz. The v0.3.1 package ran in orbit on October 18, 2026, at 09:45 UTC. The same package had run in ESA&#39;s
-      software environment (October 15) and on the TU Graz FlatSat (October 16). In orbit every fault came on its
-      scheduled tick, and the results matched the prediction written before the run. Three software replicas ran on one
-      processor in user space with scheduled faults. No real upset came in the window.
+      The <code>quorum</code> program, also called the demo, flew on ESA&#39;s OPS-SAT PRETTY satellite as experiment
+      exp4051, run by ESA&#39;s OPS-SAT Space Lab and TU Graz. The v0.3.1 package ran in orbit on October 18, 2026, at
+      09:45 UTC. The same package had run in ESA&#39;s software environment (October 15) and on TU Graz&#39;s FlatSat,
+      the flight processor on the bench (October 16). In orbit every fault came on its scheduled tick, and the results
+      matched the prediction written before the run. Three software replicas ran on one processor (the SEPP, the
+      Cortex-A9 payload processor of OPS-SAT PRETTY) in user space with scheduled faults. No real upset came in the
+      window. This was run 1. It ran the shrinking quorum, then fixed TMR, each with a cap of 110 s. The schedule had a
+      sensor self-test at tick 20, a bit flip in replica 2 at tick 60, replica 1 stuck at tick 120 and replica 0 killed
+      at tick 240.
     </p>
     <div class="tbl-box" tabindex="0">
       <table class="tbl">
@@ -293,8 +299,9 @@ limits: memory=128MB/process cpu_time=none cpu_share=none max_run=none reply_tim
       <a href="https://github.com/mruspace/flight/tree/main/opssat/results">result files</a>. The same binary ran on all
       three hosts; the software environment is a Linux VM, not the flight processor. Fixed TMR delivered 0 wrong results
       on every host; its last correct result is tick 239, then a detected disagreement on each tick to the tick shown.
-      Both runs overran the 110 s cap by about 3 s because the limit is checked once per tick and the last tick was a 64
-      MB scan; fixed in v0.4.0, where the scan checks the limit every 1 MiB and the sleep stops at the cap.
+      In orbit both policies overran the 110 s cap by about 3 s because the limit is checked once per tick and the last
+      tick was a 64 MB scan; fixed in v0.4.0, where the scan checks the limit every 1 MiB and the sleep stops at the
+      cap.
     </p>
     <h3 id="opssat-run2">Run 2, October 22, 2026</h3>
     <p>

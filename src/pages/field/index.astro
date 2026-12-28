@@ -63,8 +63,8 @@ const tree = 'https://github.com/mruspace/field/tree/v0.4.0';
     </p>
     <p>
       <strong>Status: version {t('field.version')}.</strong> The decision rule is the <code>quorum</code> crate at
-      flight v0.9.0. Its decision code flew in four runs on ESA&#39;s OPS-SAT PRETTY satellite, where the shrinking
-      quorum gave {t('flight.orbit.correct')} correct outputs and {t('flight.orbit.wrong')} wrong (
+      flight v0.9.0. Its decision code flew in four runs on ESA&#39;s OPS-SAT PRETTY satellite, where Mru Flight gave{' '}
+      {t('flight.orbit.correct')} correct outputs and {t('flight.orbit.wrong')} wrong (
       <a href="/core/quorum-cli/#opssat">runs 1 and 2</a>, <a href="/core/fprime/#opssat-run3">runs 3 and 4</a>). Field
       runs on Linux on x86_64, ARM64 and 32-bit ARM, and on macOS. The source is <a href={tree}>mruspace/field</a>; the
       specification is <a href={`${repo}/docs/spec.md`}>docs/spec.md</a>.
@@ -112,10 +112,11 @@ const tree = 'https://github.com/mruspace/field/tree/v0.4.0';
       then compares the agreeing replies byte for byte before it delivers.
     </p>
     <p style="margin-top: 16px">
-      A replica that loses a vote gets a strike. Three strikes in 200 cycles start the known-answer test: a pass clears
-      the strikes, a fail retires the replica. A replica that does not answer in time, exits, or sends a record over the
-      size limit is lost at once. With <code>restart_retired</code> (off by default), a fresh process takes a retired
-      slot after a cool-down, since on one processor a software fault is often transient.
+      A replica that loses a vote gets a strike. Three strikes in 200 cycles start a known-answer test (an input whose
+      correct result is known): a pass clears the strikes, a fail retires the replica. A replica that does not answer in
+      time, exits, or sends a record over the size limit is lost at once. With <code>restart_retired</code> (off by
+      default), a fresh process takes a retired slot after a cool-down, since on one processor a software fault is often
+      transient.
     </p>
     <p>
       Field is not a service manager. systemd restarts a process that dies. Field catches a process that is alive and
@@ -223,7 +224,8 @@ fault: stuck:1@120 caught=120 latency=0 how=diagnose</pre>
       cycle. The known-answer test names replica 1, and replica 0 self-checks alone from there. The run delivers 399 of
       400 outputs and none is wrong.
     </p>
-    <p>To run your own task:</p>
+
+    <h3 id="own-task">Run your own task</h3>
     <ol>
       <li>
         Write the task to the <a href="#interface">task interface</a>, or run an existing program with{' '}
@@ -234,11 +236,13 @@ fault: stuck:1@120 caught=120 latency=0 how=diagnose</pre>
         <a href="#config">configuration</a>).
       </li>
       <li>
-        Set <code>task</code>, <code>input</code> and <code>output</code> in a configuration file (
+        Set <code>task</code>, <code>input</code>, <code>output</code>, <code>kat_input</code>, <code>kat_output</code>{' '}
+        and <code>dir</code> in a configuration file (<a href="#config">configuration</a>,{' '}
         <a href="#endpoints">sources and sinks</a>).
       </li>
       <li>
         Run <code>field check-task</code> on that file to test that the task is deterministic (<a href="#cli">CLI</a>).
+        If your task needs records in its own format, pass a file with <code>--inputs</code>.
       </li>
       <li>
         Run <code>field run</code> on the same file and read <code>events.csv</code> and <code>summary.txt</code> (
@@ -320,8 +324,8 @@ fault: stuck:1@120 caught=120 latency=0 how=diagnose</pre>
         <code>field check-task</code> tests this before the task is supervised.
       </li>
       <li>
-        It answers within <code>reply_timeout_ms</code> or it is lost. The first answer after a process starts gets 2 s
-        more, once, for the process start. It exits when its standard input closes.
+        A replica must answer within <code>reply_timeout_ms</code>, or it is lost. The first answer after a process
+        starts gets 2 s more, once, for the process start. The process must exit when its standard input closes.
       </li>
       <li>
         When the self-check flag is set, the task computes twice and returns both outputs. The supervisor sets the flag
@@ -792,8 +796,8 @@ exit=1</pre>
     </ul>
     <p style="margin-top: 16px">
       Change one and Field refuses the old checkpoint with exit 2 and does not overwrite it. Move it away to start
-      fresh. The other keys only tune a run and can change between restarts. <code>candidate</code> is not in the
-      identity, because a staged update comes in on the running run.
+      fresh. The other keys only tune a run and can change between restarts. <code>candidate</code> is not one of these
+      settings, because a staged update comes in on the running run.
     </p>
 
     <h2 id="outputs">Outputs</h2>
@@ -1375,7 +1379,10 @@ cut 10 at checkpoint cycle 620
 
     <h2 id="limits">Limits</h2>
     <ul class="sig-list">
-      <li>Field runs the three replicas on one processor and catches faults in the replicas.</li>
+      <li>
+        The three replicas share one processor, so Field catches faults in the replicas. A fault that stops the
+        processor stops all three.
+      </li>
       <li>
         A staged update catches a bad build only while the old build still runs in a slot, and only by its outputs. A
         false rejection is possible: a fault on the one old slot in the second trial rejects a good build.

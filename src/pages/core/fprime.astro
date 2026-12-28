@@ -84,6 +84,12 @@ fprime-util generate --ut &amp;&amp; fprime-util check --all
       The build calls <code>cargo</code> to compile the core, so it needs a Rust toolchain. On macOS 27, the CMake that
       F&#180; v4.4.1 pins fails; CMake 4.4 works. Linux works with the pinned version.
     </p>
+    <p>
+      The three scripts run in a Docker container and build static 32-bit ARM binaries. The first builds{' '}
+      <code>MruOpsSat</code>, the second builds <code>MruQuorum</code> and <code>MruReplica</code>, which flew in run 4,
+      and the third builds the <a href="#cfs">cFS application</a> (see <a href="#deployment">Deployment</a> for the
+      first two).
+    </p>
 
     <h2 id="components">Components</h2>
     <div class="tbl-box" tabindex="0">
@@ -173,7 +179,7 @@ fprime-util generate --ut &amp;&amp; fprime-util check --all
       <code>MruQuorum</code> runs each replica as its own <code>MruReplica</code> process. The processes link to the
       manager through F&#180;&#39;s GenericHub over a <code>SOCK_SEQPACKET</code> socket pair, driven by the{' '}
       <code>SeqPacketDriver</code> component. That deployment flew in <a href="#opssat-run3">run 3</a> and{' '}
-      <a href="#opssat-run4">run 4</a>. Both use the same components.
+      <a href="#opssat-run4">run 4</a>. Both deployments use the same manager, health registry and replica host.
     </p>
 
     <h2 id="manager">RedundancyManager</h2>
@@ -234,9 +240,9 @@ fprime-util generate --ut &amp;&amp; fprime-util check --all
     <p class="tiny">The full model: RedundancyManager.fpp in fprime/Mru/Components/RedundancyManager.</p>
     <p style="margin-top: 16px">
       A replica is retired when its known-answer result is wrong or missing, or after three missed cycles in a row. The
-      event gives the reason. A diagnosis or a periodic test on the last replica failed or was not answered, or the
-      replica was lost. With <code>ResetLimit</code> above 0, a replica retired for silence gets an automatic reset (
-      <a href="#auto-reset">below</a>).
+      event gives one of three reasons. The replica failed or did not answer a diagnosis, it failed or did not answer a
+      periodic test as the last replica, or it was lost. With <code>ResetLimit</code> above 0, a replica retired for
+      silence gets an automatic reset (<a href="#auto-reset">below</a>).
     </p>
     <p>
       F&#180; returns 0 for a parameter that was never loaded. The manager then uses the model&#39;s defaults, so a
@@ -405,7 +411,13 @@ fprime-util generate --ut &amp;&amp; fprime-util check --all
     </p>
 
     <h2 id="cycle">One cycle</h2>
-    <p>The order follows a tick of the demo, so the same seed gives the same counts:</p>
+    <p>
+      The order follows a tick of the demo, the{' '}
+      <a href="/core/quorum-cli/">
+        <code>quorum</code> program
+      </a>
+      , so the same seed gives the same counts:
+    </p>
     <ol>
       <li>
         The manager closes the last cycle. It decides the cycle if that is not yet done, with a missing reply as absent.
@@ -489,7 +501,10 @@ fprime-util generate --ut &amp;&amp; fprime-util check --all
         0&#39;s process was killed with SIGKILL at the start of cycle 240 and retired as lost at 242. The last replica
         ran in self-check from 243.
       </li>
-      <li>Fixed TMR ran on the same faults.</li>
+      <li>
+        <a href="/concepts/shrinking-quorum/#threshold">Fixed triple modular redundancy (TMR)</a> ran on the same
+        faults.
+      </li>
       <li>
         The shrinking quorum retired replica 1 at 202. The manager was killed 35 s in and started again. It restored
         from its state file at cycle 303 with replica 1 still retired.

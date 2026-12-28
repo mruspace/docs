@@ -58,7 +58,8 @@ import DocsLayout from '../layouts/DocsLayout.astro';
         <p class="k">Lab</p>
         <h3 class="h3">Mru 2049</h3>
         <p class="small soft" style="margin: 10px 0 0">
-          A browser flight simulator on real astronomical data, with 109,389 stars and planets correct for any date.
+          A browser flight simulator on real astronomical data. It has 109,389 stars, and its planets are correct for
+          any date.
         </p>
       </a>
     </div>
@@ -83,8 +84,8 @@ useful=9990 detected=9 wrong=0 <span class="s">halted_at=10000</span> alive_at_e
       flight v0.9.0 on an Apple M4, November 18, 2026. The counts depend only on the seed.
     </p>
     <p style="margin-top: 16px">
-      Fixed TMR halts at tick 10000, when the second replica dies. The shrinking quorum keeps running on the last
-      replica, which checks its own work.
+      <a href="/concepts/shrinking-quorum/#threshold">Fixed triple modular redundancy (TMR)</a> halts at tick 10000,
+      when the second replica dies. The shrinking quorum keeps running on the last replica, which checks its own work.
     </p>
     <p style="margin-top: 16px">Then the simulator, which needs no dependencies:</p>
     <pre class="pre" tabindex="0">git clone https://github.com/mruspace/dusk
