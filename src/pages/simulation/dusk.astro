@@ -47,7 +47,7 @@ const crumbs = [{ label: 'Docs', href: '/' }, { label: 'Simulation', href: '/sim
     >cargo run --release --bin dusk                 <span class="c"># the default scenario, about 4 s</span>
 cargo run --release --bin dusk -- --spares 2   <span class="c"># add salvaged processors</span>
 cargo run --release --bin dusk -- --sweep      <span class="c"># sensitivity and cold standby, about 2 minutes</span>
-cargo run --release --bin dusk -- --ground     <span class="c"># against TMR with a ground team, about 11 s</span>
+cargo run --release --bin dusk -- --ground     <span class="c"># against TMR with a ground team, about 12 s</span>
 cargo run --release --bin charts               <span class="c"># redraw the charts and data.json, about 2 minutes</span></pre>
     <p style="margin-top: 16px">
       The package has two programs. <code>dusk</code> is the default, and <code>--bin charts</code> redraws the charts.
@@ -173,12 +173,14 @@ TMR + unchecked simplex     166.2     76.9    156.7    267.9        166.4       
 cold standby, aging 0.1     144.7     69.7    139.3    226.7        289.8        1.043    61.3%
 cold standby, aging 1.0      83.1     38.4     78.3    134.0        166.4        0.603    43.2%</pre>
     <p style="margin-top: 16px">
-      The shrinking quorum does {t('dusk.work_vs_tmr')} the useful work of fixed TMR in total (95% CI{' '}
+      The shrinking quorum does {t('dusk.work_vs_tmr')} the useful work of{' '}
+      <a href="/concepts/shrinking-quorum/#threshold">fixed triple modular redundancy (TMR)</a> in total (95% CI{' '}
       {ci('dusk.work_vs_tmr')}). This assumes no ground support after launch. The gain falls to {t('dusk.ground.never')}{' '}
-      when support never ends (see <a href="#ground">Ground support</a>). It never does less on any single mission,
-      because the two policies are identical until fixed TMR stops. Fixed TMR comes out ahead only if one wrong result
-      costs more than {t('dusk.break_even_years')} years of useful work (95% CI {ci('dusk.break_even_years')}). The risk
-      of at least one wrong result is {t('dusk.risk.shrink')}, against {t('dusk.risk.tmr')} for fixed TMR.
+      when support never ends (see <a href="#ground">Ground support</a>). The shrinking quorum never does less than
+      fixed TMR on any single mission, because the two policies are identical until fixed TMR stops. Fixed TMR comes out
+      ahead only if one wrong result costs more than {t('dusk.break_even_years')} years of useful work (95% CI{' '}
+      {ci('dusk.break_even_years')}). The risk of at least one wrong result is {t('dusk.risk.shrink')}, against{' '}
+      {t('dusk.risk.tmr')} for fixed TMR.
     </p>
     <p>
       Cold standby is the nearest model here of dual-string with autonomous switchover. Standby simplex is the same

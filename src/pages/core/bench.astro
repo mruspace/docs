@@ -60,8 +60,9 @@ const n1 = (v: unknown) => (typeof v === 'number' ? (Number.isInteger(v) ? Strin
     <Breadcrumbs items={crumbs} />
     <h1>Bench</h1>
     <p class="lede">
-      The bench measures Layer 1 on real processors with injected faults. It runs the shrinking quorum against fixed TMR
-      on the same faults, over 300 runs per host.
+      The bench measures Layer 1 on real processors with injected faults. It runs the shrinking quorum against{' '}
+      <a href="/concepts/shrinking-quorum/#threshold">fixed triple modular redundancy (TMR)</a> on the same faults, over
+      300 runs per host.
     </p>
     <p>
       Every number on this page comes from <code>scripts/bench.sh</code> in{' '}
@@ -301,17 +302,17 @@ const n1 = (v: unknown) => (typeof v === 'number' ? (Number.isInteger(v) ? Strin
       </table>
     </div>
     <p class="tiny">Shrinking quorum, mean of 10 seeds per cell, 20,000 ticks per run.</p>
-    <p style="margin-top: 16px">There are two sources:</p>
+    <p style="margin-top: 16px">The wrong results have two sources:</p>
     <ul class="sig-list">
       <li>
-        In self-check, an upset that hits both runs alike gives two equal wrong values. The count follows the model. In
-        the common-mode schedule at 0.01, about 8,000 self-checked results, 80 upsets and a share of 0.05 give 4.0
-        expected, and the bench measured 3.6.
+        The first is a common-mode upset, which hits both self-check runs alike and gives two equal wrong values. The
+        count follows the model. In the common-mode schedule at 0.01, about 8,000 self-checked results, 80 upsets and a
+        share of 0.05 give 4.0 expected, and the bench measured 3.6.
       </li>
       <li>
-        A stuck last replica gives the same wrong value twice, which self-check cannot see. Only the known-answer test
-        finds it. In last-stuck, the fault came at tick 15,000 and the test caught it at 15,040, after 20 wrong results.
-        The run then stopped.
+        The second is a stuck last replica. It gives the same wrong value twice, which self-check cannot see. Only the
+        known-answer test finds it. In last-stuck, the fault came at tick 15,000 and the test caught it at 15,040, after
+        20 wrong results. The run then stopped.
       </li>
     </ul>
 
